@@ -19,6 +19,7 @@ window.HOMELAB_SUBSCRIPTIONS = {
         { title: "Work & Codex", rows: [
           ["GPT-6.2 Sol", "First choice for optional multi-step work, if available."],
           ["GPT-6.2 Astra", "Reserve for hard tasks if offered."],
+          ["GPT-6.1 Terra", "Optional Work and Codex model, if offered in the picker."],
           ["GPT-6 Luna", "Lighter option, if available."],
         ] },
       ],
@@ -34,11 +35,16 @@ window.HOMELAB_SUBSCRIPTIONS = {
       title: "OpenCode Go",
       price: "$10/month",
       recommendation: "Start with GLM-5.3-Flash or MiMo-V2.6-Flash. Try GLM-5.3 for harder coding tasks.",
-      facts: [
-        ["Limits", "Paid models share one allowance: 5-hour (20%), weekly (50%), and monthly windows. The monthly equivalents below apply if only that model is used. They are not independent balances or additional charges."],
-        ["Usage", "OpenCode 2.4.6 reports the windows in /usage. Keep Extra Usage off for a fixed budget. Public listing does not guarantee access under account or region privacy settings."],
+      windows: [
+        ["Rolling 5 hours", "20%"],
+        ["Weekly", "50%"],
+        ["Monthly", "100%"],
       ],
-      columns: ["Model", "Monthly allowance", "Use or skip"],
+      facts: [
+        ["One shared allowance", "Each model’s amount assumes exclusive use. Switching models does not reset the allowance."],
+        ["Check usage", "Use /usage in OpenCode. Leave Extra Usage off for a fixed bill. Account privacy settings can hide some models."],
+      ],
+      columns: ["Model", "Monthly equivalent", "Use or skip"],
       groups: [
         // One row per ID in the public Go models endpoint.
         { title: "Chat", rows: [

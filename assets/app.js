@@ -142,7 +142,7 @@
         <p class="eyebrow">${esc(topic.title)}</p>
         <h2>${esc(topic.verdict)}</h2><p>${esc(topic.summary)}</p>
       </header>
-      <div class="stack-comparison">${modelTable(["Option", "Why use it", "Tradeoff"], { title: "Comparison", rows: topic.comparison })}</div>
+      <div class="stack-comparison">${modelTable(["Option", "Why use it", "Tradeoff"], [{ rows: topic.comparison }])}</div>
       ${topic.findings.map((item) => `<article class="review-row">
         <header><h3>${esc(item.title)}</h3>${item.label ? `<span class="stage">${esc(item.label)}</span>` : ""}</header>
         <p>${esc(item.text)}</p>
@@ -154,29 +154,41 @@
 
   function subscriptionPage(id) {
     const plan = subscriptions.plans.find((item) => item.id === id) ?? subscriptions.plans[0];
+    const activeGroups = plan.groups.filter(({ muted }) => !muted);
+    const skippedGroups = plan.groups.filter(({ muted }) => muted);
+    const amountColumn = plan.id === "go";
     return `${choiceLinks("subscriptions", "Subscription plans", subscriptions.plans, plan, ({ price }) => price)}
       <section class="panel plan-summary">
         <h2>What to use</h2><p>${esc(plan.recommendation)}</p>
         <details class="disclosure">
           <summary>Limits and sources</summary>
-          ${facts(plan.facts)}
-          <p class="eyebrow">Catalog checked <time datetime="${esc(subscriptions.checked)}">${esc(subscriptions.checked)}</time></p>
-          ${sourceLinks(plan.sources)}
+          ${plan.windows ? `<dl class="limit-windows">${plan.windows.map(([label, amount]) => `
+            <div><dt>${esc(label)}</dt><dd>${esc(amount)}</dd></div>`).join("")}</dl>` : ""}
+          <dl class="plan-facts">${plan.facts.map(([title, text]) => `
+            <div><dt>${esc(title)}</dt><dd>${esc(text)}</dd></div>`).join("")}</dl>
+          <div class="plan-sources">
+            <p class="eyebrow">Sources checked <time datetime="${esc(subscriptions.checked)}">${esc(subscriptions.checked)}</time></p>
+            ${sourceLinks(plan.sources)}
+          </div>
         </details>
       </section>
       <section class="page-section">
-        <h2>Models <span class="count">${plan.groups.reduce((n, group) => n + group.rows.length, 0)}</span></h2>
-        ${plan.groups.map((group) => group.muted
-          ? `<details class="skipped-models"><summary>${esc(group.title)} <span class="count">${group.rows.length}</span></summary>${modelTable(plan.columns, group)}</details>`
-          : modelTable(plan.columns, group)).join("")}
+        <h2>Models</h2>
+        ${modelTable(plan.columns, activeGroups, { amountColumn })}
+        ${skippedGroups.map((group) => `<details class="skipped-models">
+          <summary>${esc(group.title)} <span class="count">${group.rows.length}</span></summary>
+          ${modelTable(plan.columns, [{ rows: group.rows }], { amountColumn, muted: true })}
+        </details>`).join("")}
       </section>`;
   }
 
-  function modelTable(columns, { title, rows, muted }) {
-    return `<div class="model-table-wrap"><table class="model-table${muted ? " is-muted" : ""}">
-      <caption>${esc(title)} <span class="muted">(${rows.length})</span></caption>
+  function modelTable(columns, groups, { amountColumn = false, muted = false } = {}) {
+    return `<div class="model-table-wrap"><table class="model-table${amountColumn ? " has-amount" : ""}${muted ? " is-muted" : ""}">
       <thead><tr>${columns.map((column) => `<th scope="col">${esc(column)}</th>`).join("")}</tr></thead>
-      <tbody>${rows.map(([name, ...info]) => `<tr><th scope="row">${esc(name)}</th>${info.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
+      ${groups.map(({ title, rows }) => `<tbody>
+        ${title ? `<tr class="table-group"><th scope="rowgroup" colspan="${columns.length}">${esc(title)}</th></tr>` : ""}
+        ${rows.map(([name, ...info]) => `<tr><th scope="row">${esc(name)}</th>${info.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}
+      </tbody>`).join("")}
     </table></div>`;
   }
 
