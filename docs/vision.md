@@ -1,104 +1,100 @@
-# Vision and requirements
+# Vision and current context
 
-## Product statement
+Owns what Ash has told us, the people and machine we are designing for, and the
+experiences under discussion. Updated from the conversation on 2026-11-17.
 
-One always-on home computer could provide private services for family life,
-research, and development. A custom website could make those services easier to
-find and use, while established applications retain responsibility for their own
-specialized work.
+## Main idea
 
-**The home server should be a dependable appliance first and an experimental
-platform second.** This is a proposed priority, not yet a user-approved tradeoff.
+A useful, futuristic AI home environment that keeps evolving: personal agents,
+family services, research, programming, and interaction with the living-room TV.
+Ash wants to start with existing hardware, add capabilities progressively, and
+remain free to change projects, agents, models, APIs, and subscriptions.
 
-## Three domains, not three machines
+The aim is usefulness across different lives and workflows. A single universal
+application is not required. The current interests below are revisable, not a
+fixed release specification.
 
-| Domain | Intended outcomes | Data that needs particular care |
-| --- | --- | --- |
-| Family | Preserve memories; access media, books, and files; make everyday tasks easy | Original photos, private documents, reading history, passwords, home activity |
-| Research | Collect sources; annotate and retrieve knowledge; run reproducible analysis | Original sources, annotations, datasets, provenance, unpublished work |
-| Developer | Work remotely; reproduce environments; run builds and supervised agents | Unpushed code, work in progress, credentials, project data |
+## People and experiences
 
-These domains describe ownership and access. They do not imply three VMs, three
-dashboards, or a shared account for every person in a domain.
+There are **five people in the household**, with possible expansion to other
+relatives. We have discussed these needs; this is not a full account inventory.
 
-## Proposed experience
+Three household members have their own laptops. Computers include macOS and
+Linux; phones are mostly Android with one iPhone. Exact models/OS versions are
+unknown. Ash wants personal bots accessible across devices, with server-held
+skills and managed updates; Telegram is optional and Hermes Mobile is not a
+dependency of the design.
 
-### Family
+| Person or context              | What Ash described                                                                                                                                    | Still to discover                                                                         |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Ash                            | Powerful personal AI, programming, coding agents, persistent working environments                                                                     | Main coding tasks, client tools, agent independence, workspace layout                     |
+| Father                         | Large evolving research library: Arabic/English PDFs, books, web sources, databases, OCR, search and analysis; specialist bots such as legal/business | Corpus size, scanning quality, desired outputs, citations, access to paid/private sources |
+| A household member who teaches | Teaching-related help                                                                                                                                 | Subject, age group, lesson/assessment workflows, document needs                           |
+| Family generally               | Fast simple questions and useful actions against home services, such as finding photos or playing a show                                              | Devices, language/UI preferences, sharing and per-person history                          |
+| Shared household               | Drive/file storage, possibly a shared calendar and messaging group                                                                                    | Ownership, editing permissions, preferred clients and messaging channel                   |
+| TV users                       | A useful screen interface for opening apps and watching content                                                                                       | Input device, audio, app launcher/media UI, control handoff with AI                       |
 
-- A person can find their services without learning server internals.
-- Mobile photo uploads can be checked for success; upload and backup status are
-  clearly different.
-- Personal libraries stay private unless explicitly shared.
-- A service outage does not make a local password database inaccessible.
-- A new device can be onboarded with a short, documented process.
+Jellyfin and Immich were examples of desired service interactions, not claims
+that those services are installed. OpenClaw was an example of a possible different
+research tool, not a selection. T3 Code was mentioned as a coding-workflow example;
+its exact intended project and role need confirmation.
 
-### Research
+## Existing hardware: user-reported
 
-- A source can be stored with its origin, date, licensing constraints, and notes.
-- Search results lead back to the original material, not only an AI summary.
-- An experiment can identify its code revision, environment, inputs, and outputs.
-- A derived index can be rebuilt without losing original sources or annotations.
-- Restricted material does not become accessible through a shared search index.
+| Item                    | What is known                                                                                                     |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Starting machine        | Existing Dell Micro PC                                                                                            |
+| Current OS and desktop  | Fedora Atomic with GNOME; exact variant/version unknown                                                           |
+| Physical display        | Already connected to the household's non-smart TV                                                                 |
+| Current screen use      | Mainly opening one app to watch something; GNOME feels poorly matched                                             |
+| Existing data           | Ash reports nothing important needs preserving and is willing to reformat                                         |
+| Expansion               | New hardware can be considered in the future; begin with this machine                                             |
+| Detailed specifications | To be supplied later; CPU, RAM, storage, GPU and upgrade limits unverified                                        |
+| Current data            | User estimates less than 500 GB across the present collection                                                     |
+| Growth target           | Roughly 4–5 TB of working storage, plus a separate backup destination; retention/headroom still open              |
+| Procurement             | UK, Turkey, China, Saudi Arabia, Qatar and EU sourcing are possible; used/refurbished acceptable                  |
+| Hardware budget scope   | Storage, backup, UPS and audio peripherals should be considered together; taxes excluded from the requested scope |
 
-### Developer
+Ash has discussed a roughly USD 1,000 hardware goal for local/offline home
+intelligence; exact shopping plan and purchase timing are open. This is not a
+quoted build cost or purchase approval.
 
-- A trusted user can connect to a server workspace with an editor or SSH.
-- Recreating a development environment does not require changing the host OS.
-- Long builds and agent tasks cannot consume the resources reserved for family use.
-- Untrusted tasks cannot read family data, host credentials, or backup repositories.
-- Work in progress survives loss of a terminal session and has an explicit backup policy.
+The imported 16 GB RAM / 1 TB configuration is not confirmed. Willingness to
+reformat is planning context; no disk action is part of this repository work.
 
-## Proposed quality priorities
+## Current preferences
 
-In conflicts, prefer:
+- Hermes is the selected starting agent platform under Ash's delegated choice;
+  alternatives and replacement triggers are documented, not permanently excluded.
+- A powerful, evolving AI with a consistent conversational personality and
+  lasting memories is central to the experience; character details are open.
+- Current discovery should explain available technology and capabilities first;
+  character/name/voice details can be discussed later.
+- Explore one or several persistent bots per person, each using many skills,
+  and communication between bots acting for different people. A concrete example
+  is asking a brother's bot to consider a calendar request or notify its owner.
+- Ash's tentative starting pattern is an advanced personal environment while
+  family members mainly get easy chat and services; specialist needs may use
+  other applications or agents.
+- The AI should have its own persistent computer, accounts and permissions,
+  with broad ability to act across the server and open/control applications.
+- The physical TV is part of the desired experience, not merely an admin monitor.
+- Skills and other valuable state should survive changes of agent or provider.
+- Voice/hearing, more local/offline inference, and additional hardware are
+  possible later directions. No timing or hardware capability is established.
+- First-version intelligence can use cloud/API models. Local/offline everyday
+  control is a hardware goal; coding and research may continue to use APIs.
 
-1. Recoverability and protection of irreplaceable data.
-2. Security boundaries and privacy.
-3. Ease of everyday family use.
-4. Maintainability by one person.
-5. Features and experimentation.
+Precise authority, per-person privacy, and the meaning of lossless replacement
+are still open. See [agent computer](design/companion.md), [security](operations/access-and-privacy.md),
+and [portability](design/data-and-portability.md).
 
-This order needs discussion. In particular, a “research machine with useful home
-services” may need a different design from a “family appliance with spare lab capacity.”
+## Questions we will discover progressively
 
-## What private-first should mean
+Exact clients and user journeys; family identities and sharing; cloud/API privacy
+and budget; media and research collection sizes; agent permissions; TV controls;
+hardware specifications; network reachability; backup destinations; maintenance
+tolerance; and the first experience worth trying.
 
-- Application access is limited to approved local networks and enrolled remote devices by default.
-- An internet outage does not prevent core local use where applications support it.
-- Data is not sent to hosted AI, telemetry, or external integrations without an explicit choice.
-- Offsite backup may still be encrypted storage at a third party; private-first
-  does not automatically mean “no external dependencies.”
-- Public HTTPS certificates, DNS hosting, software downloads, Git hosting, and
-  a possible relay each have separate privacy implications.
-
-The exact acceptable external dependencies remain open.
-
-## Initial non-goals to consider
-
-- High availability or uninterrupted service during host maintenance.
-- A cluster, Kubernetes, or a general-purpose cloud platform.
-- Rebuilding existing photo, file-sync, and reading applications inside a dashboard.
-- A native application for every device.
-- An AI with unattended administrator access.
-- Moving all repositories away from GitHub simply because a server exists.
-- Selecting every application before the first useful workflow works.
-
-These are scope recommendations, not permanent exclusions.
-
-## Requirements that must become measurable
-
-| Topic | What we need to decide |
-| --- | --- |
-| People | Number of users, age/access needs, administrator and recovery contact |
-| Devices | Actual phone, TV, laptop, and desktop operating systems |
-| Reliability | Acceptable outage duration and maintenance windows |
-| Recovery | Acceptable data loss and recovery time per data class |
-| Capacity | Current data size, annual growth, concurrent use, compute workloads |
-| Privacy | Which external services are acceptable, for which data |
-| Cost | Hardware budget, electricity, offsite storage, possible domain or relay |
-| Maintenance | Sustainable monthly effort and who acts on alerts |
-| Language | Arabic/English UI, right-to-left support, search and OCR needs |
-| First value | The single workflow that would make an initial release useful |
-
-“Always-on” describes intent, not an uptime guarantee. One host remains one
-failure domain, regardless of how many containers or VMs run on it.
+These are a discovery backlog, not a questionnaire to finish before useful
+discussion. The next round lives in [decisions](decisions.md#next-discussion).

@@ -1,0 +1,257 @@
+(() => {
+  "use strict";
+
+  const project = window.HOMELAB;
+  const tools = window.HOMELAB_TOOLS;
+  const $ = (selector) => document.querySelector(selector);
+  const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+  const paths = {
+    orbit: '<circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="4" ry="10" transform="rotate(40 12 12)"/><circle cx="12" cy="12" r="1.7"/>',
+    cpu: '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>',
+    brain: '<path d="M12 5a4 4 0 0 0-7 2 4 4 0 0 0-1 7 4 4 0 0 0 8 3V5Zm0 0a4 4 0 0 1 7 2 4 4 0 0 1 1 7 4 4 0 0 1-8 3M5 7l3 2m-4 5 4-1m11-6-3 2m4 5-4-1"/>',
+    house: '<path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/>',
+    monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/>',
+    shield: '<path d="M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6zM8 12l3 3 5-6"/>',
+    code: '<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/>',
+    users: '<circle cx="9" cy="7" r="3"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M16 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5v3"/>',
+    book: '<path d="M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3zM12 6v15"/>',
+    layers: '<path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>',
+    flag: '<path d="M4 22V3h15l-4 5 4 5H4"/>',
+    external: '<path d="M13 3h8v8m0-8L10 14m9 0v7H3V5h7"/>',
+    search: '<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',
+    menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',
+    moon: '<path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/>',
+    download: '<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>',
+  };
+  const icon = (name) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${paths[name] ?? paths.layers}</svg>`;
+  const sections = [{ id: "overview", title: "Overview", icon: "orbit" }, ...project.sections];
+  const completed = new Set(load("checklist", []));
+  const tasks = project.next.flatMap((phase) => phase.tasks);
+  const countDone = () => tasks.filter((task) => completed.has(task.id)).length;
+  const statuses = ["Baseline", "Trial", "Open", "Idea", "Deferred"];
+
+  function load(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(`homelab.${key}`)) ?? fallback; }
+    catch { return fallback; }
+  }
+
+  function save(key, value) {
+    try { localStorage.setItem(`homelab.${key}`, JSON.stringify(value)); return true; }
+    catch { return false; }
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const button = $("#theme");
+    const label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    button.innerHTML = icon(theme === "dark" ? "sun" : "moon");
+    button.title = label;
+    button.setAttribute("aria-label", label);
+  }
+
+  function heading(title, description, label = "HomeLab / Workspace") {
+    return `<header class="page-head"><div class="eyebrow">${esc(label)}</div>
+      <h1>${esc(title)}</h1><p>${esc(description)}</p></header>`;
+  }
+
+  function overview() {
+    return `${heading("My HomeLab", project.intro, "Personal workspace")}
+      <div class="overview-grid">${project.devices.map((device) => `
+        <a class="overview-card" href="#devices/${esc(device.id)}">
+          <div class="overview-card-top">${icon(device.icon)}${icon("external")}</div>
+          <h2>${esc(device.title)}</h2><p>${esc(device.summary)}</p>
+        </a>`).join("")}</div>
+      <div class="overview-progress">
+        <div><h2>Next steps</h2><p>${countDone()} of ${tasks.length} checklist items complete</p></div>
+        <a class="btn primary" href="#next">Open checklist</a>
+      </div>
+      <div class="section-heading"><h2>Workspace</h2></div>
+      <div class="overview-grid">${project.sections.filter(({ id }) => id === "projects" || id === "tools").map((item) => `
+        <a class="overview-card" href="#${esc(item.id)}">
+          <div class="overview-card-top">${icon(item.icon)}${icon("external")}</div>
+          <h3>${esc(item.title)}</h3><p>${esc(item.subtitle)}</p>
+        </a>`).join("")}</div>`;
+  }
+
+  function devices(id) {
+    const device = project.devices.find((item) => item.id === id) ?? project.devices[0];
+    return `<div class="panel">
+      <div class="segments" role="group" aria-label="Device records">
+        ${project.devices.map((item) => `<a href="#devices/${esc(item.id)}"${device === item ? ' aria-current="true"' : ""}>${esc(item.title)}</a>`).join("")}
+      </div>
+      <div class="hw-header"><div class="row-icon">${icon(device.icon)}</div>
+        <div><h2>${esc(device.name)}</h2><p>${esc(device.summary)}</p></div>
+      </div>
+      <dl class="facts">${device.facts.map(([label, fact]) => `<div class="kv"><dt>${esc(label)}</dt><dd>${esc(fact)}</dd></div>`).join("")}</dl>
+    </div>`;
+  }
+
+  function projects() {
+    return `<div class="cards">${project.projects.map((item) => `<article class="card">
+      <div class="card-icon">${icon(item.icon)} <span class="stage">${esc(item.status)}</span></div>
+      <h2>${esc(item.title)}</h2><p>${esc(item.description)}</p>
+    </article>`).join("")}</div>`;
+  }
+
+  function catalog() {
+    return `<div class="panel">
+      <div class="tabgrid" role="group" aria-label="Tool categories">
+        <button type="button" class="tab" data-group="all" aria-pressed="true">All categories</button>
+        ${tools.map((group, index) => `<button type="button" class="tab" data-group="${index}" aria-pressed="false">${icon(group.icon)}${esc(group.title)}</button>`).join("")}
+      </div>
+      <div class="toolbar">
+        <label class="search">${icon("search")}<input type="search" id="tool-query" aria-label="Search tools" placeholder="Search tools…"></label>
+        <label class="catalog-filter">Status <select id="tool-status">
+          <option value="">All statuses</option>
+          ${statuses.map((status) => `<option>${esc(status)}</option>`).join("")}
+        </select></label>
+      </div>
+      <p class="eyebrow" id="tool-count" role="status"></p><div id="tool-results"></div>
+    </div>`;
+  }
+
+  function filterTools() {
+    const query = $("#tool-query").value.trim().toLowerCase();
+    const status = $("#tool-status").value;
+    const group = $("[data-group][aria-pressed=true]").dataset.group;
+    const groups = group === "all" ? tools : [tools[Number(group)]];
+    let count = 0;
+    const results = groups.map((category) => {
+      const items = category.items.filter(([name, description, , itemStatus = "Open"]) =>
+        (!status || status === itemStatus) && `${name} ${description}`.toLowerCase().includes(query));
+      count += items.length;
+      if (!items.length) return "";
+      return `<section class="tool-group"><h2>${icon(category.icon)} ${esc(category.title)}</h2>
+        <div class="row-list">${items.map(([name, description, url, itemStatus = "Open"]) => `<article class="data-row">
+          <div class="row-body"><strong>${esc(name)}</strong><p>${esc(description)}</p></div>
+          <span class="stage">${esc(itemStatus)}</span>
+          ${/^https?:\/\//i.test(url) ? `<a class="external" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="Source for ${esc(name)}">${icon("external")}</a>` : ""}
+        </article>`).join("")}</div>
+      </section>`;
+    }).join("");
+    $("#tool-count").textContent = `${count} ${count === 1 ? "entry" : "entries"}`;
+    $("#tool-results").innerHTML = results || '<p class="empty">No matches. Try another category, status, or search term.</p>';
+  }
+
+  function next() {
+    return `<div class="panel">
+      <div class="progress-top"><h2>Planning checklist</h2><p id="checklist-count" class="tiny" role="status"></p></div>
+      <progress id="checklist-meter" class="checklist-meter" max="${tasks.length}" aria-label="Checklist progress"></progress>
+      ${project.next.map((phase) => `<section class="phase">
+        <h3>${esc(phase.title)}</h3>
+        <div class="phase-tasks">${phase.tasks.map((task) => `
+          <label class="task"><input type="checkbox" data-task="${esc(task.id)}"${completed.has(task.id) ? " checked" : ""}>
+            <span>${esc(task.title)}</span></label>`).join("")}
+        </div></section>`).join("")}
+      <div class="settings-actions"><button type="button" class="btn" id="export">${icon("download")} Download Markdown</button></div>
+    </div>`;
+  }
+
+  function updateChecklist() {
+    const count = countDone();
+    $("#checklist-count").textContent = `${count} / ${tasks.length} complete`;
+    $("#checklist-meter").value = count;
+  }
+
+  function exportChecklist() {
+    const markdown = "# HomeLab next steps\n\n" + project.next.map((phase) =>
+      `## ${phase.title}\n\n${phase.tasks.map((task) =>
+        `- [${completed.has(task.id) ? "x" : " "}] ${task.title}`).join("\n")}`).join("\n\n") + "\n";
+    const url = URL.createObjectURL(new Blob([markdown], { type: "text/markdown" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "homelab-next.md";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }
+
+  function render(focus = false) {
+    const [page, detail] = location.hash.slice(1).split("/");
+    const section = sections.find(({ id }) => id === page) ?? sections[0];
+    const views = { devices, projects, tools: catalog, next };
+    $("#content").innerHTML = section.id === "overview" ? overview() :
+      heading(section.title, section.subtitle) + views[section.id](detail);
+    $("#breadcrumb").textContent = `HomeLab / ${section.title}`;
+    document.title = `HomeLab — ${section.title}`;
+    document.querySelectorAll("[data-nav]").forEach((link) => {
+      const active = link.dataset.nav === section.id;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+    if (section.id === "tools") filterTools();
+    if (section.id === "next") updateChecklist();
+    if (focus) {
+      $("#main").focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function toggleMenu(open) {
+    $("#sidebar").classList.toggle("open", open);
+    $("#menu").setAttribute("aria-expanded", String(open));
+    $("#menu").setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  }
+
+  $("#navigation").innerHTML = sections.map((section) => `
+    <a href="#${esc(section.id)}" data-nav="${esc(section.id)}">${icon(section.icon)}${esc(section.title)}</a>`).join("");
+  $("#footer").textContent = "Local planning workspace · No live services or device controls";
+  $("#menu").innerHTML = icon("menu");
+  $("#menu").addEventListener("click", () => {
+    const open = !$("#sidebar").classList.contains("open");
+    toggleMenu(open);
+    if (open) $('#navigation [aria-current="page"]').focus();
+  });
+  $("#sidebar").addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (!link || !$("#sidebar").classList.contains("open")) return;
+    toggleMenu(false);
+    if (link.hash === location.hash) $("#main").focus();
+  });
+  $(".skip").addEventListener("click", (event) => {
+    event.preventDefault();
+    $("#main").focus();
+  });
+  $("#theme").addEventListener("click", () => {
+    const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(theme);
+    save("theme", theme);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && $("#sidebar").classList.contains("open")) {
+      toggleMenu(false);
+      $("#menu").focus();
+    }
+  });
+  $("#content").addEventListener("click", (event) => {
+    const group = event.target.closest("[data-group]");
+    if (group) {
+      $("[data-group][aria-pressed=true]").setAttribute("aria-pressed", "false");
+      group.setAttribute("aria-pressed", "true");
+      filterTools();
+    }
+    if (event.target.closest("#export")) exportChecklist();
+  });
+  $("#content").addEventListener("input", (event) => {
+    if (event.target.id === "tool-query") filterTools();
+  });
+  $("#content").addEventListener("change", (event) => {
+    if (event.target.id === "tool-status") filterTools();
+    const task = event.target.dataset.task;
+    if (!task) return;
+    if (event.target.checked) completed.add(task);
+    else completed.delete(task);
+    updateChecklist();
+    if (!save("checklist", [...completed])) {
+      $("#checklist-count").textContent += " · Changes won't be saved after closing this page.";
+    }
+  });
+  window.addEventListener("hashchange", () => {
+    toggleMenu(false);
+    render(true);
+  });
+  applyTheme(load("theme", "dark") === "light" ? "light" : "dark");
+  render();
+})();

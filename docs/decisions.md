@@ -1,134 +1,108 @@
-# Decisions and open questions
+# Choices and discussion
 
-## Confirmed scope
+Owns cross-cutting choices and the next useful conversation. User context is
+in [vision](vision.md); per-project choices are in the [catalog](ai-homelab-master-list.md).
 
-The user requested substantial refinement and organized Markdown documentation
-of an initial idea, with further discussion expected.
+## Working agreement
 
-No technical decision or first release has yet been confirmed in this repository.
-The original proposal's “confirmed,” “selected,” and “final architecture” wording
-does not carry approval into this register.
+This project is discussion and research. All ideas and technical choices can
+change. We will develop the design through concrete options and small rounds
+of questions, updating the documents as Ash explains more. No deployment is
+implied by documenting a preference or recommendation.
 
-## Proposed decision register
+## Status vocabulary
 
-Every row below is **Proposed** unless explicitly marked otherwise.
+Use these terms here and in the catalog. Status is about our intended use,
+not installation, upstream maturity, or verification.
 
-| ID | Topic | Recommended direction | Why / what could change it |
-| --- | --- | --- | --- |
-| D01 | Host | One NixOS host initially | Matches the proposal; revisit if family reliability and risky experiments cannot coexist |
-| D02 | Configuration | Flakes + systemd; Home Manager only where useful | Reproducible inputs and clear service ownership without forcing user config into infrastructure |
-| D03 | Exposure | Private apps by default | Limits attack surface; public sharing needs its own decision |
-| D04 | Runtime | Native where support is good; compatible containers otherwise | Support/recovery quality wins over a blanket packaging rule |
-| D05 | Containers | Podman + Quadlet as a candidate default | Verify NixOS integration and app support before standardizing |
-| D06 | Storage | Select after hardware/data inventory | No justified filesystem or redundancy choice yet |
-| D07 | Recovery | Independent encrypted backups and tested restores before important migration | Configuration rollback and mirrors do not protect all data |
-| D08 | Remote access | Evaluate plain WireGuard first | Reachability, enrollment, roaming, and acceptable relay dependencies may change the choice |
-| D09 | HTTPS/DNS | Caddy; choose naming and trust model together | Native/mobile client compatibility may favor public DNS-01 certificates |
-| D10 | Secrets | SOPS + age runtime integration with independent key recovery | Exact integration and key custody are unresolved |
-| D11 | Identity | Per-person app accounts initially | SSO only after compatibility and recovery needs justify it |
-| D12 | Custom interface | Responsive website; navigation before deep integration | First useful workflow may not need a dashboard |
-| D13 | Development | Keep existing remotes; project environments; scoped workspaces | Remote hosting is separate from workspace location |
-| D14 | Agents | Disposable least-privilege tasks; separate kernel for higher risk | More isolation is justified by risk, not fashion |
-| D15 | Assistant | Optional narrow read-only experiment after authorization works | No assumed model, hardware, or need for universal indexing |
-| D16 | Growth | One complete workflow at a time | Reduces operational debt and makes recovery testable |
-| D17 | Heavy compute | Reserve essential resources; measure before buying hardware | Actual workload and available devices are unknown |
+| Status    | Meaning                                                                    |
+| --------- | -------------------------------------------------------------------------- |
+| Undecided | Open idea or option; neither adopted nor rejected                          |
+| Leaning   | Current user preference; still provisional                                 |
+| Evaluate  | User agreed to compare or trial it; not adoption                           |
+| Use       | Explicit user selection for a stated scope; may later change               |
+| Defer     | Revisit under a stated condition or after another need is met              |
+| Reject    | Not suitable for a stated scope; retain why and reconsideration conditions |
+| Idea only | Want a named capability or experience without adopting that product        |
+| Retired   | Previously selected, subsequently replaced; retain the reason              |
 
-**Deferred recommendations:** Kubernetes, permanent VMs for every service,
-unattended AI administration, wholesale Git migration, mandatory native clients,
-and ephemeral-root complexity in the first slice.
+For a consequential choice record status, scope, date, user rationale, evidence,
+and what could change it. An agent recommendation alone cannot create Use,
+Reject, or Defer. Scope matters: one OS can be rejected as the host and used as
+a guest. No accepted choice is permanent.
 
-**Open rather than deferred:** research workflow, local display purpose, SSO need,
-filesystem choice, first application, hardware purchases, offsite destination.
+## Delegated selection
 
-## How a decision becomes accepted
+On 2026-11-17 Ash asked the agent to compare, choose and document the result.
+The selections below use that explicit delegation. They remain revisable
+planning decisions, not deployment authorization or claims of tested operation.
+The detailed rationale and alternatives live in [companion](design/companion.md#selected-starting-platform).
 
-For each consequential choice, record:
+## Current decision register
 
-- Decision ID and an explicit accepted status.
-- The agreed outcome, scope, and relevant constraints.
-- Alternatives considered and why this option wins.
-- Consequences, unresolved risks, and what would trigger reconsideration.
-- Reference to the discussion or approval that established it.
+Updated 2026-11-17. No complete technical stack is selected.
 
-Do not mark something accepted because implementation happened to start.
-Do not silently overwrite an accepted decision; supersede it with a reason.
+| ID  | Choice                                 | Status    | Current thinking / what changes it                                                                                                                                                      |
+| --- | -------------------------------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D01 | Foundation and physical TV             | Undecided | Compare a direct Linux install with a virtualization host, including HDMI/graphics and the current Fedora baseline; exact hardware comes later.                                         |
+| D02 | Configuration and deployment ownership | Undecided | Nix, image-based OS management, and conventional Linux automation remain options; depends on D01.                                                                                       |
+| D03 | Private access and data flows          | Use | 2026-11-17 delegated planning choice: cloud/API inference first; specific models/providers and allowed data scopes remain open. |
+| D04 | Application runtimes                   | Undecided | Native services, Compose, Podman/Quadlet, and VMs should be compared per workload.                                                                                                      |
+| D05 | Container/service lifecycle            | Undecided | Compare Quadlet, OS-managed declarations and application-native deployment; choose a clear owner per deployment.                                                                        |
+| D06 | Storage and hardware layout            | Undecided | Start on the existing Dell; no filesystem, RAM/storage capacity, or expansion purchase selected.                                                                                        |
+| D07 | Backup and recovery                    | Undecided | Need to preserve valuable work and state; destinations, schedule, and tolerable loss not defined.                                                                                       |
+| D08 | Remote access                          | Undecided | WireGuard, Tailscale/Headscale and other routes are catalog candidates; network facts unknown.                                                                                          |
+| D09 | Service naming and HTTPS               | Undecided | Internal names/private trust versus owned-domain certificates; depends on clients.                                                                                                      |
+| D10 | Credentials and authority              | Undecided | Broad agent/server control desired; distinguish app accounts, desktop session, and OS administration.                                                                                   |
+| D11 | Family identity and sharing            | Use | 2026-11-17 delegated planning choice: private person-level server environments, multiple bots per person, deliberately shared spaces; profiles alone are insufficient. Packaging, administrator trust and recovery still open. |
+| D12 | TV and other interfaces                | Leaning   | Dell directly drives the existing non-smart TV; prefer a useful app/media interface over the current general GNOME desktop. Exact UI open.                                              |
+| D13 | Coding workspaces                      | Undecided | Persistent development work with specialist coding tools; VM versus containers depends on hardware and desired independence.                                                            |
+| D14 | Persistent agent and disposable tasks  | Undecided | A durable personal environment is wanted; individual risky experiments may still be disposable.                                                                                         |
+| D15 | Personal-agent software                | Use | 2026-11-17 delegated planning choice: Hermes is the initial runtime; OpenClaw is the fallback and Nod deferred for household core. See companion rationale and acceptance tests. |
+| D16 | Delivery order                         | Undecided | Discuss the foundation first while using real workflows to refine it; no fixed release stages.                                                                                          |
+| D17 | Compute and future expansion           | Undecided | Begin on Dell; local/offline models, more hardware and voice can follow when useful and feasible.                                                                                       |
+| D18 | Portability                            | Leaning   | Preserve skills and valuable state across agents, models, APIs and subscriptions; exact migration guarantees need design.                                                               |
+| D19 | People, bots, and shared spaces        | Use | 2026-11-17 delegated planning choice: persistent personal/specialist bots, reusable skills and attributed bot requests; start validation with two test identities, then expand. Person-level access boundaries still need design and tests. |
+| D20 | Character details                      | Defer     | 2026-11-17: Ash wants personality and lasting memory, but prefers technology/capability discovery before choosing name, style, voice or character.                                      |
+| D21 | State across devices | Use | 2026-11-17 delegated planning choice: server-authoritative chats, memory, bot accounts, skills and jobs; devices connect to the same owner environment. No live profile-folder sync; client continuity/caches need validation. |
+| D22 | Shared skill distribution | Use | 2026-11-17 delegated planning choice: reviewed versioned server library, read-only releases and private writable drafts; test/publish/adopt/revert separately from runtime updates. |
+| D23 | Family clients | Evaluate | 2026-11-17 delegated planning choice: evaluate Hermes browser workspace across Android/iOS/macOS/Linux and remote Desktop on supported laptops. Mobile later if compatible; Telegram optional. Reconsider runtime if family UX requires substantial custom infrastructure. |
 
-## Questions for our next discussion
+Earlier blanket preferences for NixOS, native-first deployment, a read-only
+assistant added late, and permanent feature exclusions have been replaced by
+the open choices above. Git retains the earlier wording; it is not a second
+specification.
 
-Start with the first question, then work through the others as needed. This is
-not a request to answer a long questionnaire before we can talk.
+## Next discussion
 
-### 1. What should this project feel like?
+The user identified missing family identity, device continuity and maintenance
+design. The selected concept is private server-side environments with several
+bots per owner and server-authoritative state. Evaluate browser workspace access
+and remote Desktop; Hermes Mobile is a later optional client, Telegram an optional
+channel. Three household members have laptops; computers are macOS/Linux and
+phones mostly Android with one iPhone. See [family access](design/experience.md#family-access-the-missing-connection).
 
-Is the main goal a dependable family appliance, a personal research/development
-machine, or a custom integrated product whose home services are part of the experience?
+Architecture choices D11/D21/D22 are recorded; complete client usability remains
+unverified. The official mobile page is a beta waitlist. Browser workspace and
+machine-management dashboard are different surfaces, both requiring appropriate
+owner boundaries. Internal peer requests and user notifications need separate
+tests. Do not build a custom family app before evaluating the existing workspace.
 
-**Why it matters:** this changes acceptable downtime, isolation, compute sharing,
-and whether building the custom website is central or optional.
+The comparison has produced a starting choice: Hermes, native memory/skills,
+cloud/API inference and a prototype baseline retaining existing Fedora Atomic.
+OpenClaw is the fallback; Nod is deferred for the household core. D01 stays open
+for final OS/layout; neither a reinstall nor a fixed guest count is selected.
 
-### 2. What is the first workflow worth shipping?
+Next work is prototype design and validation planning: two owners with two bots
+each, phone/laptop conversation resume, private boundaries, skill release/revert,
+calendar request with real outcomes, memory correction, browser persistence,
+provider switch and state recovery. Actual trials need implementation authorization.
 
-If the first useful version could do only one thing, what should it do, and for whom?
+Next focused discussion: should a person's specialist bots share selected personal
+context by default, or start with separate memory and receive explicit handoffs?
+Also resolve administrator recovery rights and the first research/service task;
+these choices must not be invented from the generic word “profile.”
 
-**Why it matters:** selects the first vertical slice without pretending the full
-proposal is the initial release.
-
-### 3. What hardware and data already exist?
-
-What are the home PC's actual CPU/RAM/disks, what important data is already
-stored, and which other compute devices are really available?
-
-**Why it matters:** storage, inference, virtualization, electricity, and capacity.
-Do not include serial numbers, keys, or private inventories in public docs.
-
-### 4. Who will use it, from which devices?
-
-Which family members need accounts, which phone/TV/computer clients matter,
-and is Arabic/RTL support a requirement?
-
-**Why it matters:** app choice, certificate trust, identity, onboarding, and UI.
-
-### 5. What does research mean here?
-
-Academic papers and citations, personal knowledge, datasets and notebooks,
-AI experiments, or something else?
-
-**Why it matters:** the original idea leaves this domain least defined.
-
-### 6. What loss and downtime are acceptable?
-
-For photos, documents, research notes, and code, how much recent work could be
-lost, and how long could service recovery take?
-
-**Why it matters:** backup frequency, destinations, capacity, recovery effort,
-and whether a single host is acceptable.
-
-### 7. What external dependencies are acceptable?
-
-Are an owned domain, encrypted offsite storage, GitHub, a relay/VPS, managed VPN
-coordination, or external AI allowed—and for which data?
-
-**Why it matters:** “private-first” otherwise has several incompatible interpretations.
-
-### 8. What is the network situation?
-
-Is remote access needed immediately? What do we know about CGNAT, IPv6, router
-control, and upload bandwidth?
-
-**Why it matters:** determines whether plain WireGuard is practical and whether
-remote use belongs in the first slice.
-
-### 9. What are Nahhasio and BookOrbit today?
-
-Which repositories are intended, what exists already, and which features are
-essential versus ideas?
-
-**Why it matters:** no release/API claim can be trusted until project identity is clear.
-
-### 10. How much operating work is sustainable?
-
-What is the budget, acceptable recurring cost, maintenance time, and fallback
-if the administrator is unavailable?
-
-**Why it matters:** a system that works only while its owner constantly fixes it
-does not meet the proposed appliance goal.
+Exact Dell specifications and the physical TV session determine the final
+platform. Local-model sizing, purchases, service choices and research-app
+selection remain open; do not infer them from the agent-runtime decision.
