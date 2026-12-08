@@ -2,6 +2,7 @@
   "use strict";
 
   const project = window.HOMELAB;
+  const review = window.HOMELAB_REVIEW;
   const tools = window.HOMELAB_TOOLS;
   const $ = (selector) => document.querySelector(selector);
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) =>
@@ -30,7 +31,14 @@
   const completed = new Set(load("checklist", []));
   const tasks = project.next.flatMap((phase) => phase.tasks);
   const countDone = () => tasks.filter((task) => completed.has(task.id)).length;
-  const statuses = ["Baseline", "Trial", "Open", "Idea", "Deferred"];
+  const shortlist = window.HOMELAB_TOOL_SHORTLIST;
+  const statuses = window.HOMELAB_TOOL_STATUSES;
+
+  function sourceLink(url, label, iconOnly = false) {
+    if (!/^https?:\/\//i.test(url)) return "";
+    return `<a class="${iconOnly ? "external" : "source-link"}" href="${esc(url)}" target="_blank" rel="noopener noreferrer"
+      ${iconOnly ? `aria-label="${esc(label)}"` : ""}>${iconOnly ? "" : esc(label)}${icon("external")}</a>`;
+  }
 
   function load(key, fallback) {
     try { return JSON.parse(localStorage.getItem(`homelab.${key}`)) ?? fallback; }
@@ -68,7 +76,7 @@
         <a class="btn primary" href="#next">Open checklist</a>
       </div>
       <div class="section-heading"><h2>Workspace</h2></div>
-      <div class="overview-grid">${project.sections.filter(({ id }) => id === "projects" || id === "tools").map((item) => `
+      <div class="overview-grid">${project.sections.filter(({ id }) => ["projects", "review", "tools"].includes(id)).map((item) => `
         <a class="overview-card" href="#${esc(item.id)}">
           <div class="overview-card-top">${icon(item.icon)}${icon("external")}</div>
           <h3>${esc(item.title)}</h3><p>${esc(item.subtitle)}</p>
@@ -78,13 +86,17 @@
   function devices(id) {
     const device = project.devices.find((item) => item.id === id) ?? project.devices[0];
     return `<div class="panel">
-      <div class="segments" role="group" aria-label="Device records">
-        ${project.devices.map((item) => `<a href="#devices/${esc(item.id)}"${device === item ? ' aria-current="true"' : ""}>${esc(item.title)}</a>`).join("")}
-      </div>
+      ${sectionLinks("devices", "Device records", project.devices, device)}
       <div class="hw-header"><div class="row-icon">${icon(device.icon)}</div>
         <div><h2>${esc(device.name)}</h2><p>${esc(device.summary)}</p></div>
       </div>
       <dl class="facts">${device.facts.map(([label, fact]) => `<div class="kv"><dt>${esc(label)}</dt><dd>${esc(fact)}</dd></div>`).join("")}</dl>
+    </div>`;
+  }
+
+  function sectionLinks(route, label, items, selected) {
+    return `<div class="segments" role="group" aria-label="${esc(label)}">
+      ${items.map((item) => `<a href="#${route}/${esc(item.id)}"${selected === item ? ' aria-current="true"' : ""}>${esc(item.title)}</a>`).join("")}
     </div>`;
   }
 
@@ -93,6 +105,22 @@
       <div class="card-icon">${icon(item.icon)} <span class="stage">${esc(item.status)}</span></div>
       <h2>${esc(item.title)}</h2><p>${esc(item.description)}</p>
     </article>`).join("")}</div>`;
+  }
+
+  function stackReview(id) {
+    const topic = review.topics.find((item) => item.id === id) ?? review.topics[0];
+    return `<div class="panel">
+      ${sectionLinks("review", "Review topics", review.topics, topic)}
+      <header class="review-heading">
+        <p class="eyebrow">Sources checked <time datetime="${esc(review.checked)}">${esc(review.checked)}</time></p>
+        <h2>${esc(topic.title)}</h2><p>${esc(topic.summary)}</p>
+      </header>
+      ${topic.findings.map((item) => `<article class="review-row">
+        <header><h3>${esc(item.title)}</h3>${item.label ? `<span class="stage">${esc(item.label)}</span>` : ""}</header>
+        <p>${esc(item.text)}</p>
+        ${item.sources?.length ? `<div class="sources">${item.sources.map(({ url, label }) => sourceLink(url, label)).join("")}</div>` : ""}
+      </article>`).join("")}
+    </div>`;
   }
 
   function catalog() {
@@ -105,29 +133,34 @@
         <label class="search">${icon("search")}<input type="search" id="tool-query" aria-label="Search tools" placeholder="Search tools…"></label>
         <label class="catalog-filter">Status <select id="tool-status">
           <option value="">All statuses</option>
+          <option value="shortlist">Shortlist (baseline, trial, watch)</option>
           ${statuses.map((status) => `<option>${esc(status)}</option>`).join("")}
         </select></label>
+        <button type="button" class="btn" id="clear-tools">Clear filters</button>
       </div>
       <p class="eyebrow" id="tool-count" role="status"></p><div id="tool-results"></div>
     </div>`;
   }
 
   function filterTools() {
-    const query = $("#tool-query").value.trim().toLowerCase();
+    const words = $("#tool-query").value.toLowerCase().split(/\s+/).filter(Boolean);
     const status = $("#tool-status").value;
     const group = $("[data-group][aria-pressed=true]").dataset.group;
     const groups = group === "all" ? tools : [tools[Number(group)]];
     let count = 0;
     const results = groups.map((category) => {
-      const items = category.items.filter(([name, description, , itemStatus = "Open"]) =>
-        (!status || status === itemStatus) && `${name} ${description}`.toLowerCase().includes(query));
+      const items = category.items.filter(([name, description, , itemStatus = "Open"]) => {
+        const matchesStatus = !status || (status === "shortlist" ? shortlist.includes(itemStatus) : itemStatus === status);
+        const text = `${name} ${description} ${category.title}`.toLowerCase();
+        return matchesStatus && words.every((word) => text.includes(word));
+      });
       count += items.length;
       if (!items.length) return "";
       return `<section class="tool-group"><h2>${icon(category.icon)} ${esc(category.title)}</h2>
         <div class="row-list">${items.map(([name, description, url, itemStatus = "Open"]) => `<article class="data-row">
           <div class="row-body"><strong>${esc(name)}</strong><p>${esc(description)}</p></div>
           <span class="stage">${esc(itemStatus)}</span>
-          ${/^https?:\/\//i.test(url) ? `<a class="external" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="Source for ${esc(name)}">${icon("external")}</a>` : ""}
+          ${sourceLink(url, `Source for ${name}`, true)}
         </article>`).join("")}</div>
       </section>`;
     }).join("");
@@ -170,7 +203,7 @@
   function render(focus = false) {
     const [page, detail] = location.hash.slice(1).split("/");
     const section = sections.find(({ id }) => id === page) ?? sections[0];
-    const views = { devices, projects, tools: catalog, next };
+    const views = { devices, projects, review: stackReview, tools: catalog, next };
     $("#content").innerHTML = section.id === "overview" ? overview() :
       heading(section.title, section.subtitle) + views[section.id](detail);
     $("#breadcrumb").textContent = `HomeLab / ${section.title}`;
@@ -225,12 +258,20 @@
       $("#menu").focus();
     }
   });
+  function selectToolGroup(group) {
+    $("[data-group][aria-pressed=true]").setAttribute("aria-pressed", "false");
+    group.setAttribute("aria-pressed", "true");
+    filterTools();
+  }
+
   $("#content").addEventListener("click", (event) => {
     const group = event.target.closest("[data-group]");
-    if (group) {
-      $("[data-group][aria-pressed=true]").setAttribute("aria-pressed", "false");
-      group.setAttribute("aria-pressed", "true");
-      filterTools();
+    if (group) selectToolGroup(group);
+    if (event.target.closest("#clear-tools")) {
+      $("#tool-query").value = "";
+      $("#tool-status").value = "";
+      selectToolGroup($('[data-group="all"]'));
+      $("#tool-query").focus();
     }
     if (event.target.closest("#export")) exportChecklist();
   });
