@@ -58,11 +58,8 @@
 
   function applyTheme(theme) {
     document.documentElement.dataset.theme = theme;
-    const button = $("#theme");
-    const label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
-    button.innerHTML = icon(theme === "dark" ? "sun" : "moon");
-    button.title = label;
-    button.setAttribute("aria-label", label);
+    $("#theme .control-icon").innerHTML = icon(theme === "dark" ? "sun" : "moon");
+    $("#theme-label").textContent = theme === "dark" ? "Light theme" : "Dark theme";
   }
 
   function heading(title, description) {
@@ -268,7 +265,6 @@
     const views = { devices, projects, review: stackReview, subscriptions: subscriptionPage, next };
     $("#content").innerHTML = section.id === "overview" ? overview() :
       heading(section.title, section.subtitle) + views[section.id](detail);
-    $("#breadcrumb").textContent = section.title;
     document.title = `HomeLab — ${section.title}`;
     document.querySelectorAll("[data-nav]").forEach((link) => {
       const active = link.dataset.nav === section.id;
@@ -286,12 +282,11 @@
   function toggleMenu(open) {
     $("#sidebar").classList.toggle("open", open);
     $("#menu").setAttribute("aria-expanded", String(open));
-    $("#menu").setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
   }
 
   $("#navigation").innerHTML = sections.map((section) => `
     <a href="#${esc(section.id)}" data-nav="${esc(section.id)}">${icon(section.icon)}${esc(section.title)}</a>`).join("");
-  $("#menu").innerHTML = icon("menu");
+  $("#menu .control-icon").innerHTML = icon("menu");
   $("#menu").addEventListener("click", () => {
     const open = !$("#sidebar").classList.contains("open");
     toggleMenu(open);
@@ -318,6 +313,13 @@
       $("#menu").focus();
     }
   });
+  document.addEventListener("click", (event) => {
+    if ($("#sidebar").classList.contains("open") && !event.target.closest("#sidebar, #menu")) toggleMenu(false);
+  });
+  document.addEventListener("focusin", (event) => {
+    if ($("#sidebar").classList.contains("open") && !event.target.closest("#sidebar, #menu")) toggleMenu(false);
+  });
+  window.matchMedia("(max-width: 720px)").addEventListener("change", () => toggleMenu(false));
   function selectToolGroup(group) {
     $("[data-group][aria-pressed=true]").setAttribute("aria-pressed", "false");
     group.setAttribute("aria-pressed", "true");

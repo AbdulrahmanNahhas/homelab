@@ -17,19 +17,22 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="shell">
+    <button id="menu" type="button" class="btn mobile-menu" aria-controls="sidebar" aria-expanded="false">
+      <span class="control-icon" aria-hidden="true"></span><span>Menu</span>
+    </button>
     <aside class="sidebar" id="sidebar">
       <a href="#overview" class="brand">
         <img src="assets/eve.svg" alt="" width="32" height="32">
         <strong>HomeLab</strong>
       </a>
       <nav id="navigation" aria-label="Project sections"></nav>
+      <div class="sidebar-controls">
+        <button id="theme" type="button" class="btn">
+          <span class="control-icon" aria-hidden="true"></span><span id="theme-label">Theme</span>
+        </button>
+      </div>
     </aside>
     <div class="workspace">
-      <header class="topbar">
-        <button id="menu" type="button" class="icon-btn mobile-only" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"></button>
-        <div class="breadcrumb" id="breadcrumb">Overview</div>
-        <button id="theme" type="button" class="icon-btn" aria-label="Toggle theme" title="Toggle theme"></button>
-      </header>
       <main id="main" tabindex="-1">
         <div id="content"></div>
         <noscript><p>Enable JavaScript or open <a href="data/project.js">the project data</a>.</p></noscript>
