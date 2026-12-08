@@ -3,6 +3,7 @@
 
   const project = window.HOMELAB;
   const review = window.HOMELAB_REVIEW;
+  const subscriptions = window.HOMELAB_SUBSCRIPTIONS;
   const tools = window.HOMELAB_TOOLS;
   const $ = (selector) => document.querySelector(selector);
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) =>
@@ -28,9 +29,9 @@
   };
   const icon = (name) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${paths[name] ?? paths.layers}</svg>`;
   const sections = [{ id: "overview", title: "Overview", icon: "orbit" }, ...project.sections];
-  const completed = new Set(load("checklist", []));
-  const tasks = project.next.flatMap((phase) => phase.tasks);
-  const countDone = () => tasks.filter((task) => completed.has(task.id)).length;
+  const checklist = Object.entries(project.checklistGroups).map(([id, title]) => ({
+    id, title, tasks: project.next.filter((task) => task.status === id),
+  })).filter((group) => group.tasks.length);
   const shortlist = window.HOMELAB_TOOL_SHORTLIST;
   const statuses = window.HOMELAB_TOOL_STATUSES;
 
@@ -38,6 +39,10 @@
     if (!/^https?:\/\//i.test(url)) return "";
     return `<a class="${iconOnly ? "external" : "source-link"}" href="${esc(url)}" target="_blank" rel="noopener noreferrer"
       ${iconOnly ? `aria-label="${esc(label)}"` : ""}>${iconOnly ? "" : esc(label)}${icon("external")}</a>`;
+  }
+
+  function sourceLinks(sources) {
+    return sources?.length ? `<div class="sources">${sources.map(({ url, label }) => sourceLink(url, label)).join("")}</div>` : "";
   }
 
   function load(key, fallback) {
@@ -59,24 +64,23 @@
     button.setAttribute("aria-label", label);
   }
 
-  function heading(title, description, label = "HomeLab / Workspace") {
-    return `<header class="page-head"><div class="eyebrow">${esc(label)}</div>
-      <h1>${esc(title)}</h1><p>${esc(description)}</p></header>`;
+  function heading(title, description) {
+    return `<header class="page-head"><h1>${esc(title)}</h1><p>${esc(description)}</p></header>`;
   }
 
   function overview() {
-    return `${heading("My HomeLab", project.intro, "Personal workspace")}
+    return `${heading("My HomeLab", project.intro)}
       <div class="overview-grid">${project.devices.map((device) => `
         <a class="overview-card" href="#devices/${esc(device.id)}">
           <div class="overview-card-top">${icon(device.icon)}${icon("external")}</div>
           <h2>${esc(device.title)}</h2><p>${esc(device.summary)}</p>
         </a>`).join("")}</div>
       <div class="overview-progress">
-        <div><h2>Next steps</h2><p>${countDone()} of ${tasks.length} checklist items complete</p></div>
+        <div><h2>Next steps</h2><p>${esc(sections.find(({ id }) => id === "next").subtitle)}</p></div>
         <a class="btn primary" href="#next">Open checklist</a>
       </div>
       <div class="section-heading"><h2>Workspace</h2></div>
-      <div class="overview-grid">${project.sections.filter(({ id }) => ["projects", "review", "tools"].includes(id)).map((item) => `
+      <div class="overview-grid">${project.sections.filter(({ id }) => id !== "devices" && id !== "next").map((item) => `
         <a class="overview-card" href="#${esc(item.id)}">
           <div class="overview-card-top">${icon(item.icon)}${icon("external")}</div>
           <h3>${esc(item.title)}</h3><p>${esc(item.subtitle)}</p>
@@ -90,8 +94,16 @@
       <div class="hw-header"><div class="row-icon">${icon(device.icon)}</div>
         <div><h2>${esc(device.name)}</h2><p>${esc(device.summary)}</p></div>
       </div>
-      <dl class="facts">${device.facts.map(([label, fact]) => `<div class="kv"><dt>${esc(label)}</dt><dd>${esc(fact)}</dd></div>`).join("")}</dl>
+      ${facts(device.facts)}
     </div>`;
+  }
+
+  function facts(rows) {
+    return `<dl class="facts">${rows.map(([label, fact]) => `<div class="kv"><dt>${esc(label)}</dt><dd>${esc(fact)}</dd></div>`).join("")}</dl>`;
+  }
+
+  function notes() {
+    return `<div class="panel">${facts(project.notes)}</div>`;
   }
 
   function sectionLinks(route, label, items, selected) {
@@ -118,8 +130,26 @@
       ${topic.findings.map((item) => `<article class="review-row">
         <header><h3>${esc(item.title)}</h3>${item.label ? `<span class="stage">${esc(item.label)}</span>` : ""}</header>
         <p>${esc(item.text)}</p>
-        ${item.sources?.length ? `<div class="sources">${item.sources.map(({ url, label }) => sourceLink(url, label)).join("")}</div>` : ""}
+        ${sourceLinks(item.sources)}
       </article>`).join("")}
+    </div>`;
+  }
+
+  function subscriptionPage(id) {
+    const plan = subscriptions.plans.find((item) => item.id === id) ?? subscriptions.plans[0];
+    return `<div class="panel">
+      ${sectionLinks("subscriptions", "Subscription plans", subscriptions.plans, plan)}
+      <header class="review-heading">
+        <p class="eyebrow">Public catalog · <time datetime="${esc(subscriptions.checked)}">${esc(subscriptions.checked)}</time></p>
+        <h2>${esc(plan.title)} · ${esc(plan.price)}</h2>
+      </header>
+      ${facts(plan.facts)}
+      ${sourceLinks(plan.sources)}
+      ${plan.groups.map(({ title, rows, muted }) => `<div class="model-table-wrap"><table class="model-table${muted ? " is-muted" : ""}">
+        <caption>${esc(title)} <span class="muted">(${rows.length})</span></caption>
+        <thead><tr>${plan.columns.map((column) => `<th scope="col">${esc(column)}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map(([name, ...info]) => `<tr><th scope="row">${esc(name)}</th>${info.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
+      </table></div>`).join("")}
     </div>`;
   }
 
@@ -170,28 +200,19 @@
 
   function next() {
     return `<div class="panel">
-      <div class="progress-top"><h2>Planning checklist</h2><p id="checklist-count" class="tiny" role="status"></p></div>
-      <progress id="checklist-meter" class="checklist-meter" max="${tasks.length}" aria-label="Checklist progress"></progress>
-      ${project.next.map((phase) => `<section class="phase">
-        <h3>${esc(phase.title)}</h3>
-        <div class="phase-tasks">${phase.tasks.map((task) => `
-          <label class="task"><input type="checkbox" data-task="${esc(task.id)}"${completed.has(task.id) ? " checked" : ""}>
-            <span>${esc(task.title)}</span></label>`).join("")}
-        </div></section>`).join("")}
+      ${checklist.map((group) => `<section class="phase">
+        <h2>${esc(group.title)}</h2>
+        <ul class="phase-tasks">${group.tasks.map((task) => `
+          <li class="task"><span aria-hidden="true">${group.id === "done" ? "✓" : "○"}</span>${esc(task.title)}</li>`).join("")}
+        </ul></section>`).join("")}
       <div class="settings-actions"><button type="button" class="btn" id="export">${icon("download")} Download Markdown</button></div>
     </div>`;
   }
 
-  function updateChecklist() {
-    const count = countDone();
-    $("#checklist-count").textContent = `${count} / ${tasks.length} complete`;
-    $("#checklist-meter").value = count;
-  }
-
   function exportChecklist() {
-    const markdown = "# HomeLab next steps\n\n" + project.next.map((phase) =>
-      `## ${phase.title}\n\n${phase.tasks.map((task) =>
-        `- [${completed.has(task.id) ? "x" : " "}] ${task.title}`).join("\n")}`).join("\n\n") + "\n";
+    const markdown = "# HomeLab next steps\n\n" + checklist.map((group) =>
+      `## ${group.title}\n\n${group.tasks.map((task) =>
+        `- [${group.id === "done" ? "x" : " "}] ${task.title}`).join("\n")}`).join("\n\n") + "\n";
     const url = URL.createObjectURL(new Blob([markdown], { type: "text/markdown" }));
     const link = document.createElement("a");
     link.href = url;
@@ -201,12 +222,13 @@
   }
 
   function render(focus = false) {
-    const [page, detail] = location.hash.slice(1).split("/");
+    let [page, detail] = location.hash.slice(1).split("/");
+    if (page === "review" && detail === "plans") [page, detail] = ["subscriptions", "plus"];
     const section = sections.find(({ id }) => id === page) ?? sections[0];
-    const views = { devices, projects, review: stackReview, tools: catalog, next };
+    const views = { devices, projects, review: stackReview, subscriptions: subscriptionPage, tools: catalog, notes, next };
     $("#content").innerHTML = section.id === "overview" ? overview() :
       heading(section.title, section.subtitle) + views[section.id](detail);
-    $("#breadcrumb").textContent = `HomeLab / ${section.title}`;
+    $("#breadcrumb").textContent = section.title;
     document.title = `HomeLab — ${section.title}`;
     document.querySelectorAll("[data-nav]").forEach((link) => {
       const active = link.dataset.nav === section.id;
@@ -215,7 +237,6 @@
       else link.removeAttribute("aria-current");
     });
     if (section.id === "tools") filterTools();
-    if (section.id === "next") updateChecklist();
     if (focus) {
       $("#main").focus({ preventScroll: true });
       window.scrollTo(0, 0);
@@ -230,7 +251,6 @@
 
   $("#navigation").innerHTML = sections.map((section) => `
     <a href="#${esc(section.id)}" data-nav="${esc(section.id)}">${icon(section.icon)}${esc(section.title)}</a>`).join("");
-  $("#footer").textContent = "Local planning workspace · No live services or device controls";
   $("#menu").innerHTML = icon("menu");
   $("#menu").addEventListener("click", () => {
     const open = !$("#sidebar").classList.contains("open");
@@ -280,14 +300,6 @@
   });
   $("#content").addEventListener("change", (event) => {
     if (event.target.id === "tool-status") filterTools();
-    const task = event.target.dataset.task;
-    if (!task) return;
-    if (event.target.checked) completed.add(task);
-    else completed.delete(task);
-    updateChecklist();
-    if (!save("checklist", [...completed])) {
-      $("#checklist-count").textContent += " · Changes won't be saved after closing this page.";
-    }
   });
   window.addEventListener("hashchange", () => {
     toggleMenu(false);

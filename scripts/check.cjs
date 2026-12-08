@@ -31,13 +31,31 @@ function source(url) {
   assert.ok(["https:", "http:"].includes(new URL(url).protocol), `Unsupported source: ${url}`);
 }
 
-const { HOMELAB: project, HOMELAB_TOOLS: groups, HOMELAB_REVIEW: review } = context.window;
+const { HOMELAB: project, HOMELAB_TOOLS: groups, HOMELAB_REVIEW: review,
+  HOMELAB_SUBSCRIPTIONS: subscriptions } = context.window;
 ids(project.sections, "sections");
 ids(project.devices, "devices");
-ids(project.next, "checklist groups");
-ids(project.next.flatMap(({ tasks }) => tasks), "checklist tasks");
+ids(project.next, "checklist tasks");
+for (const task of project.next) assert.ok(task.title && Object.hasOwn(project.checklistGroups, task.status), `Invalid checklist task: ${task.id}`);
 ids(review.topics, "review topics");
 assert.match(review.checked, /^\d{4}-\d{2}-\d{2}$/);
+ids(subscriptions.plans, "subscriptions");
+assert.match(subscriptions.checked, /^\d{4}-\d{2}-\d{2}$/);
+for (const plan of subscriptions.plans) {
+  assert.ok(plan.title && plan.price && plan.facts.length && plan.groups.length);
+  unique(plan.groups.flatMap(({ rows }) => rows.map(([name]) => name)), `${plan.title} model rows`);
+  for (const { title, rows } of plan.groups) {
+    assert.ok(title && rows.length);
+    for (const row of rows) {
+      assert.equal(row.length, plan.columns.length, `${plan.title}: ${row[0]}`);
+      assert.ok(row.every((cell) => typeof cell === "string" && cell.trim()), `${plan.title}: ${row[0]}`);
+    }
+  }
+  for (const link of plan.sources) {
+    assert.ok(link.label);
+    source(link.url);
+  }
+}
 
 for (const topic of review.topics) {
   assert.ok(topic.title && topic.summary && topic.findings.length);
@@ -57,4 +75,4 @@ for (const [name, description, url, status = "Open"] of tools) {
   if (url) source(url);
   assert.ok(context.window.HOMELAB_TOOL_STATUSES.includes(status), `Unknown status for ${name}: ${status}`);
 }
-console.log(`Checked assets, ${review.topics.length} review topics, and ${tools.length} catalog entries.`);
+console.log(`Checked assets, ${review.topics.length} review topics, ${subscriptions.plans.length} subscription catalogs, and ${tools.length} tools.`);
