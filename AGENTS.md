@@ -10,8 +10,9 @@
   IDs for links and tasks.
 - Run `node scripts/check.cjs` and `git diff --check`. Open `index.html`
   directly in a browser to exercise changed views.
-- Commit coherent, verified workspace changes when ready; no per-commit
-  confirmation is needed. Leave unrelated edits out. Don't push unless asked.
+- Commit verified changes when they form a useful unit. Group related work and
+  use `type: subject` messages (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`).
+  Leave unrelated edits out. Don't push unless asked.
 
 ## Planning and writing
 
@@ -19,14 +20,17 @@
   changing product claims, cite dated primary sources. Don't infer account
   access, installations, or hardware from old plans.
 - Write the fact or decision directly, without narrating who said it. Keep
-  inventories to useful specs and put preferences in Notes.
+  inventories to useful specs.
 - Record durable preferences and decisions in the owning data file as they
   come up. Skip passing remarks and don't duplicate them in other pages.
 - Prefer local data, export, and replaceable providers. A subscription may be
   useful without becoming part of the core workflow.
-- On planning updates, mark completed items in `data/project.js` and add the
-  next useful task if it isn't already there. Don't reopen settled questions
-  without new evidence.
+- At the start of planning, check `notes` and `next` in `data/project.js`.
+  Maintain them as agent records: mark completed tasks and add the next useful
+  one if missing. The dashboard's Up next and Next steps show only open
+  discussion or action items, not the notes or completed-task log.
+- Put recommendations, comparisons, and reasons in Stack decisions; keep
+  the catalog for tools not already covered there.
 - EVE needs broad control of its own desktop. Keep household credentials,
   coding credentials, and host recovery separate from that authority.
 

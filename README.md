@@ -4,17 +4,16 @@ One workspace for my PC server, laptop, household services, and EVE experiments.
 
 **Open [`index.html`](index.html) directly in a browser**. No install, build,
 backend, or live machine connection. Use **Devices** for inventory, **Projects**
-for decisions, **Stack review** for research, **Subscriptions** for models and
-limits, **Tools** for the catalog, and **Notes** for preferences.
-**Next steps** tracks what’s next, later, or done
-from the repo. Only the theme is saved in the browser.
+for priorities, **Stack** for recommendations and the tool catalog, and
+**Subscriptions** for models and limits. **Next steps** is the discussion and
+action agenda. Only the theme is saved in the browser.
 
 ## Edit
 
-- [`data/project.js`](data/project.js) — devices, projects, notes, and checklist.
+- [`data/project.js`](data/project.js) — devices, projects, agent notes, and tasks.
 - [`data/review.js`](data/review.js) — dated evidence and comparisons.
 - [`data/subscriptions.js`](data/subscriptions.js) — public model and usage snapshots.
-- [`data/tools.js`](data/tools.js) — searchable catalog. **Baseline** = prior
+- [`data/tools.js`](data/tools.js) — tools not covered by Stack decisions. **Baseline** = prior
   planning choice or current working setup; **Trial** = evaluate next;
   **Watch** = track with a reason; **Open** = undecided;
   **Idea** = capability or reference; **Deferred** = not needed now.

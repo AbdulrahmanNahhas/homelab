@@ -58,7 +58,8 @@ for (const plan of subscriptions.plans) {
 }
 
 for (const topic of review.topics) {
-  assert.ok(topic.title && topic.summary && topic.findings.length);
+  assert.ok(topic.title && topic.verdict && topic.summary && topic.findings.length);
+  assert.ok(topic.comparison.length > 1 && topic.comparison.every((row) => row.length === 3 && row.every(Boolean)));
   for (const finding of topic.findings) {
     assert.ok(finding.title && finding.text);
     for (const link of finding.sources ?? []) {

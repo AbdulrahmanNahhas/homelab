@@ -29,9 +29,10 @@
   };
   const icon = (name) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${paths[name] ?? paths.layers}</svg>`;
   const sections = [{ id: "overview", title: "Overview", icon: "orbit" }, ...project.sections];
-  const checklist = Object.entries(project.checklistGroups).map(([id, title]) => ({
+  const agenda = Object.entries(project.checklistGroups).filter(([id]) => id !== "done").map(([id, title]) => ({
     id, title, tasks: project.next.filter((task) => task.status === id),
   })).filter((group) => group.tasks.length);
+  const stackTabs = [...review.topics, { id: "catalog", title: "Catalog" }];
   const shortlist = window.HOMELAB_TOOL_SHORTLIST;
   const statuses = window.HOMELAB_TOOL_STATUSES;
 
@@ -69,10 +70,10 @@
   }
 
   function overview() {
-    const upcoming = checklist.find(({ id }) => id === "next")?.tasks ?? [];
+    const upcoming = agenda.find(({ id }) => id === "next")?.tasks ?? [];
     return `${heading("My HomeLab", project.intro)}
       <section class="panel overview-next">
-        <header class="row-heading"><h2>Up next</h2><a class="btn" href="#next">Full checklist</a></header>
+        <header class="row-heading"><h2>Up next</h2><a class="btn" href="#next">Full agenda</a></header>
         ${upcoming.length ? `<ol>${upcoming.slice(0, 3).map((task) => `<li>${esc(task.title)}</li>`).join("")}</ol>` :
           `<p>No pending next steps.</p>`}
       </section>
@@ -107,11 +108,6 @@
     return `<dl class="facts">${rows.map(([label, fact]) => `<div class="kv"><dt>${esc(label)}</dt><dd>${esc(fact)}</dd></div>`).join("")}</dl>`;
   }
 
-  function notes() {
-    return `<div class="cards">${project.notes.map(([title, description]) => `
-      <article class="card"><h2>${esc(title)}</h2><p>${esc(description)}</p></article>`).join("")}</div>`;
-  }
-
   function sectionLinks(route, label, items, selected) {
     return `<div class="segments" role="group" aria-label="${esc(label)}">
       ${items.map((item) => `<a href="#${route}/${esc(item.id)}"${selected === item ? ' aria-current="true"' : ""}>${esc(item.title)}</a>`).join("")}
@@ -138,18 +134,21 @@
   }
 
   function stackReview(id) {
-    const topic = review.topics.find((item) => item.id === id) ?? review.topics[0];
-    return `<div class="panel">
-      ${sectionLinks("review", "Review topics", review.topics, topic)}
+    const topic = stackTabs.find((item) => item.id === id) ?? review.topics[0];
+    const navigation = sectionLinks("review", "Stack topics", stackTabs, topic);
+    if (topic.id === "catalog") return navigation + catalog();
+    return `${navigation}<div class="panel">
       <header class="review-heading">
-        <p class="eyebrow">Sources checked <time datetime="${esc(review.checked)}">${esc(review.checked)}</time></p>
-        <h2>${esc(topic.title)}</h2><p>${esc(topic.summary)}</p>
+        <p class="eyebrow">${esc(topic.title)}</p>
+        <h2>${esc(topic.verdict)}</h2><p>${esc(topic.summary)}</p>
       </header>
+      <div class="stack-comparison">${modelTable(["Option", "Why use it", "Tradeoff"], { title: "Comparison", rows: topic.comparison })}</div>
       ${topic.findings.map((item) => `<article class="review-row">
         <header><h3>${esc(item.title)}</h3>${item.label ? `<span class="stage">${esc(item.label)}</span>` : ""}</header>
         <p>${esc(item.text)}</p>
         ${sourceLinks(item.sources)}
       </article>`).join("")}
+      <p class="eyebrow">Sources checked <time datetime="${esc(review.checked)}">${esc(review.checked)}</time></p>
     </div>`;
   }
 
@@ -183,6 +182,7 @@
 
   function catalog() {
     return `<div class="panel">
+      <header class="detail-heading"><h2>Tool catalog</h2><p>Other candidates, separate from the current stack decisions.</p></header>
       <div class="toolbar">
         <label class="search">${icon("search")}<input type="search" id="tool-query" aria-label="Search tools" placeholder="Search tools…"></label>
         <label class="catalog-filter">Status <select id="tool-status">
@@ -227,20 +227,19 @@
   }
 
   function next() {
-    return `<div class="checklist-grid">
-      ${checklist.map((group) => `<section class="phase phase-${esc(group.id)}">
+    return `<div class="agenda">
+      ${agenda.map((group) => `<section class="phase phase-${esc(group.id)}">
         <h2>${esc(group.title)} <span class="count">${group.tasks.length}</span></h2>
         <ul class="phase-tasks">${group.tasks.map((task) => `
-          <li class="task"><span aria-hidden="true">${group.id === "done" ? "✓" : "○"}</span>${esc(task.title)}</li>`).join("")}
+          <li class="task">${esc(task.title)}</li>`).join("")}
         </ul></section>`).join("")}
     </div>
-    <div class="settings-actions"><button type="button" class="btn" id="export">${icon("download")} Download Markdown</button></div>`;
+    <div class="settings-actions"><button type="button" class="btn" id="export">${icon("download")} Download agenda</button></div>`;
   }
 
   function exportChecklist() {
-    const markdown = "# HomeLab next steps\n\n" + checklist.map((group) =>
-      `## ${group.title}\n\n${group.tasks.map((task) =>
-        `- [${group.id === "done" ? "x" : " "}] ${task.title}`).join("\n")}`).join("\n\n") + "\n";
+    const markdown = "# HomeLab next steps\n\n" + agenda.map((group) =>
+      `## ${group.title}\n\n${group.tasks.map((task) => `- ${task.title}`).join("\n")}`).join("\n\n") + "\n";
     const url = URL.createObjectURL(new Blob([markdown], { type: "text/markdown" }));
     const link = document.createElement("a");
     link.href = url;
@@ -252,8 +251,9 @@
   function render(focus = false) {
     let [page, detail] = location.hash.slice(1).split("/");
     if (page === "review" && detail === "plans") [page, detail] = ["subscriptions", "plus"];
+    if (page === "tools") [page, detail] = ["review", "catalog"];
     const section = sections.find(({ id }) => id === page) ?? sections[0];
-    const views = { devices, projects, review: stackReview, subscriptions: subscriptionPage, tools: catalog, notes, next };
+    const views = { devices, projects, review: stackReview, subscriptions: subscriptionPage, next };
     $("#content").innerHTML = section.id === "overview" ? overview() :
       heading(section.title, section.subtitle) + views[section.id](detail);
     $("#breadcrumb").textContent = section.title;
@@ -264,7 +264,7 @@
       if (active) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
-    if (section.id === "tools") filterTools();
+    if (section.id === "review" && detail === "catalog") filterTools();
     if (focus) {
       $("#main").focus({ preventScroll: true });
       window.scrollTo(0, 0);

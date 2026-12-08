@@ -4,11 +4,9 @@ window.HOMELAB = {
   sections: [
     { id: "devices", title: "Devices", icon: "monitor", subtitle: "Hardware and operating systems." },
     { id: "projects", title: "Projects", icon: "layers", subtitle: "What to work on." },
-    { id: "review", title: "Stack review", icon: "book", subtitle: "Coding tools, EVE, and the study library." },
+    { id: "review", title: "Stack", icon: "book", subtitle: "Recommendations, tradeoffs, and a catalog for future choices." },
     { id: "subscriptions", title: "Subscriptions", icon: "layers", subtitle: "December plans, model catalogs, and usage limits." },
-    { id: "tools", title: "Tools", icon: "search", subtitle: "Search the combined HomeLab and EVE catalog. Planning status is not installation status." },
-    { id: "notes", title: "Notes", icon: "book", subtitle: "Preferences and rules for choosing tools." },
-    { id: "next", title: "Next steps", icon: "flag", subtitle: "This week: planning and research only." },
+    { id: "next", title: "Next steps", icon: "flag", subtitle: "Discussion and actions. This week: planning and research only." },
   ],
   devices: [
     {
@@ -74,8 +72,8 @@ window.HOMELAB = {
   checklistGroups: { next: "Next", later: "Later", done: "Done" },
   next: [
     { id: "pick-coding-workflow", status: "next", title: "Decide what the Dell should keep running when the laptop sleeps." },
-    { id: "compare-coding-clients", status: "next", title: "Define a same-model Pi vs. OpenCode test for usage, export, and reconnecting." },
-    { id: "choose-dell-os", status: "next", title: "Compare Fedora replacements: NixOS on the Dell versus a separate NixOS guest for EVE." },
+    { id: "compare-coding-clients", status: "next", title: "Pick the sample repo and task for the Pi vs. OpenCode trial." },
+    { id: "choose-dell-os", status: "next", title: "Decide whether EVE needs administrator access in its own OS or only control of its desktop." },
     { id: "pick-eve-workflow", status: "next", title: "Define one Hermes workflow and how to tell it worked." },
     { id: "scope-study-search", status: "next", title: "Plan a local Hindsight Knowledge Bank trial with one course sample and known answers." },
     { id: "define-recovery", status: "later", title: "Plan private access, credential separation, and recovery." },

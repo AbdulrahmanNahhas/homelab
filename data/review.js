@@ -5,35 +5,32 @@ window.HOMELAB_REVIEW = {
     {
       id: "coding",
       title: "Coding",
-      summary: "Shortlist: Pi and OpenCode 2. Prefer local sessions, portable skills, and replaceable model providers.",
+      verdict: "Recommend Pi first",
+      summary: "Use Pi as the default for laptop and SSH work. Keep OpenCode 2 with Rune and Mobile as the challenger if Android access proves important.",
+      comparison: [
+        ["Pi", "Local session files, JSONL export, and replaceable providers.", "Terminal-first; no first-party Android handoff in this plan."],
+        ["OpenCode 2", "One backend for desktop and Android. Rune is the preferred desktop candidate.", "Verify private reconnect and Rune/CLI compatibility. Higher token use is unproven."],
+        ["Delta", "Review and collaboration.", "Synced threads need vendor storage even when execution is on the Dell."],
+        ["Codex / Claude Code / Cursor", "Optional if a specific task calls for them.", "No vendor-dependent default or additional subscription."],
+      ],
       findings: [
         {
-          title: "OpenCode 2",
-          label: "Shortlist",
-          text: "The strongest UI fit: Rune on desktop and Mobile on Android. Compare private Dell-hosted access without relying on Go or a public relay.",
+          title: "What would change the recommendation?",
+          text: "Choose OpenCode if the same Dell session resumes privately on Android while the laptop sleeps, and the coding result and cost are comparable. If Android only needs status or doesn't matter in practice, stick to Pi over SSH. Keep Git and skills outside either harness.",
           sources: [
-            { label: "Release", url: "https://opencode.ai/changelog/v2.4.6" },
             { label: "Web & SSH", url: "https://opencode.ai/docs/cli/web" },
             { label: "Android client", url: "https://opencode.ai/mobile" },
+            { label: "Rune and CLI versions", url: "https://github.com/anomalyco/opencode-rune/blob/dev/docs/trying-opencode-rune.md" },
+            { label: "Pi sessions and export", url: "https://docs.pi.dev/latest/sessions" },
           ],
         },
         {
-          title: "Does OpenCode burn more tokens?",
-          label: "Measure",
-          text: "Not established. Rune and Mobile can steer the same backend session; the UI alone does not determine usage. Model price, reasoning effort, tool output, cache misses, compaction, and extra agent runs can all change the cost. Compare fresh OpenCode and Pi sessions on the same repo, model, effort, and task. Record input, cache reads and writes, output, total allowance used, and whether the tests pass.",
+          title: "Compare cost per passing result",
+          text: "Use fresh sessions with the same starting commit, prompt, provider, model, and reasoning setting. Compare tests and diff quality first, then time, token and cache usage, and spend. Include a repeat run so one cache miss or retry doesn't decide the result.",
           sources: [
             { label: "OpenCode compaction", url: "https://opencode.ai/docs/compaction" },
             { label: "Go request accounting", url: "https://opencode.ai/docs/console/api/inference/#cost" },
             { label: "Pi session statistics", url: "https://docs.pi.dev/latest/sessions" },
-          ],
-        },
-        {
-          title: "OpenCode Rune",
-          label: "Watch",
-          text: "Native OpenCode desktop client. Linux dev builds exist; wait for reliable CLI version matching before depending on it.",
-          sources: [
-            { label: "Rune setup and version matching", url: "https://github.com/anomalyco/opencode-rune/blob/dev/docs/trying-opencode-rune.md" },
-            { label: "Rune releases", url: "https://github.com/anomalyco/opencode-rune/releases" },
           ],
         },
         {
@@ -47,26 +44,18 @@ window.HOMELAB_REVIEW = {
             { label: "Public roadmap", url: "https://delta.dev/roadmap" },
           ],
         },
-        {
-          title: "Pi",
-          label: "Shortlist",
-          text: "Terminal-first with local session trees, JSONL and HTML export, skills, and interchangeable providers. Prefer a few reviewed extensions over rebuilding the OpenCode UI. Not automatically cheaper or sandboxed.",
-          sources: [
-            { label: "Pi", url: "https://pi.dev/" },
-            { label: "Pi subscriptions", url: "https://docs.pi.dev/latest/subscriptions" },
-          ],
-        },
-        {
-          title: "Codex and other vendor-dependent stacks",
-          label: "Not now",
-          text: "Don't make Codex, Cursor, or Claude Code the default. The core workflow should survive a vendor or subscription change. Existing subscriptions are optional, not part of the foundation.",
-        },
       ],
     },
     {
       id: "eve",
       title: "EVE",
-      summary: "Hermes on the Dell for personal assistance, not everyday coding.",
+      verdict: "Use Hermes",
+      summary: "Run one personal assistant on the Dell. Extend Hermes with small skills rather than maintaining a second agent stack.",
+      comparison: [
+        ["Hermes", "Existing memory, skill system, local models, and desktop client.", "Verify packaging, desktop control, and audio on NixOS."],
+        ["OpenClaw", "Fallback if Hermes misses a required workflow.", "A second runtime now would split effort and memory."],
+        ["Custom assistant", "Control over every component.", "Build only an integration that Hermes cannot supply."],
+      ],
       findings: [
         {
           title: "One backend, multiple clients",
@@ -108,9 +97,32 @@ window.HOMELAB_REVIEW = {
       ],
     },
     {
+      id: "dell",
+      title: "Dell",
+      verdict: "Recommend direct NixOS",
+      summary: "Replace Fedora with direct NixOS if EVE only needs control of its own desktop. Keep assistant, coding, and household services under separate accounts or service boundaries.",
+      comparison: [
+        ["Direct NixOS", "One OS to manage and a direct path to desktop input, audio, and the monitor.", "A separate account is not a boundary against host administrator access."],
+        ["NixOS guest for EVE", "Prefer if EVE needs administrator access to its own OS but not the host.", "More RAM and another OS to maintain. Verify that EVE can control the intended desktop and audio."],
+      ],
+      findings: [
+        {
+          title: "Decide the boundary before planning the reinstall",
+          text: "The decision is desktop control versus OS administration, not which screen EVE uses. Neither layout is ready until a backup restore is verified and the exact Hermes build is checked on NixOS.",
+          sources: [{ label: "Hermes Nix support", url: "https://hermes-agent.nousresearch.com/docs/getting-started/nix-setup" }],
+        },
+      ],
+    },
+    {
       id: "memory",
       title: "Memory & study",
+      verdict: "Keep memory; compare search",
       summary: "Keep Hermes memory. Evaluate Hindsight Knowledge Banks separately for course materials.",
+      comparison: [
+        ["Local files + plain search", "Baseline for text PDFs and known terms; nothing proprietary to restore.", "Weak on diagrams, scanned pages, and spoken lectures without preprocessing."],
+        ["Hindsight Knowledge Banks", "Try for page and timestamp retrieval across media.", "More compute and storage; adopt only if it finds materially more correct sources."],
+        ["Hindsight memory provider", "Adds conversation recall, not better document ingestion.", "Defer until Hermes misses an important recall case."],
+      ],
       findings: [
         {
           title: "Keep built-in Hermes memory",
