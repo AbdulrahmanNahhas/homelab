@@ -6,8 +6,8 @@ window.HOMELAB_SUBSCRIPTIONS = {
       id: "plus",
       title: "ChatGPT Plus",
       price: "$20/month",
+      recommendation: "Use Instant for everyday chat and Thinking for harder questions. Work and Codex are optional.",
       facts: [
-        ["Use", "Instant for everyday chat; Thinking for harder questions. Work and Codex are optional, not part of the local setup."],
         ["Limits", "The shared ChatGPT/Codex token allowance starts rolling out in December. Instant chat does not draw from it. Settings → Usage and the signed-in picker are authoritative for the account."],
         ["Billing", "Plus does not cover the separate OpenAI API. No account-specific entitlements were checked."],
       ],
@@ -33,8 +33,8 @@ window.HOMELAB_SUBSCRIPTIONS = {
       id: "go",
       title: "OpenCode Go",
       price: "$10/month",
+      recommendation: "Start with GLM-5.3-Flash or MiMo-V2.6-Flash. Try GLM-5.3 for harder coding tasks.",
       facts: [
-        ["Use", "GLM-5.3-Flash or MiMo-V2.6-Flash for routine coding; compare GLM-5.3 on harder tasks. Avoid contributor models that train on requests."],
         ["Limits", "Paid models share one allowance: 5-hour (20%), weekly (50%), and monthly windows. The monthly equivalents below apply if only that model is used. They are not independent balances or additional charges."],
         ["Usage", "OpenCode 2.4.6 reports the windows in /usage. Keep Extra Usage off for a fixed budget. Public listing does not guarantee access under account or region privacy settings."],
       ],

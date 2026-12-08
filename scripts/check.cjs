@@ -42,7 +42,7 @@ assert.match(review.checked, /^\d{4}-\d{2}-\d{2}$/);
 ids(subscriptions.plans, "subscriptions");
 assert.match(subscriptions.checked, /^\d{4}-\d{2}-\d{2}$/);
 for (const plan of subscriptions.plans) {
-  assert.ok(plan.title && plan.price && plan.facts.length && plan.groups.length);
+  assert.ok(plan.title && plan.price && plan.recommendation && plan.facts.length && plan.groups.length);
   unique(plan.groups.flatMap(({ rows }) => rows.map(([name]) => name)), `${plan.title} model rows`);
   for (const { title, rows } of plan.groups) {
     assert.ok(title && rows.length);

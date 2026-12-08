@@ -10,6 +10,8 @@
   IDs for links and tasks.
 - Run `node scripts/check.cjs` and `git diff --check`. Open `index.html`
   directly in a browser to exercise changed views.
+- Commit coherent, verified workspace changes when ready; no per-commit
+  confirmation is needed. Leave unrelated edits out. Don't push unless asked.
 
 ## Planning and writing
 
@@ -18,6 +20,8 @@
   access, installations, or hardware from old plans.
 - Write the fact or decision directly, without narrating who said it. Keep
   inventories to useful specs and put preferences in Notes.
+- Record durable preferences and decisions in the owning data file as they
+  come up. Skip passing remarks and don't duplicate them in other pages.
 - Prefer local data, export, and replaceable providers. A subscription may be
   useful without becoming part of the core workflow.
 - On planning updates, mark completed items in `data/project.js` and add the
@@ -32,4 +36,4 @@
   inventory is fine when asked. Installs, configuration changes, live account
   access, migrations, purchases, and disk changes need separate authorization.
 - Keep secrets, family files, private network details, and raw reports out of
-  Git. Commit only when authorized; permission to commit is not permission to push.
+  Git.
