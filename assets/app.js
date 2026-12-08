@@ -6,6 +6,8 @@
   const subscriptions = window.HOMELAB_SUBSCRIPTIONS;
   const tools = window.HOMELAB_TOOLS;
   const $ = (selector) => document.querySelector(selector);
+  const workspaceScroll = $("#workspace-scroll");
+  const workspace = workspaceScroll.parentElement;
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
   const paths = {
@@ -275,8 +277,15 @@
     if (section.id === "review" && detail === "catalog") filterTools();
     if (focus) {
       $("#main").focus({ preventScroll: true });
-      window.scrollTo(0, 0);
+      workspaceScroll.scrollTop = 0;
     }
+    updateScrollEdges();
+  }
+
+  function updateScrollEdges() {
+    const { scrollTop, scrollHeight, clientHeight } = workspaceScroll;
+    workspace.toggleAttribute("data-can-scroll-up", scrollTop > 1);
+    workspace.toggleAttribute("data-can-scroll-down", scrollHeight - clientHeight - scrollTop > 1);
   }
 
   function toggleMenu(open) {
@@ -300,7 +309,8 @@
   });
   $(".skip").addEventListener("click", (event) => {
     event.preventDefault();
-    $("#main").focus();
+    $("#main").focus({ preventScroll: true });
+    workspaceScroll.scrollTop = 0;
   });
   $("#theme").addEventListener("click", () => {
     const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
@@ -349,4 +359,8 @@
   });
   applyTheme(load("theme", "dark") === "light" ? "light" : "dark");
   render();
+  workspaceScroll.addEventListener("scroll", updateScrollEdges, { passive: true });
+  const scrollObserver = new ResizeObserver(updateScrollEdges);
+  scrollObserver.observe(workspaceScroll);
+  scrollObserver.observe($("#main"));
 })();
