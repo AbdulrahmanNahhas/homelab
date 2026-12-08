@@ -71,8 +71,8 @@ window.HOMELAB = {
   // Move tasks by changing status. Add only the next useful planning task.
   checklistGroups: { next: "Next", later: "Later", done: "Done" },
   next: [
-    { id: "pick-coding-workflow", status: "next", title: "Decide what the Dell should keep running when the laptop sleeps." },
-    { id: "compare-coding-clients", status: "next", title: "Pick the sample repo and task for the Pi vs. OpenCode trial." },
+    { id: "pick-coding-workflow", status: "next", title: "Confirm Pi as the coding harness and whether Android needs rich chat or just live terminal access." },
+    { id: "compare-coding-clients", status: "next", title: "Pick one small bug for the private Herdr handoff trial and the OpenCode comparison if needed." },
     { id: "choose-dell-os", status: "next", title: "Decide whether EVE needs administrator access in its own OS or only control of its desktop." },
     { id: "pick-eve-workflow", status: "next", title: "Define one Hermes workflow and how to tell it worked." },
     { id: "scope-study-search", status: "next", title: "Plan a local Hindsight Knowledge Bank trial with one course sample and known answers." },
@@ -83,6 +83,7 @@ window.HOMELAB = {
     { id: "pick-eve-host", status: "done", title: "Use the Dell for EVE, coding, and services." },
     { id: "select-eve-runtime", status: "done", title: "Choose Hermes as EVE's starting runtime." },
     { id: "map-current-stacks", status: "done", title: "Review the coding tools and December subscriptions." },
+    { id: "screen-coding-orchestrators", status: "done", title: "Screen the Popular directory and compare native desktop and Android options." },
     { id: "catalog-december-models", status: "done", title: "Record the public December model catalogs and limits." },
     { id: "review-hindsight", status: "done", title: "Separate Hermes memory from Hindsight document search." },
   ],
