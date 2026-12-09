@@ -25,6 +25,7 @@
     external: '<path d="M13 3h8v8m0-8L10 14m9 0v7H3V5h7"/>',
     search: '<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',
     menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
+    sidebar: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',
     moon: '<path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/>',
     download: '<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>',
@@ -39,15 +40,33 @@
   const statusTones = new Map(Object.values(statuses));
   const toolByName = new Map(tools.flatMap(({ items }) => items.map((item) => [item[0], item])));
 
-  function statusBadge(status) {
+  function toolEntry(template, [name, description, url, status = "Open", technology]) {
+    const entry = cloneTemplate(template);
     const [label, tone] = statuses[status];
-    return `<span class="status-badge tone-${esc(tone)}">${esc(label)}</span>`;
+    entry.querySelector("[data-tool-name]").textContent = name;
+    entry.querySelector("[data-tool-description]").textContent = description || "No specific reason recorded.";
+    const badge = entry.querySelector("[data-tool-status]");
+    badge.textContent = label;
+    badge.classList.add(`tone-${tone}`);
+    const tech = entry.querySelector("[data-tool-technology]");
+    if (technology) tech.textContent = technology;
+    else tech.remove();
+    const source = entry.querySelector("[data-tool-source]");
+    if (/^https?:\/\//i.test(url)) {
+      source.href = url;
+      source.setAttribute("aria-label", `Source for ${name}`);
+      source.innerHTML = icon("external");
+    } else source.remove();
+    return entry;
   }
 
-  function sourceLink(url, label, iconOnly = false) {
+  function cloneTemplate(id) {
+    return $(`#${id}`).content.firstElementChild.cloneNode(true);
+  }
+
+  function sourceLink(url, label) {
     if (!/^https?:\/\//i.test(url)) return "";
-    return `<a class="${iconOnly ? "external" : "source-link"}" href="${esc(url)}" target="_blank" rel="noopener noreferrer"
-      ${iconOnly ? `aria-label="${esc(label)}"` : ""}>${iconOnly ? "" : esc(label)}${icon("external")}</a>`;
+    return `<a class="source-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}${icon("external")}</a>`;
   }
 
   function sourceLinks(sources) {
@@ -68,6 +87,18 @@
     document.documentElement.dataset.theme = theme;
     $("#theme .control-icon").innerHTML = icon(theme === "dark" ? "sun" : "moon");
     $("#theme-label").textContent = theme === "dark" ? "Light theme" : "Dark theme";
+    $("#theme").setAttribute("aria-label", $("#theme-label").textContent);
+    $("#theme").title = $("#theme-label").textContent;
+  }
+
+  function applySidebar(collapsed) {
+    document.documentElement.toggleAttribute("data-sidebar-collapsed", collapsed);
+    const toggle = $("#sidebar-toggle");
+    const label = collapsed ? "Expand sidebar" : "Collapse sidebar";
+    toggle.setAttribute("aria-expanded", String(!collapsed));
+    toggle.setAttribute("aria-label", label);
+    toggle.title = label;
+    toggle.querySelector(".sidebar-label").textContent = label;
   }
 
   function heading(title, description) {
@@ -159,16 +190,9 @@
   }
 
   function codingShortlist(topic) {
-    return `<div class="coding-shortlist">${topic.shortlist.map((group) => `<section class="page-section">
+    return `<div class="coding-shortlist">${topic.shortlist.map((group, index) => `<section class="page-section">
         <h2 class="row-heading">${icon(group.icon)}${esc(group.title)}</h2>
-        <div class="coding-grid">${group.items.map((key) => {
-          const [name, reason, url, status, technology] = toolByName.get(key);
-          return `<article class="card coding-card">
-            <header><h3>${esc(name)}</h3>${statusBadge(status)}</header>
-            <p>${esc(reason)}</p>
-            <footer><span class="technology">${icon("layers")}${esc(technology)}</span>${sourceLink(url, `${name} source`, true)}</footer>
-          </article>`;
-        }).join("")}</div>
+        <div class="coding-grid" data-coding-group="${index}"></div>
       </section>`).join("")}
       <p class="eyebrow coding-date">Sources checked <time datetime="${esc(review.checked)}">${esc(review.checked)}</time></p></div>`;
   }
@@ -258,26 +282,25 @@
     $("#clear-tools").hidden = !words.length && !status && group === "";
     const groups = group === "" ? tools : [tools[Number(group)]];
     let count = 0;
-    const results = groups.map((category) => {
+    const results = document.createDocumentFragment();
+    for (const category of groups) {
       const items = category.items.filter(([name, description, , itemStatus = "Open", technology = ""]) => {
         const matchesStatus = !status || statuses[itemStatus][0] === status;
         const text = `${name} ${description} ${technology} ${category.title}`.toLowerCase();
         return matchesStatus && words.every((word) => text.includes(word));
       });
       count += items.length;
-      if (!items.length) return "";
-      return `<section class="tool-group"><h2>${icon(category.icon)} ${esc(category.title)}</h2>
-        <div class="row-list">${items.map(([name, description, url, itemStatus = "Open", technology]) => `<article class="data-row">
-          <div class="row-body">
-            <div class="catalog-row-title"><strong>${esc(name)}</strong>${technology ? `<span class="technology">${esc(technology)}</span>` : ""}</div>
-            <p>${esc(description || "No specific reason recorded.")}</p>
-          </div>
-          <div class="catalog-row-meta">${statusBadge(itemStatus)}${sourceLink(url, `Source for ${name}`, true)}</div>
-        </article>`).join("")}</div>
-      </section>`;
-    }).join("");
+      if (!items.length) continue;
+      const section = cloneTemplate("catalog-group-template");
+      const heading = section.querySelector("h2");
+      heading.innerHTML = icon(category.icon);
+      heading.append(` ${category.title}`);
+      section.querySelector(".row-list").append(...items.map((item) => toolEntry("catalog-row-template", item)));
+      results.append(section);
+    }
     $("#tool-count").textContent = `${count} ${count === 1 ? "entry" : "entries"}`;
-    $("#tool-results").innerHTML = results || '<p class="empty">No matches. Try another category, status, or search term.</p>';
+    if (count) $("#tool-results").replaceChildren(results);
+    else $("#tool-results").innerHTML = '<p class="empty">No matches. Try another category, status, or search term.</p>';
   }
 
   function next() {
@@ -318,6 +341,12 @@
       else link.removeAttribute("aria-current");
     });
     if (section.id === "review" && detail === "catalog") filterTools();
+    if ($(".coding-shortlist")) {
+      const { shortlist } = review.topics.find(({ id }) => id === "coding");
+      document.querySelectorAll("[data-coding-group]").forEach((grid) => {
+        grid.append(...shortlist[grid.dataset.codingGroup].items.map((name) => toolEntry("coding-card-template", toolByName.get(name))));
+      });
+    }
     if (focus) {
       $("#main").focus({ preventScroll: true });
       workspaceScroll.scrollTop = 0;
@@ -337,8 +366,15 @@
   }
 
   $("#navigation").innerHTML = sections.map((section) => `
-    <a href="#${esc(section.id)}" data-nav="${esc(section.id)}">${icon(section.icon)}${esc(section.title)}</a>`).join("");
+    <a href="#${esc(section.id)}" data-nav="${esc(section.id)}" aria-label="${esc(section.title)}" title="${esc(section.title)}">
+      ${icon(section.icon)}<span class="sidebar-label">${esc(section.title)}</span></a>`).join("");
   $("#menu .control-icon").innerHTML = icon("menu");
+  $("#sidebar-toggle .control-icon").innerHTML = icon("sidebar");
+  $("#sidebar-toggle").addEventListener("click", () => {
+    const collapsed = !document.documentElement.hasAttribute("data-sidebar-collapsed");
+    applySidebar(collapsed);
+    save("sidebar-collapsed", collapsed);
+  });
   $("#menu").addEventListener("click", () => {
     const open = !$("#sidebar").classList.contains("open");
     toggleMenu(open);
@@ -399,6 +435,7 @@
     render(true);
   });
   applyTheme(load("theme", "dark") === "light" ? "light" : "dark");
+  applySidebar(load("sidebar-collapsed", false) === true);
   render();
   workspaceScroll.addEventListener("scroll", updateScrollEdges, { passive: true });
   const scrollObserver = new ResizeObserver(updateScrollEdges);

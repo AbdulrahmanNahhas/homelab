@@ -6,7 +6,7 @@ One workspace for my PC server, laptop, household services, and EVE experiments.
 backend, or live machine connection. Use **Devices** for inventory, **Projects**
 for priorities, **Stack** for recommendations and the tool catalog, and
 **Subscriptions** for models and limits. **Next steps** is the discussion and
-action agenda. Only the theme is saved in the browser.
+action agenda. The theme and desktop sidebar preference are saved in the browser.
 
 ## Edit
 

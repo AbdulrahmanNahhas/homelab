@@ -21,14 +21,17 @@
       <span class="control-icon" aria-hidden="true"></span><span>Menu</span>
     </button>
     <aside class="sidebar" id="sidebar">
-      <a href="#overview" class="brand">
+      <a href="#overview" class="brand" aria-label="HomeLab" title="HomeLab">
         <img src="assets/eve.svg" alt="" width="32" height="32">
         <strong>HomeLab</strong>
       </a>
       <nav id="navigation" aria-label="Project sections"></nav>
       <div class="sidebar-controls">
         <button id="theme" type="button" class="btn">
-          <span class="control-icon" aria-hidden="true"></span><span id="theme-label">Theme</span>
+          <span class="control-icon" aria-hidden="true"></span><span class="sidebar-label" id="theme-label">Theme</span>
+        </button>
+        <button id="sidebar-toggle" type="button" class="btn" aria-label="Collapse sidebar" aria-controls="navigation" aria-expanded="true">
+          <span class="control-icon" aria-hidden="true"></span><span class="sidebar-label">Collapse sidebar</span>
         </button>
       </div>
     </aside>
@@ -41,5 +44,33 @@
       </div>
     </div>
   </div>
+  <template id="coding-card-template">
+    <article class="card coding-card">
+      <header><h3 data-tool-name></h3><span data-tool-status class="status-badge"></span></header>
+      <p data-tool-description></p>
+      <footer>
+        <span class="technology" data-tool-technology></span>
+        <a class="external" data-tool-source target="_blank" rel="noopener noreferrer"></a>
+      </footer>
+    </article>
+  </template>
+  <template id="catalog-group-template">
+    <section class="tool-group">
+      <h2></h2>
+      <div class="row-list"></div>
+    </section>
+  </template>
+  <template id="catalog-row-template">
+    <article class="data-row">
+      <div class="row-body">
+        <div class="catalog-row-title"><strong data-tool-name></strong><span class="technology" data-tool-technology></span></div>
+        <p data-tool-description></p>
+      </div>
+      <div class="catalog-row-meta">
+        <span data-tool-status class="status-badge"></span>
+        <a class="external" data-tool-source target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </article>
+  </template>
 </body>
 </html>
