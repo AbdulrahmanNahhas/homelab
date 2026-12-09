@@ -2,9 +2,10 @@
   "use strict";
 
   const project = window.HOMELAB;
-  const review = window.HOMELAB_REVIEW;
+  const lab = window.HOMELAB_LAB;
   const subscriptions = window.HOMELAB_SUBSCRIPTIONS;
   const tools = window.HOMELAB_TOOLS;
+  const infrastructure = window.HOMELAB_INFRASTRUCTURE;
   const $ = (selector) => document.querySelector(selector);
   const workspaceScroll = $("#workspace-scroll");
   const workspace = workspaceScroll.parentElement;
@@ -35,34 +36,8 @@
   const agenda = Object.entries(project.checklistGroups).filter(([id]) => id !== "done").map(([id, title]) => ({
     id, title, tasks: project.next.filter((task) => task.status === id),
   })).filter((group) => group.tasks.length);
-  const stackTabs = [...review.topics, { id: "catalog", title: "Catalog" }];
-  const statuses = window.HOMELAB_TOOL_STATUSES;
-  const statusTones = new Map(Object.values(statuses));
-  const toolByName = new Map(tools.flatMap(({ items }) => items.map((item) => [item[0], item])));
-
-  function toolEntry(template, [name, description, url, status = "Open", technology]) {
-    const entry = cloneTemplate(template);
-    const [label, tone] = statuses[status];
-    entry.querySelector("[data-tool-name]").textContent = name;
-    entry.querySelector("[data-tool-description]").textContent = description || "No specific reason recorded.";
-    const badge = entry.querySelector("[data-tool-status]");
-    badge.textContent = label;
-    badge.classList.add(`tone-${tone}`);
-    const tech = entry.querySelector("[data-tool-technology]");
-    if (technology) tech.textContent = technology;
-    else tech.remove();
-    const source = entry.querySelector("[data-tool-source]");
-    if (/^https?:\/\//i.test(url)) {
-      source.href = url;
-      source.setAttribute("aria-label", `Source for ${name}`);
-      source.innerHTML = icon("external");
-    } else source.remove();
-    return entry;
-  }
-
-  function cloneTemplate(id) {
-    return $(`#${id}`).content.firstElementChild.cloneNode(true);
-  }
+  const labTabs = [...lab.topics, ...infrastructure.map((group) => ({ id: group.id, title: group.tab, group }))];
+  const catalog = window.createHomeLabCatalog({ esc, icon, statuses: window.HOMELAB_TOOL_STATUSES });
 
   function sourceLink(url, label) {
     if (!/^https?:\/\//i.test(url)) return "";
@@ -170,31 +145,37 @@
   }
 
   function stackReview(id) {
-    const topic = stackTabs.find((item) => item.id === id) ?? review.topics[0];
-    const navigation = sectionLinks("review", "Stack topics", stackTabs, topic);
-    if (topic.id === "catalog") return navigation + catalog();
-    if (topic.shortlist) return navigation + codingShortlist(topic);
-    return `${navigation}<div class="panel">
-      <header class="review-heading">
-        <p class="eyebrow">${esc(topic.title)}</p>
-        <h2>${esc(topic.verdict)}</h2><p>${esc(topic.summary)}</p>
-      </header>
-      <div class="stack-comparison">${modelTable(["Option", "Why use it", "Tradeoff"], topic.comparison)}</div>
-      ${topic.findings.map((item) => `<article class="review-row">
-        <header><h3>${esc(item.title)}</h3>${item.label ? `<span class="stage">${esc(item.label)}</span>` : ""}</header>
-        <p>${esc(item.text)}</p>
-        ${sourceLinks(item.sources)}
-      </article>`).join("")}
-      <p class="eyebrow">Sources checked <time datetime="${esc(review.checked)}">${esc(review.checked)}</time></p>
-    </div>`;
+    const group = tools.find((item) => item.id === id) ?? tools[0];
+    return sectionLinks("review", "Stack topics", tools, group) + catalog.render(group);
   }
 
-  function codingShortlist(topic) {
-    return `<div class="coding-shortlist">${topic.shortlist.map((group, index) => `<section class="page-section">
-        <h2 class="row-heading">${icon(group.icon)}${esc(group.title)}</h2>
-        <div class="coding-grid" data-coding-group="${index}"></div>
-      </section>`).join("")}
-      <p class="eyebrow coding-date">Sources checked <time datetime="${esc(review.checked)}">${esc(review.checked)}</time></p></div>`;
+  function labReview(id) {
+    const topic = labTabs.find((item) => item.id === id) ?? labTabs[0];
+    const navigation = sectionLinks("lab", "Lab topics", labTabs, topic);
+    if (topic.group) return navigation + catalog.render(topic.group);
+    return `${navigation}<header class="panel review-heading">
+        <p class="eyebrow">${esc(topic.title)} · Direction</p>
+        <h2>${esc(topic.verdict)}</h2><p>${esc(topic.summary)}</p>
+      </header>
+      <section class="page-section">
+        <h2>Options</h2>
+        <div class="review-options">${topic.comparison.flatMap(({ rows }) => rows).map(([name, benefit, tradeoff]) =>
+          `<article class="card review-option"><h3>${esc(name)}</h3><p>${esc(benefit)}</p>
+            <p class="review-tradeoff"><strong>Tradeoff</strong> ${esc(tradeoff)}</p></article>`).join("")}</div>
+      </section>
+      <section class="page-section">
+        <h2>Planning notes</h2><div class="review-notes">
+        ${topic.findings.map((item) => `<article class="card review-note">
+          <header><h3>${esc(item.title)}</h3>${item.label ? `<span class="stage">${esc(item.label)}</span>` : ""}</header>
+          <p>${esc(item.text)}</p>
+          ${item.sources?.length ? `<details><summary>Sources</summary>${sourceLinks(item.sources)}</details>` : ""}
+        </article>`).join("")}</div>
+      </section>
+      ${sourcesChecked(lab.checked)}`;
+  }
+
+  function sourcesChecked(date) {
+    return `<p class="eyebrow coding-date">Sources checked <time datetime="${esc(date)}">${esc(date)}</time></p>`;
   }
 
   function subscriptionPage(id) {
@@ -245,64 +226,6 @@
     </table></div>`;
   }
 
-  function catalog() {
-    return `<div class="catalog">
-      <header class="panel catalog-header">
-        <div class="catalog-heading"><h2>Tool catalog</h2><span class="count" id="tool-count" role="status"></span></div>
-        <label class="search">${icon("search")}<input type="search" id="tool-query" aria-label="Search tools" placeholder="Search tools…"></label>
-        <div class="catalog-categories" role="group" aria-label="Category">
-          ${catalogButton("category", "", "All categories")}
-          ${tools.map((group, index) => catalogButton("category", index, group.title)).join("")}
-        </div>
-        <div class="catalog-status-row">
-          <div class="catalog-statuses" role="group" aria-label="Status">
-            ${catalogButton("status", "", "Any status", "status-badge")}
-            ${[...statusTones].map(([label, tone]) => catalogButton("status", label, label, `status-badge tone-${tone}`)).join("")}
-          </div>
-          <button type="button" class="btn" id="clear-tools" hidden>Reset</button>
-        </div>
-      </header>
-      <div id="tool-results"></div>
-    </div>`;
-  }
-
-  function catalogButton(filter, value, label, classes = "catalog-tab") {
-    return `<button type="button" class="${esc(classes)}" data-catalog-filter="${esc(filter)}" data-value="${esc(value)}"
-      aria-pressed="${value === ""}" aria-controls="tool-results">${esc(label)}</button>`;
-  }
-
-  function activeCatalogFilter(filter) {
-    return $(`[data-catalog-filter="${filter}"][aria-pressed="true"]`);
-  }
-
-  function filterTools() {
-    const words = $("#tool-query").value.toLowerCase().split(/\s+/).filter(Boolean);
-    const status = activeCatalogFilter("status").dataset.value;
-    const group = activeCatalogFilter("category").dataset.value;
-    $("#clear-tools").hidden = !words.length && !status && group === "";
-    const groups = group === "" ? tools : [tools[Number(group)]];
-    let count = 0;
-    const results = document.createDocumentFragment();
-    for (const category of groups) {
-      const items = category.items.filter(([name, description, , itemStatus = "Open", technology = ""]) => {
-        const matchesStatus = !status || statuses[itemStatus][0] === status;
-        const text = `${name} ${description} ${technology} ${category.title}`.toLowerCase();
-        return matchesStatus && words.every((word) => text.includes(word));
-      });
-      count += items.length;
-      if (!items.length) continue;
-      const section = cloneTemplate("catalog-group-template");
-      const heading = section.querySelector("h2");
-      heading.innerHTML = icon(category.icon);
-      heading.append(` ${category.title}`);
-      section.querySelector(".row-list").append(...items.map((item) => toolEntry("catalog-row-template", item)));
-      results.append(section);
-    }
-    $("#tool-count").textContent = `${count} ${count === 1 ? "entry" : "entries"}`;
-    if (count) $("#tool-results").replaceChildren(results);
-    else $("#tool-results").innerHTML = '<p class="empty">No matches. Try another category, status, or search term.</p>';
-  }
-
   function next() {
     return `<div class="agenda">
       ${agenda.map((group) => `<section class="phase phase-${esc(group.id)}">
@@ -328,9 +251,10 @@
   function render(focus = false) {
     let [page, detail] = location.hash.slice(1).split("/");
     if (page === "review" && detail === "plans") [page, detail] = ["subscriptions", "plus"];
+    if (page === "review" && labTabs.some(({ id }) => id === detail)) page = "lab";
     if (page === "tools") [page, detail] = ["review", "catalog"];
     const section = sections.find(({ id }) => id === page) ?? sections[0];
-    const views = { devices, projects, review: stackReview, subscriptions: subscriptionPage, next };
+    const views = { devices, projects, review: stackReview, lab: labReview, subscriptions: subscriptionPage, next };
     $("#content").innerHTML = section.id === "overview" ? overview() :
       heading(section.title, section.subtitle) + views[section.id](detail);
     document.title = `HomeLab — ${section.title}`;
@@ -340,12 +264,11 @@
       if (active) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
-    if (section.id === "review" && detail === "catalog") filterTools();
-    if ($(".coding-shortlist")) {
-      const { shortlist } = review.topics.find(({ id }) => id === "coding");
-      document.querySelectorAll("[data-coding-group]").forEach((grid) => {
-        grid.append(...shortlist[grid.dataset.codingGroup].items.map((name) => toolEntry("coding-card-template", toolByName.get(name))));
-      });
+    const catalogRoot = $(".catalog");
+    if (catalogRoot) {
+      const groups = section.id === "lab" ? infrastructure : tools;
+      const group = groups.find(({ id }) => id === catalogRoot.dataset.catalogScope);
+      catalog.mount(catalogRoot, group, { showShortlist: ["harnesses", "apps"].includes(group.id) });
     }
     if (focus) {
       $("#main").focus({ preventScroll: true });
@@ -410,25 +333,7 @@
   });
   window.matchMedia("(max-width: 720px)").addEventListener("change", () => toggleMenu(false));
   $("#content").addEventListener("click", (event) => {
-    const filter = event.target.closest("[data-catalog-filter]");
-    if (filter) {
-      activeCatalogFilter(filter.dataset.catalogFilter).setAttribute("aria-pressed", "false");
-      filter.setAttribute("aria-pressed", "true");
-      filterTools();
-    }
-    if (event.target.closest("#clear-tools")) {
-      $("#tool-query").value = "";
-      for (const kind of ["category", "status"]) {
-        activeCatalogFilter(kind).setAttribute("aria-pressed", "false");
-        $(`[data-catalog-filter="${kind}"][data-value=""]`).setAttribute("aria-pressed", "true");
-      }
-      filterTools();
-      $("#tool-query").focus();
-    }
     if (event.target.closest("#export")) exportChecklist();
-  });
-  $("#content").addEventListener("input", (event) => {
-    if (event.target.id === "tool-query") filterTools();
   });
   window.addEventListener("hashchange", () => {
     toggleMenu(false);

@@ -31,14 +31,15 @@ function source(url) {
   assert.ok(["https:", "http:"].includes(new URL(url).protocol), `Unsupported source: ${url}`);
 }
 
-const { HOMELAB: project, HOMELAB_TOOLS: groups, HOMELAB_REVIEW: review,
-  HOMELAB_SUBSCRIPTIONS: subscriptions } = context.window;
+const { HOMELAB: project, HOMELAB_TOOLS: groups, HOMELAB_LAB: lab,
+  HOMELAB_INFRASTRUCTURE: infrastructure, HOMELAB_SUBSCRIPTIONS: subscriptions } = context.window;
 ids(project.sections, "sections");
 ids(project.devices, "devices");
 ids(project.next, "checklist tasks");
 for (const task of project.next) assert.ok(task.title && Object.hasOwn(project.checklistGroups, task.status), `Invalid checklist task: ${task.id}`);
-ids(review.topics, "review topics");
-assert.match(review.checked, /^\d{4}-\d{2}-\d{2}$/);
+ids([...lab.topics, ...infrastructure], "Lab tabs");
+ids(groups, "Stack tabs");
+assert.match(lab.checked, /^\d{4}-\d{2}-\d{2}$/);
 ids(subscriptions.plans, "subscriptions");
 assert.match(subscriptions.checked, /^\d{4}-\d{2}-\d{2}$/);
 assert.ok(subscriptions.currentTotal && subscriptions.candidate.title && subscriptions.candidate.price && subscriptions.candidate.text);
@@ -62,33 +63,37 @@ for (const plan of subscriptions.plans) {
   }
 }
 
-const tools = groups.flatMap(({ items }) => items);
 const statuses = context.window.HOMELAB_TOOL_STATUSES;
-unique(tools.map(([name]) => name.toLowerCase()), "tool names");
-for (const [name, description, url, status = "Open"] of tools) {
-  assert.ok(name && (description || status === "Declined"), `Missing description: ${name}`);
-  if (url) source(url);
-  assert.ok(Object.hasOwn(statuses, status), `Unknown status for ${name}: ${status}`);
-}
-const toolByName = new Map(tools.map((tool) => [tool[0], tool]));
-
-for (const topic of review.topics) {
-  assert.ok(topic.title);
-  if (topic.shortlist) {
-    unique(topic.shortlist.map(({ title }) => title), `${topic.title} shortlist groups`);
-    for (const { title, items } of topic.shortlist) {
-      unique(items, `${title} shortlist entries`);
-      for (const name of items) {
-        const tool = toolByName.get(name);
-        assert.ok(tool, `Missing catalog entry: ${name}`);
-        const [, description, url, status, technology] = tool;
-        assert.ok(description && url && technology && ["Trial", "Blocked", "Selected"].includes(status),
-          `Incomplete shortlist card: ${name}`);
-      }
-    }
-    continue;
+function checkCatalog(categories, scope, requireSource) {
+  unique(categories.map(({ title }) => title), `${scope} categories`);
+  const entries = categories.flatMap(({ items }) => items);
+  for (const { title, items } of categories) {
+    unique(items.map(([name]) => name.toLowerCase()), `${scope} / ${title} tool names`);
   }
-  assert.ok(topic.verdict && topic.summary && topic.findings.length);
+  for (const [name, description, url, status = "Open", , repo] of entries) {
+    assert.ok(name && (description || status === "Declined"), `Missing description: ${name}`);
+    assert.ok(!requireSource || url || repo, `Missing public source: ${name}`);
+    if (url) source(url);
+    if (repo) {
+      source(repo);
+      assert.equal(new URL(repo).hostname, "github.com", `Expected GitHub repo: ${name}`);
+    }
+    assert.ok(Object.hasOwn(statuses, status), `Unknown status for ${name}: ${status}`);
+  }
+  return entries;
+}
+const tools = checkCatalog(groups, "Stack", true);
+const infrastructureTools = checkCatalog(infrastructure, "Lab", false);
+for (const group of infrastructure) assert.ok(group.tab && group.icon, `Incomplete Lab tab: ${group.id}`);
+for (const [, , links = []] of project.notes) {
+  for (const [label, url] of links) {
+    assert.ok(label);
+    source(url);
+  }
+}
+
+for (const topic of lab.topics) {
+  assert.ok(topic.title && topic.verdict && topic.summary && topic.findings.length);
   assert.ok(topic.comparison.length && topic.comparison.every(({ rows }) => rows.length &&
     rows.every((row) => row.length === 3 && row.every(Boolean))));
   for (const finding of topic.findings) {
@@ -100,4 +105,4 @@ for (const topic of review.topics) {
   }
 }
 
-console.log(`Checked assets, ${review.topics.length} review topics, ${subscriptions.plans.length} subscription catalogs, and ${tools.length} tools.`);
+console.log(`Checked assets, ${lab.topics.length} Lab reviews, ${subscriptions.plans.length} subscription catalogs, ${tools.length} Stack tools, and ${infrastructureTools.length} Lab tools.`);

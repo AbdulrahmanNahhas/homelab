@@ -9,9 +9,11 @@
   <link rel="icon" href="assets/eve.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
   <script defer src="data/project.js"></script>
-  <script defer src="data/review.js"></script>
+  <script defer src="data/lab.js"></script>
+  <script defer src="data/infrastructure.js"></script>
   <script defer src="data/subscriptions.js"></script>
   <script defer src="data/tools.js"></script>
+  <script defer src="assets/catalog.js"></script>
   <script defer src="assets/app.js"></script>
 </head>
 <body>
@@ -21,17 +23,19 @@
       <span class="control-icon" aria-hidden="true"></span><span>Menu</span>
     </button>
     <aside class="sidebar" id="sidebar">
-      <a href="#overview" class="brand" aria-label="HomeLab" title="HomeLab">
-        <img src="assets/eve.svg" alt="" width="32" height="32">
-        <strong>HomeLab</strong>
-      </a>
+      <div class="sidebar-head">
+        <a href="#overview" class="brand" aria-label="HomeLab" title="HomeLab">
+          <img src="assets/eve.svg" alt="" width="28" height="28"><strong>HomeLab</strong>
+        </a>
+        <button id="sidebar-toggle" type="button" class="btn" aria-label="Collapse sidebar" aria-controls="navigation" aria-expanded="true">
+          <img class="sidebar-rail-logo" src="assets/eve.svg" alt="" width="28" height="28">
+          <span class="control-icon" aria-hidden="true"></span><span class="sidebar-label">Collapse sidebar</span>
+        </button>
+      </div>
       <nav id="navigation" aria-label="Project sections"></nav>
       <div class="sidebar-controls">
         <button id="theme" type="button" class="btn">
           <span class="control-icon" aria-hidden="true"></span><span class="sidebar-label" id="theme-label">Theme</span>
-        </button>
-        <button id="sidebar-toggle" type="button" class="btn" aria-label="Collapse sidebar" aria-controls="navigation" aria-expanded="true">
-          <span class="control-icon" aria-hidden="true"></span><span class="sidebar-label">Collapse sidebar</span>
         </button>
       </div>
     </aside>
@@ -44,13 +48,19 @@
       </div>
     </div>
   </div>
+  <template id="shortlist-template">
+    <section class="page-section">
+      <h2>Shortlist</h2>
+      <div class="coding-grid"></div>
+    </section>
+  </template>
   <template id="coding-card-template">
     <article class="card coding-card">
       <header><h3 data-tool-name></h3><span data-tool-status class="status-badge"></span></header>
       <p data-tool-description></p>
       <footer>
         <span class="technology" data-tool-technology></span>
-        <a class="external" data-tool-source target="_blank" rel="noopener noreferrer"></a>
+        <div class="tool-links" data-tool-links></div>
       </footer>
     </article>
   </template>
@@ -68,7 +78,7 @@
       </div>
       <div class="catalog-row-meta">
         <span data-tool-status class="status-badge"></span>
-        <a class="external" data-tool-source target="_blank" rel="noopener noreferrer"></a>
+        <div class="tool-links" data-tool-links></div>
       </div>
     </article>
   </template>
