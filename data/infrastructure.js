@@ -68,7 +68,8 @@ window.HOMELAB_INFRASTRUCTURE = [
       },
       {
         name: "Home Assistant",
-        description: "Virtual smart-home trial candidate; no devices or services are assumed installed.",
+        description:
+          "Virtual smart-home trial candidate; no devices or services are assumed installed.",
         website: "https://www.home-assistant.io/",
       },
       {

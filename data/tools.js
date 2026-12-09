@@ -22,7 +22,8 @@ window.HOMELAB_TOOLS = [
     items: [
       {
         name: "OpenCode 2",
-        description: "Complete coding harness with a self-hostable server, provider choice, skills, MCP, LSP and first-party clients.",
+        description:
+          "Complete coding harness with a self-hostable server, provider choice, skills, MCP, LSP and first-party clients.",
         website: "https://opencode.ai/docs/providers/",
         status: "Trial",
         technology: "TypeScript · Effect",
@@ -30,7 +31,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Pi",
-        description: "Minimal, extensible coding harness with local sessions, customizable tools and a growing package ecosystem.",
+        description:
+          "Minimal, extensible coding harness with local sessions, customizable tools and a growing package ecosystem.",
         website: "https://pi.dev/",
         status: "Trial",
         technology: "TypeScript",
@@ -38,7 +40,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Oh My Pi (OMP)",
-        description: "Feature-rich Pi derivative with advanced coding tools, LSP, debugging and subagent workflows.",
+        description:
+          "Feature-rich Pi derivative with advanced coding tools, LSP, debugging and subagent workflows.",
         website: "https://omp.sh/",
         status: "Trial",
         technology: "TypeScript · Rust",
@@ -46,14 +49,16 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Delta",
-        description: "Integrated coding harness with shared context, collaborative development and repository-aware workflows.",
+        description:
+          "Integrated coding harness with shared context, collaborative development and repository-aware workflows.",
         website: "https://delta.dev/",
         status: "Trial",
         technology: "Rust",
       },
       {
         name: "Pax",
-        description: "Modular coding harness built on Pydantic AI Harness, with pluggable tools and sandboxed execution. Python-based and still early.",
+        description:
+          "Modular coding harness built on Pydantic AI Harness, with pluggable tools and sandboxed execution. Python-based and still early.",
         website: "https://pydantic.dev/docs/ai/pax/",
         status: "Trial",
         technology: "Python",
@@ -61,7 +66,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Codex",
-        description: "Reference for coding quality, context management, sandboxing and OpenAI model integration.",
+        description:
+          "Reference for coding quality, context management, sandboxing and OpenAI model integration.",
         website: "https://developers.openai.com/codex/",
         status: "Reference",
         technology: "Rust",
@@ -76,7 +82,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "fx",
-        description: "Experimental native harness. Reference for lightweight, embeddable agent architecture.",
+        description:
+          "Experimental native harness. Reference for lightweight, embeddable agent architecture.",
         website: "https://fx.sh/",
         status: "Reference",
         technology: "Zig",
@@ -84,7 +91,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Grok Build",
-        description: "Vendor-backed coding harness. Reconsider if adopting the Grok subscription ecosystem.",
+        description:
+          "Vendor-backed coding harness. Reconsider if adopting the Grok subscription ecosystem.",
         website: "https://docs.grok.com/build/overview",
         status: "Reference",
         technology: "Rust",
@@ -162,7 +170,8 @@ window.HOMELAB_TOOLS = [
     items: [
       {
         name: "OpenCode Rune + Mobile",
-        description: "First-party native desktop and mobile clients with modern UI, remote server support and deep OpenCode integration. OpenCode only.",
+        description:
+          "First-party native desktop and mobile clients with modern UI, remote server support and deep OpenCode integration. OpenCode only.",
         website: "https://opencode.ai/mobile",
         status: "Trial",
         technology: "Rust · Rune (desktop)",
@@ -170,7 +179,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Herdr Desktop + Mobile",
-        description: "Native multi-harness workspace with persistent sessions and direct SSH to herdr-core. Mobile source code remains unverified.",
+        description:
+          "Native multi-harness workspace with persistent sessions and direct SSH to herdr-core. Mobile source code remains unverified.",
         website: "https://herdr.dev/mobile/",
         status: "Trial",
         technology: "Rust · GPUI (desktop)",
@@ -178,7 +188,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "T3 Code Desktop + Mobile",
-        description: "Actively developed multi-harness workspace with modern conversations and remote sessions. Headless backend can run on Dell without Electron.",
+        description:
+          "Actively developed multi-harness workspace with modern conversations and remote sessions. Headless backend can run on Dell without Electron.",
         website: "https://t3.codes/",
         status: "Trial",
         technology: "Electron · React Native",
@@ -186,7 +197,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Zed",
-        description: "Native editor with integrated AI, SSH development and external agents through ACP. No mobile client.",
+        description:
+          "Native editor with integrated AI, SSH development and external agents through ACP. No mobile client.",
         website: "https://zed.dev/docs/ai/external-agents",
         status: "Trial",
         technology: "Rust · GPUI",
@@ -194,21 +206,24 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Delta",
-        description: "Integrated coding harness and collaborative workspace. Synced threads and remote dispatch depend on Delta's servers.",
+        description:
+          "Integrated coding harness and collaborative workspace. Synced threads and remote dispatch depend on Delta's servers.",
         website: "https://delta.dev/docs/privacy-and-security/data-storage",
         status: "Trial",
         technology: "Rust · GPUI",
       },
       {
         name: "Rex",
-        description: "Native terminal and agent orchestration environment. Linux server available; Linux desktop and first-party Android pending.",
+        description:
+          "Native terminal and agent orchestration environment. Linux server available; Linux desktop and first-party Android pending.",
         website: "https://www.superlogical.com/rex/download",
         status: "Blocked",
         technology: "Native · libghostty",
       },
       {
         name: "Ghostex",
-        description: "Native desktop and mobile agent interface. Remote session handoff with Dell remains unverified.",
+        description:
+          "Native desktop and mobile agent interface. Remote session handoff with Dell remains unverified.",
         website: "https://ghostex.dev/docs/",
         status: "Open",
         technology: "Rust · GPUI (desktop)",
@@ -224,7 +239,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Pi GPUI",
-        description: "Native desktop interface for Pi. Smaller ecosystem and no verified mobile handoff.",
+        description:
+          "Native desktop interface for Pi. Smaller ecosystem and no verified mobile handoff.",
         website: "https://pi-gpui.dev/linux/",
         status: "Reference",
         technology: "Rust · GPUI",
@@ -232,7 +248,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Heeler",
-        description: "Native iPhone and iPad SSH companion for Herdr, Rex and tmux. No Android client.",
+        description:
+          "Native iPhone and iPad SSH companion for Herdr, Rex and tmux. No Android client.",
         website: "https://heelerapp.com/",
         status: "Reference",
         technology: "Swift",
@@ -246,7 +263,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Herdr TUI",
-        description: "Terminal multiplexer with a separate runtime from Herdr Desktop and its official mobile application.",
+        description:
+          "Terminal multiplexer with a separate runtime from Herdr Desktop and its official mobile application.",
         website: "https://herdr.dev/tui/docs/",
         status: "Reference",
         technology: "Rust",
@@ -254,7 +272,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "ConnectBot",
-        description: "Android SSH terminal for direct server access without a dedicated agent interface.",
+        description:
+          "Android SSH terminal for direct server access without a dedicated agent interface.",
         website: "https://connectbot.org/",
         status: "Reference",
         technology: "Kotlin",
@@ -262,7 +281,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Paseo",
-        description: "Self-hostable multi-harness workspace. Electron desktop and considerable overlap with T3 Code.",
+        description:
+          "Self-hostable multi-harness workspace. Electron desktop and considerable overlap with T3 Code.",
         website: "https://paseo.sh/",
         status: "Declined",
         technology: "TypeScript · Electron · Expo",
@@ -270,7 +290,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Orca",
-        description: "Electron desktop and substantial overlap with Zed and personal assistant infrastructure.",
+        description:
+          "Electron desktop and substantial overlap with Zed and personal assistant infrastructure.",
         website: "https://orca.dev/",
         status: "Declined",
         technology: "TypeScript · Electron",
@@ -293,7 +314,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Padu",
-        description: "Native GPUI agent workspace. Small contributor base and early development stage.",
+        description:
+          "Native GPUI agent workspace. Small contributor base and early development stage.",
         website: "https://padu.dev/",
         status: "Declined",
         technology: "Rust · GPUI",
@@ -309,7 +331,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Agent Orchestrator",
-        description: "Commercial restrictions and fleet orchestration beyond the solo workflow requirements.",
+        description:
+          "Commercial restrictions and fleet orchestration beyond the solo workflow requirements.",
         website: "https://orchestrator.inc/",
         status: "Declined",
         github: "https://github.com/OrchestratorInc/agent-orchestrator",
@@ -324,7 +347,8 @@ window.HOMELAB_TOOLS = [
       // Selected
       {
         name: "Hermes Agent",
-        description: "Primary runtime for EVE. Persistent memory, self-improving skills, MCP, scheduled tasks, voice, computer use and messaging. Desktop and mobile experience remain areas for improvement.",
+        description:
+          "Primary runtime for EVE. Persistent memory, self-improving skills, MCP, scheduled tasks, voice, computer use and messaging. Desktop and mobile experience remain areas for improvement.",
         website: "https://hermesagent.com/",
         status: "Selected",
         technology: "Python · TypeScript · React · Electron",
@@ -334,7 +358,8 @@ window.HOMELAB_TOOLS = [
       // Candidates: independent personal agents
       {
         name: "OpenClaw",
-        description: "Primary independent alternative to Hermes. Extensive skills, memory, automation, messaging integrations and cross-platform companion applications. Compare capabilities, security and resource usage.",
+        description:
+          "Primary independent alternative to Hermes. Extensive skills, memory, automation, messaging integrations and cross-platform companion applications. Compare capabilities, security and resource usage.",
         website: "https://openclaw.ai/",
         status: "Trial",
         technology: "TypeScript · Node.js · Swift · Kotlin",
@@ -342,7 +367,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "OpenHuman",
-        description: "Rust-based personal agent with context compression, memory, skills, research and connected applications. Attractive desktop interface. Investigate hosted memory dependencies, subscription authentication and mobile availability.",
+        description:
+          "Rust-based personal agent with context compression, memory, skills, research and connected applications. Attractive desktop interface. Investigate hosted memory dependencies, subscription authentication and mobile availability.",
         website: "https://tinyhumans.ai/openhuman",
         status: "Trial",
         technology: "Rust · Tauri · TypeScript · React",
@@ -350,7 +376,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "OpenMausBot",
-        description: "Self-hostable multi-engine personal assistant workspace with independent bots, computers, memory, routines and remote access. Supports Hermes and OpenCode through ACP. External agents retain their own permissions. Open-core licensing.",
+        description:
+          "Self-hostable multi-engine personal assistant workspace with independent bots, computers, memory, routines and remote access. Supports Hermes and OpenCode through ACP. External agents retain their own permissions. Open-core licensing.",
         website: "https://www.mausbot.com/",
         status: "Trial",
         technology: "TypeScript · Node.js · React · Electron · ACP",
@@ -358,7 +385,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Rakazo",
-        description: "Self-hostable personal assistant platform with persistent bots, independent memory, routines, sandboxed computers and desktop, web and mobile clients. Compare resource requirements, isolation and hosted dependencies.",
+        description:
+          "Self-hostable personal assistant platform with persistent bots, independent memory, routines, sandboxed computers and desktop, web and mobile clients. Compare resource requirements, isolation and hosted dependencies.",
         website: "https://rakazo.com/",
         status: "Trial",
         technology: "TypeScript · React · Electron · React Native · Expo",
@@ -368,7 +396,8 @@ window.HOMELAB_TOOLS = [
       // Candidates: conversational workspaces
       {
         name: "LobeHub",
-        description: "Modern conversational and multi-agent workspace with projects, memory, skills, knowledge bases, MCP and cross-platform clients. Official external Hermes integration, but Hermes retains its own memory and workspace. Verify subscription access and self-hosted licensing.",
+        description:
+          "Modern conversational and multi-agent workspace with projects, memory, skills, knowledge bases, MCP and cross-platform clients. Official external Hermes integration, but Hermes retains its own memory and workspace. Verify subscription access and self-hosted licensing.",
         website: "https://lobehub.com/",
         status: "Trial",
         technology: "TypeScript · Next.js · React · PostgreSQL · Electron",
@@ -376,7 +405,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Open WebUI",
-        description: "Mature self-hosted conversational platform with project folders, folder-scoped memory, skills, web research, knowledge bases, MCP and multi-user permissions. Strong candidate for household AI access.",
+        description:
+          "Mature self-hosted conversational platform with project folders, folder-scoped memory, skills, web research, knowledge bases, MCP and multi-user permissions. Strong candidate for household AI access.",
         website: "https://openwebui.com/",
         status: "Trial",
         technology: "Python · FastAPI · TypeScript · Svelte",
@@ -384,7 +414,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "LibreChat",
-        description: "Self-hosted ChatGPT alternative with projects, user memory, agents, skills, MCP, artifacts, web research and scheduled chats. Compare project-memory isolation, authentication and mobile experience.",
+        description:
+          "Self-hosted ChatGPT alternative with projects, user memory, agents, skills, MCP, artifacts, web research and scheduled chats. Compare project-memory isolation, authentication and mobile experience.",
         website: "https://librechat.ai/",
         status: "Trial",
         technology: "JavaScript · TypeScript · Node.js · React · MongoDB",
@@ -394,7 +425,8 @@ window.HOMELAB_TOOLS = [
       // Candidates: general-purpose work
       {
         name: "OpenWork",
-        description: "OpenCode-powered general-purpose workspace with local file execution, reusable skills, MCP and folder-based projects. Potentially shares infrastructure and providers with the coding workflow. Compare suitability for everyday conversations and research.",
+        description:
+          "OpenCode-powered general-purpose workspace with local file execution, reusable skills, MCP and folder-based projects. Potentially shares infrastructure and providers with the coding workflow. Compare suitability for everyday conversations and research.",
         website: "https://openworklabs.com/",
         status: "Trial",
         technology: "TypeScript · React · Electron · OpenCode",
@@ -404,7 +436,8 @@ window.HOMELAB_TOOLS = [
       // Later
       {
         name: "Buzz",
-        description: "Block's self-hostable human-agent collaboration platform. Rust relay, Nostr identities and signed events, channels, workflows, canvases and ACP agent integration. Interesting long-term communication infrastructure rather than an immediate personal assistant replacement.",
+        description:
+          "Block's self-hostable human-agent collaboration platform. Rust relay, Nostr identities and signed events, channels, workflows, canvases and ACP agent integration. Interesting long-term communication infrastructure rather than an immediate personal assistant replacement.",
         website: "https://github.com/block/buzz",
         status: "Watch",
         technology: "Rust · Nostr · Tauri · React · Flutter · ACP",
@@ -412,7 +445,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Nod",
-        description: "Personal agent from n8n Labs, powered by Pi, with dedicated computers, browser automation, memory, skills, connected applications and approval-based execution. Revisit for advanced personal automation.",
+        description:
+          "Personal agent from n8n Labs, powered by Pi, with dedicated computers, browser automation, memory, skills, connected applications and approval-based execution. Revisit for advanced personal automation.",
         website: "https://nod.n8n.io/",
         status: "Watch",
         technology: "TypeScript · Node.js · Fastify · React · PostgreSQL · Electron · Pi",
@@ -422,7 +456,8 @@ window.HOMELAB_TOOLS = [
       // Deferred
       {
         name: "Rowboats",
-        description: "Collaborative AI workspace with persistent agents, personal knowledge, shared conversations, documents and whiteboards. Mobile client currently focuses on collaborative Spaces. Revisit if shared agent workspaces become necessary.",
+        description:
+          "Collaborative AI workspace with persistent agents, personal knowledge, shared conversations, documents and whiteboards. Mobile client currently focuses on collaborative Spaces. Revisit if shared agent workspaces become necessary.",
         website: "https://www.rowboatlabs.com/",
         status: "Deferred",
         technology: "TypeScript · React · Electron",
@@ -430,7 +465,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "AnythingLLM",
-        description: "Local-first AI workspace with document retrieval, workspace-scoped memory, agent tools and desktop and mobile clients. Revisit for university research or personal knowledge management if the selected assistant is insufficient.",
+        description:
+          "Local-first AI workspace with document retrieval, workspace-scoped memory, agent tools and desktop and mobile clients. Revisit for university research or personal knowledge management if the selected assistant is insufficient.",
         website: "https://anythingllm.com/",
         status: "Deferred",
         technology: "JavaScript · TypeScript · Node.js · React · Electron",
@@ -440,7 +476,8 @@ window.HOMELAB_TOOLS = [
       // Reference
       {
         name: "ChatGPT",
-        description: "Reference for general-purpose AI, conversational UX, projects, research, persistent memory, interactive responses, voice and cross-platform applications.",
+        description:
+          "Reference for general-purpose AI, conversational UX, projects, research, persistent memory, interactive responses, voice and cross-platform applications.",
         website: "https://chatgpt.com/",
         status: "Reference",
         technology: "Proprietary",
@@ -449,7 +486,8 @@ window.HOMELAB_TOOLS = [
       // Declined
       {
         name: "Oh My Hermes (OMH)",
-        description: "Hermes extension with advanced orchestration, scoped memory, model routing and a Tauri desktop client. Attractive interface, but insufficient added value to justify another layer over Hermes.",
+        description:
+          "Hermes extension with advanced orchestration, scoped memory, model routing and a Tauri desktop client. Attractive interface, but insufficient added value to justify another layer over Hermes.",
         website: "https://omher.app/",
         status: "Declined",
         technology: "Python · Rust · Tauri",
@@ -457,7 +495,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Ekko Studio",
-        description: "Multi-runtime workspace integrating Hermes, Ekko Agent, external agents and visual workflows. Attractive interface, but additional complexity is not justified.",
+        description:
+          "Multi-runtime workspace integrating Hermes, Ekko Agent, external agents and visual workflows. Attractive interface, but additional complexity is not justified.",
         website: "https://ekkostudio.xyz/",
         status: "Declined",
         technology: "TypeScript · Vue · Koa · Electron",
@@ -465,7 +504,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Cherry Studio",
-        description: "Comprehensive conversational AI workspace with agents, knowledge bases, skills, MCP and research. Substantial overlap with LobeHub, LibreChat and Open WebUI.",
+        description:
+          "Comprehensive conversational AI workspace with agents, knowledge bases, skills, MCP and research. Substantial overlap with LobeHub, LibreChat and Open WebUI.",
         website: "https://cherryai.com/",
         status: "Declined",
         technology: "TypeScript · React · Electron · React Native",
@@ -480,14 +520,16 @@ window.HOMELAB_TOOLS = [
     items: [
       {
         name: "Hindsight Knowledge Banks",
-        description: "Trial with university material, including PDF pages and lecture timestamps. Preserve original documents locally.",
+        description:
+          "Trial with university material, including PDF pages and lecture timestamps. Preserve original documents locally.",
         website: "https://hindsight.ai/oss/developer/knowledge-banks",
         status: "Trial",
         github: "https://github.com/hindsightai/hindsight",
       },
       {
         name: "Khoj",
-        description: "Personal knowledge assistant for document retrieval, semantic search and question answering.",
+        description:
+          "Personal knowledge assistant for document retrieval, semantic search and question answering.",
         website: "https://khoj.dev/",
         status: "Open",
         technology: "Python",
@@ -495,7 +537,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Onyx",
-        description: "Search and retrieval across shared documents and connected applications. Verify access controls.",
+        description:
+          "Search and retrieval across shared documents and connected applications. Verify access controls.",
         website: "https://www.onyx.app/",
         status: "Open",
         technology: "Python · TypeScript",
@@ -503,7 +546,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "RAGFlow",
-        description: "Document understanding and advanced retrieval. Consider if simpler retrieval systems are insufficient.",
+        description:
+          "Document understanding and advanced retrieval. Consider if simpler retrieval systems are insufficient.",
         website: "https://ragflow.io/",
         status: "Open",
         technology: "Python",
@@ -511,20 +555,23 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Open Notebook",
-        description: "Self-hosted study and research workspace. Evaluate document handling and export capabilities.",
+        description:
+          "Self-hosted study and research workspace. Evaluate document handling and export capabilities.",
         website: "https://www.open-notebook.ai/",
         status: "Open",
         github: "https://github.com/lfnovo/open-notebook",
       },
       {
         name: "NotebookLM",
-        description: "Hosted reference for document-grounded research and interactive study experiences.",
+        description:
+          "Hosted reference for document-grounded research and interactive study experiences.",
         website: "https://notebooklm.google.com/",
         status: "Reference",
       },
       {
         name: "Mem0",
-        description: "Persistent AI memory infrastructure. Add only if the selected assistant has a measurable memory limitation.",
+        description:
+          "Persistent AI memory infrastructure. Add only if the selected assistant has a measurable memory limitation.",
         website: "https://mem0.ai/",
         status: "Open",
         technology: "Python",
@@ -532,7 +579,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Letta",
-        description: "Persistent agent runtime with explicit memory management and long-running agent state.",
+        description:
+          "Persistent agent runtime with explicit memory management and long-running agent state.",
         website: "https://www.letta.com/",
         status: "Open",
         technology: "Python",
@@ -540,7 +588,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Graphiti",
-        description: "Temporal knowledge graphs for relationships, historical context and evolving personal information.",
+        description:
+          "Temporal knowledge graphs for relationships, historical context and evolving personal information.",
         website: "https://help.getzep.com/graphiti",
         status: "Open",
         technology: "Python",
@@ -548,13 +597,15 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Zep",
-        description: "Managed context and memory platform. Compare with Graphiti and evaluate hosting and data ownership.",
+        description:
+          "Managed context and memory platform. Compare with Graphiti and evaluate hosting and data ownership.",
         website: "https://www.getzep.com/",
         status: "Open",
       },
       {
         name: "MemOS",
-        description: "Memory infrastructure for AI agents. Evaluate integration, ownership, portability and export.",
+        description:
+          "Memory infrastructure for AI agents. Evaluate integration, ownership, portability and export.",
         website: "https://memos.openmem.net/",
         status: "Open",
         technology: "Python",
@@ -562,7 +613,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "HippoRAG",
-        description: "Research reference for knowledge-graph-assisted retrieval and associative memory.",
+        description:
+          "Research reference for knowledge-graph-assisted retrieval and associative memory.",
         website: "https://arxiv.org/abs/2405.14831",
         status: "Reference",
         technology: "Python",
@@ -570,7 +622,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "LightRAG",
-        description: "Graph-enhanced retrieval. Benchmark against representative Arabic and English library material.",
+        description:
+          "Graph-enhanced retrieval. Benchmark against representative Arabic and English library material.",
         website: "https://arxiv.org/abs/2410.05779",
         status: "Open",
         technology: "Python",
@@ -578,14 +631,16 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "multilingual-e5-small",
-        description: "Compact multilingual embedding model. Evaluate Arabic retrieval quality and local inference requirements.",
+        description:
+          "Compact multilingual embedding model. Evaluate Arabic retrieval quality and local inference requirements.",
         website: "https://huggingface.co/intfloat/multilingual-e5-small",
         status: "Reference",
         technology: "Embedding model",
       },
       {
         name: "Qdrant",
-        description: "Dedicated vector database. Deploy only if the selected application requires independent vector storage.",
+        description:
+          "Dedicated vector database. Deploy only if the selected application requires independent vector storage.",
         website: "https://qdrant.tech/",
         status: "Open",
         technology: "Rust",
@@ -593,7 +648,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "PostgreSQL + pgvector",
-        description: "Vector search within PostgreSQL. Prefer when the existing database and workload justify it.",
+        description:
+          "Vector search within PostgreSQL. Prefer when the existing database and workload justify it.",
         website: "https://github.com/pgvector/pgvector",
         status: "Open",
         technology: "SQL · C",
@@ -601,7 +657,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "sqlite-vec",
-        description: "Embedded vector search for lightweight, local-first memory and retrieval systems.",
+        description:
+          "Embedded vector search for lightweight, local-first memory and retrieval systems.",
         website: "https://github.com/asg017/sqlite-vec",
         status: "Open",
         technology: "C",
@@ -609,7 +666,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "SearXNG",
-        description: "Self-hostable metasearch engine. Evaluate coverage, reliability, Arabic results and maintenance.",
+        description:
+          "Self-hostable metasearch engine. Evaluate coverage, reliability, Arabic results and maintenance.",
         website: "https://docs.searxng.org/",
         status: "Open",
         technology: "Python",
@@ -617,25 +675,29 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Tavily",
-        description: "Managed search and extraction API. Compare research quality, cost and external data exposure.",
+        description:
+          "Managed search and extraction API. Compare research quality, cost and external data exposure.",
         website: "https://tavily.com/",
         status: "Open",
       },
       {
         name: "Exa",
-        description: "Semantic web search and content retrieval. Evaluate research quality and pricing.",
+        description:
+          "Semantic web search and content retrieval. Evaluate research quality and pricing.",
         website: "https://exa.ai/",
         status: "Open",
       },
       {
         name: "Brave Search API",
-        description: "Independent web search API. Evaluate Arabic coverage, result quality and cost.",
+        description:
+          "Independent web search API. Evaluate Arabic coverage, result quality and cost.",
         website: "https://brave.com/search/api/",
         status: "Open",
       },
       {
         name: "Crawl4AI",
-        description: "Open-source web crawling and extraction infrastructure for agent research workflows.",
+        description:
+          "Open-source web crawling and extraction infrastructure for agent research workflows.",
         website: "https://docs.crawl4ai.com/",
         status: "Open",
         technology: "Python",
@@ -643,7 +705,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Firecrawl",
-        description: "Structured web extraction and crawling. Compare hosted and self-hosted deployment options.",
+        description:
+          "Structured web extraction and crawling. Compare hosted and self-hosted deployment options.",
         website: "https://firecrawl.dev/",
         status: "Open",
         technology: "TypeScript",
@@ -651,7 +714,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Docling",
-        description: "Structured document conversion. Test Arabic and English PDFs, tables and complex layouts.",
+        description:
+          "Structured document conversion. Test Arabic and English PDFs, tables and complex layouts.",
         website: "https://docling-project.github.io/docling/",
         status: "Open",
         technology: "Python",
@@ -659,7 +723,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Marker",
-        description: "PDF conversion and document extraction. Evaluate output quality, compute requirements and licensing.",
+        description:
+          "PDF conversion and document extraction. Evaluate output quality, compute requirements and licensing.",
         website: "https://www.datalab.to/",
         status: "Open",
         technology: "Python",
@@ -667,7 +732,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "OCRmyPDF",
-        description: "Create searchable PDF archives while retaining original document appearance. Evaluate Arabic OCR.",
+        description:
+          "Create searchable PDF archives while retaining original document appearance. Evaluate Arabic OCR.",
         website: "https://ocrmypdf.readthedocs.io/",
         status: "Open",
         technology: "Python",
@@ -683,7 +749,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "PaddleOCR",
-        description: "Advanced OCR and document understanding. Benchmark against the same Arabic and English scans.",
+        description:
+          "Advanced OCR and document understanding. Benchmark against the same Arabic and English scans.",
         website: "https://www.paddleocr.com/",
         status: "Open",
         technology: "Python",
@@ -691,7 +758,8 @@ window.HOMELAB_TOOLS = [
       },
       {
         name: "Paperless-ngx",
-        description: "Self-hosted document archive with indexing, OCR, organization and permissions.",
+        description:
+          "Self-hosted document archive with indexing, OCR, organization and permissions.",
         website: "https://docs.paperless-ngx.com/",
         status: "Open",
         technology: "Python · TypeScript",

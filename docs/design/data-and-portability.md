@@ -51,16 +51,16 @@ See [family access](experience.md#family-access-the-missing-connection) for the
 identity and client design. This is a target architecture, not a verified sync
 feature across every Hermes interface.
 
-| State | Authoritative location | Device behavior |
-| --- | --- | --- |
-| Bot identity, memory and preferences | Owner's persistent server environment | Read/edit through the authenticated service |
-| Conversations and attachments | Owner's server-side session storage | List and resume the chosen conversation; local caches depend on client |
-| Active jobs, schedules and approvals | Server runtime and durable records where supported | Observe, approve or cancel through the client; disconnect is not cancellation |
-| Personal drafts and specialist skills | Owner/bot-specific server storage | Clients manage them remotely |
-| Approved reusable skills | Versioned server skill library | Each environment uses an identified release |
-| Bot browser profiles and accounts | Protected server desktop/browser environment | Remote viewing/control when configured; not a shared human browser profile |
-| Photos, calendar, files and research originals | Their owning services and storage | Native apps can access those services directly |
-| Local coding workspaces | Explicitly chosen laptop or server workspace | Git/file transfer under that workflow; not automatically part of chat sync |
+| State                                          | Authoritative location                             | Device behavior                                                               |
+| ---------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Bot identity, memory and preferences           | Owner's persistent server environment              | Read/edit through the authenticated service                                   |
+| Conversations and attachments                  | Owner's server-side session storage                | List and resume the chosen conversation; local caches depend on client        |
+| Active jobs, schedules and approvals           | Server runtime and durable records where supported | Observe, approve or cancel through the client; disconnect is not cancellation |
+| Personal drafts and specialist skills          | Owner/bot-specific server storage                  | Clients manage them remotely                                                  |
+| Approved reusable skills                       | Versioned server skill library                     | Each environment uses an identified release                                   |
+| Bot browser profiles and accounts              | Protected server desktop/browser environment       | Remote viewing/control when configured; not a shared human browser profile    |
+| Photos, calendar, files and research originals | Their owning services and storage                  | Native apps can access those services directly                                |
+| Local coding workspaces                        | Explicitly chosen laptop or server workspace       | Git/file transfer under that workflow; not automatically part of chat sync    |
 
 Opening the same bot on two devices should offer the same server conversations.
 A new conversation remains distinct from resuming an existing one; shared memory

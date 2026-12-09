@@ -1,86 +1,110 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark light">
-  <meta name="referrer" content="no-referrer">
-  <title>HomeLab</title>
-  <link rel="icon" href="assets/eve.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css">
-  <script defer src="data/project.js"></script>
-  <script defer src="data/lab.js"></script>
-  <script defer src="data/infrastructure.js"></script>
-  <script defer src="data/subscriptions.js"></script>
-  <script defer src="data/tools.js"></script>
-  <script defer src="assets/catalog.js"></script>
-  <script defer src="assets/app.js"></script>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <div class="shell">
-    <button id="menu" type="button" class="btn mobile-menu" aria-controls="sidebar" aria-expanded="false">
-      <span class="control-icon" aria-hidden="true"></span><span>Menu</span>
-    </button>
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-head">
-        <a href="#overview" class="brand" aria-label="HomeLab" title="HomeLab">
-          <img src="assets/eve.svg" alt="" width="28" height="28"><strong>HomeLab</strong>
-        </a>
-        <button id="sidebar-toggle" type="button" class="btn" aria-label="Collapse sidebar" aria-controls="navigation" aria-expanded="true">
-          <img class="sidebar-rail-logo" src="assets/eve.svg" alt="" width="28" height="28">
-          <span class="control-icon" aria-hidden="true"></span><span class="sidebar-label">Collapse sidebar</span>
-        </button>
-      </div>
-      <nav id="navigation" aria-label="Project sections"></nav>
-      <div class="sidebar-controls">
-        <button id="theme" type="button" class="btn">
-          <span class="control-icon" aria-hidden="true"></span><span class="sidebar-label" id="theme-label">Theme</span>
-        </button>
-      </div>
-    </aside>
-    <div class="workspace">
-      <div class="workspace-scroll" id="workspace-scroll">
-        <main id="main" tabindex="-1">
-          <div id="content"></div>
-          <noscript><p>Enable JavaScript or open <a href="data/project.js">the project data</a>.</p></noscript>
-        </main>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="referrer" content="no-referrer" />
+    <title>HomeLab</title>
+    <link rel="icon" href="assets/eve.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <script defer src="data/project.js"></script>
+    <script defer src="data/lab.js"></script>
+    <script defer src="data/infrastructure.js"></script>
+    <script defer src="data/subscriptions.js"></script>
+    <script defer src="data/tools.js"></script>
+    <script defer src="assets/catalog.js"></script>
+    <script defer src="assets/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="shell">
+      <button
+        id="menu"
+        type="button"
+        class="btn mobile-menu"
+        aria-controls="sidebar"
+        aria-expanded="false"
+      >
+        <span class="control-icon" aria-hidden="true"></span><span>Menu</span>
+      </button>
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-head">
+          <a href="#overview" class="brand" aria-label="HomeLab" title="HomeLab">
+            <img src="assets/eve.svg" alt="" width="28" height="28" /><strong>HomeLab</strong>
+          </a>
+          <button
+            id="sidebar-toggle"
+            type="button"
+            class="btn"
+            aria-label="Collapse sidebar"
+            aria-controls="navigation"
+            aria-expanded="true"
+          >
+            <img class="sidebar-rail-logo" src="assets/eve.svg" alt="" width="28" height="28" />
+            <span class="control-icon" aria-hidden="true"></span
+            ><span class="sidebar-label">Collapse sidebar</span>
+          </button>
+        </div>
+        <nav id="navigation" aria-label="Project sections"></nav>
+        <div class="sidebar-controls">
+          <button id="theme" type="button" class="btn">
+            <span class="control-icon" aria-hidden="true"></span
+            ><span class="sidebar-label" id="theme-label">Theme</span>
+          </button>
+        </div>
+      </aside>
+      <div class="workspace">
+        <div class="workspace-scroll" id="workspace-scroll">
+          <main id="main" tabindex="-1">
+            <div id="content"></div>
+            <noscript
+              ><p>
+                Enable JavaScript or open <a href="data/project.js">the project data</a>.
+              </p></noscript
+            >
+          </main>
+        </div>
       </div>
     </div>
-  </div>
-  <template id="shortlist-template">
-    <section class="page-section">
-      <h2>Shortlist</h2>
-      <div class="coding-grid"></div>
-    </section>
-  </template>
-  <template id="coding-card-template">
-    <article class="card coding-card">
-      <header><h3 data-tool-name></h3><span data-tool-status class="status-badge"></span></header>
-      <p data-tool-description></p>
-      <footer>
-        <span class="technology" data-tool-technology></span>
-        <div class="tool-links" data-tool-links></div>
-      </footer>
-    </article>
-  </template>
-  <template id="catalog-group-template">
-    <section class="tool-group">
-      <h2></h2>
-      <div class="row-list"></div>
-    </section>
-  </template>
-  <template id="catalog-row-template">
-    <article class="data-row">
-      <div class="row-body">
-        <div class="catalog-row-title"><strong data-tool-name></strong><span class="technology" data-tool-technology></span></div>
+    <template id="shortlist-template">
+      <section class="page-section">
+        <h2>Shortlist</h2>
+        <div class="coding-grid"></div>
+      </section>
+    </template>
+    <template id="coding-card-template">
+      <article class="card coding-card">
+        <header>
+          <h3 data-tool-name></h3>
+          <span data-tool-status class="status-badge"></span>
+        </header>
         <p data-tool-description></p>
-      </div>
-      <div class="catalog-row-meta">
-        <span data-tool-status class="status-badge"></span>
-        <div class="tool-links" data-tool-links></div>
-      </div>
-    </article>
-  </template>
-</body>
+        <footer>
+          <span class="technology" data-tool-technology></span>
+          <div class="tool-links" data-tool-links></div>
+        </footer>
+      </article>
+    </template>
+    <template id="catalog-group-template">
+      <section class="tool-group">
+        <h2></h2>
+        <div class="row-list"></div>
+      </section>
+    </template>
+    <template id="catalog-row-template">
+      <article class="data-row">
+        <div class="row-body">
+          <div class="catalog-row-title">
+            <strong data-tool-name></strong><span class="technology" data-tool-technology></span>
+          </div>
+          <p data-tool-description></p>
+        </div>
+        <div class="catalog-row-meta">
+          <span data-tool-status class="status-badge"></span>
+          <div class="tool-links" data-tool-links></div>
+        </div>
+      </article>
+    </template>
+  </body>
 </html>

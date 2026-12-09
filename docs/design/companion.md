@@ -29,16 +29,16 @@ state, reusable skills, memory, routines, inter-bot messages and browser/desktop
 tools. It matches the requested experience without first assembling a custom
 agent framework. This is a fit judgment, not a benchmark win over OpenClaw.
 
-| Part | Starting choice | Why / boundary |
-| --- | --- | --- |
-| Primary runtime | Hermes | Build around one coherent candidate and test real workflows |
-| Bot arrangement | Persistent personal and specialist bots; begin with two test identities | A bot can use many skills; avoid precreating a large unused roster |
-| Personality and memory | Hermes's native persona, curated memory, history and skills first | Character details remain deferred; add memory infrastructure only for an observed gap |
-| Inference | Cloud/API first, configurable per workload | No single model/subscription selected; local runtime remains a measured later choice |
-| Computer use | Hermes browser and built-in Cua route | Virtual agent display and physical TV remain separate work surfaces to validate |
-| Everyday service actions | Documented application tools/APIs where suitable | Calendar/photos/media need adapters and real account permissions; UI automation remains useful for app-only tasks |
-| Lasting data | Preserve originals, reviewed skills and useful exports outside runtime dependence | Export/import and recovery tests are required; no promise of lossless internal-state migration |
-| Initial machine | Retain existing Fedora Atomic for prototype planning | No reinstall needed to select the application; runtime/display compatibility still untested |
+| Part                     | Starting choice                                                                   | Why / boundary                                                                                                    |
+| ------------------------ | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Primary runtime          | Hermes                                                                            | Build around one coherent candidate and test real workflows                                                       |
+| Bot arrangement          | Persistent personal and specialist bots; begin with two test identities           | A bot can use many skills; avoid precreating a large unused roster                                                |
+| Personality and memory   | Hermes's native persona, curated memory, history and skills first                 | Character details remain deferred; add memory infrastructure only for an observed gap                             |
+| Inference                | Cloud/API first, configurable per workload                                        | No single model/subscription selected; local runtime remains a measured later choice                              |
+| Computer use             | Hermes browser and built-in Cua route                                             | Virtual agent display and physical TV remain separate work surfaces to validate                                   |
+| Everyday service actions | Documented application tools/APIs where suitable                                  | Calendar/photos/media need adapters and real account permissions; UI automation remains useful for app-only tasks |
+| Lasting data             | Preserve originals, reviewed skills and useful exports outside runtime dependence | Export/import and recovery tests are required; no promise of lossless internal-state migration                    |
+| Initial machine          | Retain existing Fedora Atomic for prototype planning                              | No reinstall needed to select the application; runtime/display compatibility still untested                       |
 
 ### Why not the alternatives as the initial core?
 
@@ -188,15 +188,15 @@ to exchange tasks; it is not a complete memory migration or permissions system.
 Reviewed 2026-11-17. This is a documentation-based shortlist, not a runtime
 benchmark or a conclusion about which product is more reliable.
 
-| Requirement | Hermes | OpenClaw | Nod |
-| --- | --- | --- | --- |
-| Persistent personal/specialist bots | Profiles and Bot Mode are documented | Multiple agent workspaces/state and routing are documented | Current published server offering is for one person; independent tasks share owner context |
-| Bots sending requests to each other | Bot messaging and peer routes are documented | Cross-agent session messaging is documented | Equivalent household bot federation has not been established by this review |
-| Personality and memory | Durable persona, curated memory and history tools | Workspace memory is documented; detailed recall comparison still needed | Inspectable memory and learned procedures are advertised; quality needs task tests |
-| Browser/computer experience | Browser tools, Cua integration and virtual Bot Screen | Managed browsers and computer-use/Cua integration documented; actual Linux session still needs tests | Own browser and workspace; private-LAN restrictions matter for home apps |
-| Local versus API inference | Both documented; effective context and tool use need measurement | Local/Ollama and API routes documented; equivalent task measurements needed | Local providers documented with tool/context requirements; no hardware sizing result |
-| Household privacy and authority | Profiles do not alone establish per-person OS isolation | Workspaces do not alone establish a hard sandbox | Owner-scoped model; sharing one server should not be assumed to provide separate family identities |
-| Planning outcome | Selected starting platform | Fallback if initial choice fails the required workflow | Deferred household core; retain as competitor/UX reference |
+| Requirement                         | Hermes                                                           | OpenClaw                                                                                             | Nod                                                                                                |
+| ----------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Persistent personal/specialist bots | Profiles and Bot Mode are documented                             | Multiple agent workspaces/state and routing are documented                                           | Current published server offering is for one person; independent tasks share owner context         |
+| Bots sending requests to each other | Bot messaging and peer routes are documented                     | Cross-agent session messaging is documented                                                          | Equivalent household bot federation has not been established by this review                        |
+| Personality and memory              | Durable persona, curated memory and history tools                | Workspace memory is documented; detailed recall comparison still needed                              | Inspectable memory and learned procedures are advertised; quality needs task tests                 |
+| Browser/computer experience         | Browser tools, Cua integration and virtual Bot Screen            | Managed browsers and computer-use/Cua integration documented; actual Linux session still needs tests | Own browser and workspace; private-LAN restrictions matter for home apps                           |
+| Local versus API inference          | Both documented; effective context and tool use need measurement | Local/Ollama and API routes documented; equivalent task measurements needed                          | Local providers documented with tool/context requirements; no hardware sizing result               |
+| Household privacy and authority     | Profiles do not alone establish per-person OS isolation          | Workspaces do not alone establish a hard sandbox                                                     | Owner-scoped model; sharing one server should not be assumed to provide separate family identities |
+| Planning outcome                    | Selected starting platform                                       | Fallback if initial choice fails the required workflow                                               | Deferred household core; retain as competitor/UX reference                                         |
 
 Nod's [official site](https://nod.n8n.io/) identifies it as a research preview,
 offers Linux x64 preview and one-person self-hosting, and describes local model

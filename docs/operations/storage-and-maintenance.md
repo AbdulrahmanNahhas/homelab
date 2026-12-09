@@ -131,15 +131,15 @@ Snapshots, logs, container layers and derived files also consume disk space.
 
 For the selected server-centered bot architecture, separate these lifecycles:
 
-| Component | Proposed update owner and method | What must be preserved/checked |
-| --- | --- | --- |
-| Hermes runtime and adapters | Operator publishes a pinned revision; try one test environment before rolling through owners | Consistent state backup, migrations, real clients, tools and recovery; never overwrite personal state with an empty image |
-| Shared skills | Publish a reviewed immutable library release; environments adopt an identified version | Private drafts, local overrides, tool compatibility and previous release |
-| Bot-created skills and memory | Remain owned by that person/bot; promotion is separate from learning | No automatic publication of personal material to the household |
-| Native clients | Device owner/operator updates supported versions | Compatibility with server, sign-in, session resume and client caches |
-| Browser workspace | Served by its owner's server environment | Refresh/reconnect behavior and compatibility of existing tabs |
-| Model/provider configuration | Change per bot/workload when intended | Tool behavior, context/vision limits, memory use and data-flow rules |
-| OS and family services | Their own maintenance plan | Playback, application data, device connectivity and recovery |
+| Component                     | Proposed update owner and method                                                             | What must be preserved/checked                                                                                            |
+| ----------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Hermes runtime and adapters   | Operator publishes a pinned revision; try one test environment before rolling through owners | Consistent state backup, migrations, real clients, tools and recovery; never overwrite personal state with an empty image |
+| Shared skills                 | Publish a reviewed immutable library release; environments adopt an identified version       | Private drafts, local overrides, tool compatibility and previous release                                                  |
+| Bot-created skills and memory | Remain owned by that person/bot; promotion is separate from learning                         | No automatic publication of personal material to the household                                                            |
+| Native clients                | Device owner/operator updates supported versions                                             | Compatibility with server, sign-in, session resume and client caches                                                      |
+| Browser workspace             | Served by its owner's server environment                                                     | Refresh/reconnect behavior and compatibility of existing tabs                                                             |
+| Model/provider configuration  | Change per bot/workload when intended                                                        | Tool behavior, context/vision limits, memory use and data-flow rules                                                      |
+| OS and family services        | Their own maintenance plan                                                                   | Playback, application data, device connectivity and recovery                                                              |
 
 Updating the runtime should not require updating copies of skills on every
 laptop: clients use server state. An ordinary skill improvement also need not

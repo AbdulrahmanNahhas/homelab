@@ -14,7 +14,20 @@ window.createHomeLabCatalog = ({ esc, icon, statuses }) => {
     return link;
   }
 
-  function toolEntry(template, { name, description, website, github, status = "Open", technology, notes, checked, sources = [] }) {
+  function toolEntry(
+    template,
+    {
+      name,
+      description,
+      website,
+      github,
+      status = "Open",
+      technology,
+      notes,
+      checked,
+      sources = [],
+    },
+  ) {
     const entry = clone(template);
     const [label, tone] = statuses[status];
     entry.querySelector("[data-tool-name]").textContent = name;
@@ -107,9 +120,18 @@ window.createHomeLabCatalog = ({ esc, icon, statuses }) => {
       const words = query.value.toLowerCase().split(/\s+/).filter(Boolean);
       const status = active().dataset.value;
       clear.hidden = !words.length && !status;
-      const matches = ({ name, description = "", status: itemStatus = "Open", technology = "", notes = "" }) => {
+      const matches = ({
+        name,
+        description = "",
+        status: itemStatus = "Open",
+        technology = "",
+        notes = "",
+      }) => {
         const text = `${name} ${description} ${technology} ${notes} ${group.title}`.toLowerCase();
-        return (!status || statuses[itemStatus][0] === status) && words.every((word) => text.includes(word));
+        return (
+          (!status || statuses[itemStatus][0] === status) &&
+          words.every((word) => text.includes(word))
+        );
       };
       const featured = shortlist.filter(matches);
       const items = otherTools.filter(matches);
@@ -117,7 +139,9 @@ window.createHomeLabCatalog = ({ esc, icon, statuses }) => {
       const fragment = document.createDocumentFragment();
       if (featured.length) {
         const section = clone("shortlist-template");
-        section.querySelector(".coding-grid").append(...featured.map((item) => toolEntry("coding-card-template", item)));
+        section
+          .querySelector(".coding-grid")
+          .append(...featured.map((item) => toolEntry("coding-card-template", item)));
         fragment.append(section);
       }
       if (items.length) {
@@ -125,12 +149,15 @@ window.createHomeLabCatalog = ({ esc, icon, statuses }) => {
         const heading = section.querySelector("h2");
         if (featured.length) heading.textContent = "Other tools";
         else heading.remove();
-        section.querySelector(".row-list").append(...items.map((item) => toolEntry("catalog-row-template", item)));
+        section
+          .querySelector(".row-list")
+          .append(...items.map((item) => toolEntry("catalog-row-template", item)));
         fragment.append(section);
       }
       counter.textContent = `${count} ${count === 1 ? "entry" : "entries"}`;
       if (count) results.replaceChildren(fragment);
-      else results.innerHTML = '<p class="empty">No matches. Try another status or search term.</p>';
+      else
+        results.innerHTML = '<p class="empty">No matches. Try another status or search term.</p>';
     }
 
     root.addEventListener("click", (event) => {

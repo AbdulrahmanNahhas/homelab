@@ -129,13 +129,13 @@ Evaluate the existing Hermes browser workspace first as the common access path,
 then offer native Desktop on supported laptops. Add Mobile when it meets the
 same contract. These clients must attach to the owner's server environment.
 
-| Client | Current evidence and intended use | Remaining acceptance work |
-| --- | --- | --- |
-| Hermes browser workspace (Webapp) | Upstream documents the Desktop workspace served by a gateway, remote sign-in and gateway-run chat | Android/iOS layout, reliable login, private endpoint mapping, uploads, reconnect and real family usability |
-| Hermes Desktop | Upstream documents macOS Apple Silicon/Linux clients and authenticated remote backends | Exact Mac/Linux compatibility, remote Bot Mode/session behavior and client/backend version compatibility |
-| Hermes Mobile | Official page is a beta waitlist; user knows it is not ready | Self-hosted remote server support, Android/iOS support, history continuity, notifications and device revocation |
-| Telegram/other messengers | Optional additional channel when wanted | Channel privacy, session mapping and approval delivery; not the mandatory family interface |
-| Simplified family client | Fallback if existing clients fail ordinary family use | Select an existing compatible product before considering custom development |
+| Client                            | Current evidence and intended use                                                                 | Remaining acceptance work                                                                                       |
+| --------------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Hermes browser workspace (Webapp) | Upstream documents the Desktop workspace served by a gateway, remote sign-in and gateway-run chat | Android/iOS layout, reliable login, private endpoint mapping, uploads, reconnect and real family usability      |
+| Hermes Desktop                    | Upstream documents macOS Apple Silicon/Linux clients and authenticated remote backends            | Exact Mac/Linux compatibility, remote Bot Mode/session behavior and client/backend version compatibility        |
+| Hermes Mobile                     | Official page is a beta waitlist; user knows it is not ready                                      | Self-hosted remote server support, Android/iOS support, history continuity, notifications and device revocation |
+| Telegram/other messengers         | Optional additional channel when wanted                                                           | Channel privacy, session mapping and approval delivery; not the mandatory family interface                      |
+| Simplified family client          | Fallback if existing clients fail ordinary family use                                             | Select an existing compatible product before considering custom development                                     |
 
 Sources reviewed 2026-11-17: [Desktop and browser workspace](https://hermes-agent.nousresearch.com/docs/user-guide/desktop),
 [Mobile waitlist](https://hermes-agent.nousresearch.com/mobile).

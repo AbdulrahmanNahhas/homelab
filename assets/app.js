@@ -9,17 +9,23 @@
   const $ = (selector) => document.querySelector(selector);
   const workspaceScroll = $("#workspace-scroll");
   const workspace = workspaceScroll.parentElement;
-  const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+  const esc = (value) =>
+    String(value ?? "").replace(
+      /[&<>"']/g,
+      (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char],
+    );
   const paths = {
-    orbit: '<circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="4" ry="10" transform="rotate(40 12 12)"/><circle cx="12" cy="12" r="1.7"/>',
+    orbit:
+      '<circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="4" ry="10" transform="rotate(40 12 12)"/><circle cx="12" cy="12" r="1.7"/>',
     cpu: '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>',
-    brain: '<path d="M12 5a4 4 0 0 0-7 2 4 4 0 0 0-1 7 4 4 0 0 0 8 3V5Zm0 0a4 4 0 0 1 7 2 4 4 0 0 1 1 7 4 4 0 0 1-8 3M5 7l3 2m-4 5 4-1m11-6-3 2m4 5-4-1"/>',
+    brain:
+      '<path d="M12 5a4 4 0 0 0-7 2 4 4 0 0 0-1 7 4 4 0 0 0 8 3V5Zm0 0a4 4 0 0 1 7 2 4 4 0 0 1 1 7 4 4 0 0 1-8 3M5 7l3 2m-4 5 4-1m11-6-3 2m4 5-4-1"/>',
     house: '<path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/>',
     monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/>',
     shield: '<path d="M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6zM8 12l3 3 5-6"/>',
     code: '<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/>',
-    users: '<circle cx="9" cy="7" r="3"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M16 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5v3"/>',
+    users:
+      '<circle cx="9" cy="7" r="3"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M16 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5v3"/>',
     book: '<path d="M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3zM12 6v15"/>',
     layers: '<path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>',
     flag: '<path d="M4 22V3h15l-4 5 4 5H4"/>',
@@ -31,13 +37,26 @@
     moon: '<path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/>',
     download: '<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>',
   };
-  const icon = (name) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${paths[name] ?? paths.layers}</svg>`;
+  const icon = (name) =>
+    `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${paths[name] ?? paths.layers}</svg>`;
   const sections = [{ id: "overview", title: "Overview", icon: "orbit" }, ...project.sections];
-  const agenda = Object.entries(project.checklistGroups).filter(([id]) => id !== "done").map(([id, title]) => ({
-    id, title, tasks: project.next.filter((task) => task.status === id),
-  })).filter((group) => group.tasks.length);
-  const labTabs = [...lab.topics, ...infrastructure.map((group) => ({ id: group.id, title: group.tab, group }))];
-  const catalog = window.createHomeLabCatalog({ esc, icon, statuses: window.HOMELAB_TOOL_STATUSES });
+  const agenda = Object.entries(project.checklistGroups)
+    .filter(([id]) => id !== "done")
+    .map(([id, title]) => ({
+      id,
+      title,
+      tasks: project.next.filter((task) => task.status === id),
+    }))
+    .filter((group) => group.tasks.length);
+  const labTabs = [
+    ...lab.topics,
+    ...infrastructure.map((group) => ({ id: group.id, title: group.tab, group })),
+  ];
+  const catalog = window.createHomeLabCatalog({
+    esc,
+    icon,
+    statuses: window.HOMELAB_TOOL_STATUSES,
+  });
 
   function sourceLink(url, label) {
     if (!/^https?:\/\//i.test(url)) return "";
@@ -45,17 +64,26 @@
   }
 
   function sourceLinks(sources) {
-    return sources?.length ? `<div class="sources">${sources.map(({ url, label }) => sourceLink(url, label)).join("")}</div>` : "";
+    return sources?.length
+      ? `<div class="sources">${sources.map(({ url, label }) => sourceLink(url, label)).join("")}</div>`
+      : "";
   }
 
   function load(key, fallback) {
-    try { return JSON.parse(localStorage.getItem(`homelab.${key}`)) ?? fallback; }
-    catch { return fallback; }
+    try {
+      return JSON.parse(localStorage.getItem(`homelab.${key}`)) ?? fallback;
+    } catch {
+      return fallback;
+    }
   }
 
   function save(key, value) {
-    try { localStorage.setItem(`homelab.${key}`, JSON.stringify(value)); return true; }
-    catch { return false; }
+    try {
+      localStorage.setItem(`homelab.${key}`, JSON.stringify(value));
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   function applyTheme(theme) {
@@ -85,8 +113,14 @@
     return `${heading("My HomeLab", project.intro)}
       <section class="panel overview-next">
         <header class="row-heading"><h2>Up next</h2><a class="btn" href="#next">Full agenda</a></header>
-        ${upcoming.length ? `<ol>${upcoming.slice(0, 3).map((task) => `<li>${esc(task.title)}</li>`).join("")}</ol>` :
-          `<p>No pending next steps.</p>`}
+        ${
+          upcoming.length
+            ? `<ol>${upcoming
+                .slice(0, 3)
+                .map((task) => `<li>${esc(task.title)}</li>`)
+                .join("")}</ol>`
+            : `<p>No pending next steps.</p>`
+        }
       </section>
       <section class="page-section">
         <h2>Devices</h2>
@@ -94,8 +128,10 @@
       </section>
       <section class="page-section">
         <h2>Workspace</h2>
-        <div class="overview-grid">${project.sections.filter(({ id }) => id !== "devices" && id !== "next")
-          .map((item) => overviewCard(item.id, item, item.subtitle)).join("")}</div>
+        <div class="overview-grid">${project.sections
+          .filter(({ id }) => id !== "devices" && id !== "next")
+          .map((item) => overviewCard(item.id, item, item.subtitle))
+          .join("")}</div>
       </section>`;
   }
 
@@ -127,21 +163,39 @@
 
   function choiceLinks(route, label, items, selected, detail) {
     return `<div class="choice-grid" role="group" aria-label="${esc(label)}">
-      ${items.map((item) => `<a class="choice" href="#${route}/${esc(item.id)}"${selected === item ? ' aria-current="true"' : ""}>
+      ${items
+        .map(
+          (
+            item,
+          ) => `<a class="choice" href="#${route}/${esc(item.id)}"${selected === item ? ' aria-current="true"' : ""}>
         <strong>${esc(item.title)}</strong><span>${esc(detail(item))}</span>
-      </a>`).join("")}
+      </a>`,
+        )
+        .join("")}
     </div>`;
   }
 
   function projects() {
     const focus = project.projects.filter(({ status }) => status !== "Later");
     const later = project.projects.filter(({ status }) => status === "Later");
-    return [["In focus", focus], ["Later", later]].filter(([, items]) => items.length).map(([title, items]) =>
-      `<section class="page-section"><h2>${title}</h2><div class="cards">${items.map((item) => `
+    return [
+      ["In focus", focus],
+      ["Later", later],
+    ]
+      .filter(([, items]) => items.length)
+      .map(
+        ([title, items]) =>
+          `<section class="page-section"><h2>${title}</h2><div class="cards">${items
+            .map(
+              (item) => `
         <article class="card">
           <div class="row-heading">${icon(item.icon)}<h3>${esc(item.title)}</h3></div>
           <p>${esc(item.description)}</p>
-        </article>`).join("")}</div></section>`).join("");
+        </article>`,
+            )
+            .join("")}</div></section>`,
+      )
+      .join("");
   }
 
   function stackReview(id) {
@@ -159,17 +213,26 @@
       </header>
       <section class="page-section">
         <h2>Options</h2>
-        <div class="review-options">${topic.comparison.flatMap(({ rows }) => rows).map(([name, benefit, tradeoff]) =>
-          `<article class="card review-option"><h3>${esc(name)}</h3><p>${esc(benefit)}</p>
-            <p class="review-tradeoff"><strong>Tradeoff</strong> ${esc(tradeoff)}</p></article>`).join("")}</div>
+        <div class="review-options">${topic.comparison
+          .flatMap(({ rows }) => rows)
+          .map(
+            ([name, benefit, tradeoff]) =>
+              `<article class="card review-option"><h3>${esc(name)}</h3><p>${esc(benefit)}</p>
+            <p class="review-tradeoff"><strong>Tradeoff</strong> ${esc(tradeoff)}</p></article>`,
+          )
+          .join("")}</div>
       </section>
       <section class="page-section">
         <h2>Planning notes</h2><div class="review-notes">
-        ${topic.findings.map((item) => `<article class="card review-note">
+        ${topic.findings
+          .map(
+            (item) => `<article class="card review-note">
           <header><h3>${esc(item.title)}</h3>${item.label ? `<span class="stage">${esc(item.label)}</span>` : ""}</header>
           <p>${esc(item.text)}</p>
           ${item.sources?.length ? `<details><summary>Sources</summary>${sourceLinks(item.sources)}</details>` : ""}
-        </article>`).join("")}</div>
+        </article>`,
+          )
+          .join("")}</div>
       </section>
       ${sourcesChecked(lab.checked)}`;
   }
@@ -190,10 +253,22 @@
         <h2>What to use</h2><p>${esc(plan.recommendation)}</p>
         <details class="disclosure">
           <summary>Limits and sources</summary>
-          ${plan.windows ? `<dl class="limit-windows">${plan.windows.map(([label, amount]) => `
-            <div><dt>${esc(label)}</dt><dd>${esc(amount)}</dd></div>`).join("")}</dl>` : ""}
-          <dl class="plan-facts">${plan.facts.map(([title, text]) => `
-            <div><dt>${esc(title)}</dt><dd>${esc(text)}</dd></div>`).join("")}</dl>
+          ${
+            plan.windows
+              ? `<dl class="limit-windows">${plan.windows
+                  .map(
+                    ([label, amount]) => `
+            <div><dt>${esc(label)}</dt><dd>${esc(amount)}</dd></div>`,
+                  )
+                  .join("")}</dl>`
+              : ""
+          }
+          <dl class="plan-facts">${plan.facts
+            .map(
+              ([title, text]) => `
+            <div><dt>${esc(title)}</dt><dd>${esc(text)}</dd></div>`,
+            )
+            .join("")}</dl>
           <div class="plan-sources">
             <p class="eyebrow">Sources checked <time datetime="${esc(subscriptions.checked)}">${esc(subscriptions.checked)}</time></p>
             ${sourceLinks(plan.sources)}
@@ -203,10 +278,14 @@
       <section class="page-section">
         <h2>Models</h2>
         ${modelTable(plan.columns, activeGroups, { amountColumn })}
-        ${skippedGroups.map((group) => `<details class="skipped-models">
+        ${skippedGroups
+          .map(
+            (group) => `<details class="skipped-models">
           <summary>${esc(group.title)} <span class="count">${group.rows.length}</span></summary>
           ${modelTable(plan.columns, [{ rows: group.rows }], { amountColumn, muted: true })}
-        </details>`).join("")}
+        </details>`,
+          )
+          .join("")}
       </section>
       <section class="page-section panel">
         <h2>Considering</h2>
@@ -219,27 +298,46 @@
   function modelTable(columns, groups, { amountColumn = false, muted = false } = {}) {
     return `<div class="model-table-wrap"><table class="model-table${amountColumn ? " has-amount" : ""}${muted ? " is-muted" : ""}">
       <thead><tr>${columns.map((column) => `<th scope="col">${esc(column)}</th>`).join("")}</tr></thead>
-      ${groups.map(({ title, rows }) => `<tbody>
+      ${groups
+        .map(
+          ({ title, rows }) => `<tbody>
         ${title ? `<tr class="table-group"><th scope="rowgroup" colspan="${columns.length}">${esc(title)}</th></tr>` : ""}
         ${rows.map(([name, ...info]) => `<tr><th scope="row">${esc(name)}</th>${info.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}
-      </tbody>`).join("")}
+      </tbody>`,
+        )
+        .join("")}
     </table></div>`;
   }
 
   function next() {
     return `<div class="agenda">
-      ${agenda.map((group) => `<section class="phase phase-${esc(group.id)}">
+      ${agenda
+        .map(
+          (group) => `<section class="phase phase-${esc(group.id)}">
         <h2>${esc(group.title)} <span class="count">${group.tasks.length}</span></h2>
-        <ul class="phase-tasks">${group.tasks.map((task) => `
-          <li class="task">${esc(task.title)}</li>`).join("")}
-        </ul></section>`).join("")}
+        <ul class="phase-tasks">${group.tasks
+          .map(
+            (task) => `
+          <li class="task">${esc(task.title)}</li>`,
+          )
+          .join("")}
+        </ul></section>`,
+        )
+        .join("")}
     </div>
     <div class="settings-actions"><button type="button" class="btn" id="export">${icon("download")} Download agenda</button></div>`;
   }
 
   function exportChecklist() {
-    const markdown = "# HomeLab next steps\n\n" + agenda.map((group) =>
-      `## ${group.title}\n\n${group.tasks.map((task) => `- ${task.title}`).join("\n")}`).join("\n\n") + "\n";
+    const markdown =
+      "# HomeLab next steps\n\n" +
+      agenda
+        .map(
+          (group) =>
+            `## ${group.title}\n\n${group.tasks.map((task) => `- ${task.title}`).join("\n")}`,
+        )
+        .join("\n\n") +
+      "\n";
     const url = URL.createObjectURL(new Blob([markdown], { type: "text/markdown" }));
     const link = document.createElement("a");
     link.href = url;
@@ -254,9 +352,18 @@
     if (page === "review" && labTabs.some(({ id }) => id === detail)) page = "lab";
     if (page === "tools") [page, detail] = ["review", "catalog"];
     const section = sections.find(({ id }) => id === page) ?? sections[0];
-    const views = { devices, projects, review: stackReview, lab: labReview, subscriptions: subscriptionPage, next };
-    $("#content").innerHTML = section.id === "overview" ? overview() :
-      heading(section.title, section.subtitle) + views[section.id](detail);
+    const views = {
+      devices,
+      projects,
+      review: stackReview,
+      lab: labReview,
+      subscriptions: subscriptionPage,
+      next,
+    };
+    $("#content").innerHTML =
+      section.id === "overview"
+        ? overview()
+        : heading(section.title, section.subtitle) + views[section.id](detail);
     document.title = `HomeLab — ${section.title}`;
     document.querySelectorAll("[data-nav]").forEach((link) => {
       const active = link.dataset.nav === section.id;
@@ -288,9 +395,13 @@
     $("#menu").setAttribute("aria-expanded", String(open));
   }
 
-  $("#navigation").innerHTML = sections.map((section) => `
+  $("#navigation").innerHTML = sections
+    .map(
+      (section) => `
     <a href="#${esc(section.id)}" data-nav="${esc(section.id)}" aria-label="${esc(section.title)}" title="${esc(section.title)}">
-      ${icon(section.icon)}<span class="sidebar-label">${esc(section.title)}</span></a>`).join("");
+      ${icon(section.icon)}<span class="sidebar-label">${esc(section.title)}</span></a>`,
+    )
+    .join("");
   $("#menu .control-icon").innerHTML = icon("menu");
   $("#sidebar-toggle .control-icon").innerHTML = icon("sidebar");
   $("#sidebar-toggle").addEventListener("click", () => {
@@ -326,10 +437,12 @@
     }
   });
   document.addEventListener("click", (event) => {
-    if ($("#sidebar").classList.contains("open") && !event.target.closest("#sidebar, #menu")) toggleMenu(false);
+    if ($("#sidebar").classList.contains("open") && !event.target.closest("#sidebar, #menu"))
+      toggleMenu(false);
   });
   document.addEventListener("focusin", (event) => {
-    if ($("#sidebar").classList.contains("open") && !event.target.closest("#sidebar, #menu")) toggleMenu(false);
+    if ($("#sidebar").classList.contains("open") && !event.target.closest("#sidebar, #menu"))
+      toggleMenu(false);
   });
   window.matchMedia("(max-width: 720px)").addEventListener("change", () => toggleMenu(false));
   $("#content").addEventListener("click", (event) => {

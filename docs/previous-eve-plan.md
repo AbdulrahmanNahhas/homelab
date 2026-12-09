@@ -5,6 +5,7 @@
 > and prices below need confirmation before use. Start with [HomeLab](../README.md).
 
 ## Consolidated master plan, practical learning guide and engineering roadmap
+
 **Revision 3.0 · 8 December 2026 · Current hardware first · 2027 and beyond**
 
 > Status: proposed architecture and learning plan, not an installed or validated system. This document consolidates the original December 2026 ecosystem plan, EVE Master Plan v2.0, the 2027 Integration Roadmap, and the subsequent discussion about a native application, unified-memory hardware and a realistic budget. Later decisions supersede conflicting earlier choices. No equipment purchase is required to begin. Source links are grouped by subject at the end; citations `[Rxx]` refer to that registry.
@@ -23,20 +24,20 @@ EVE is an offline-capable personal intelligence application that perceives, reme
 
 ### Immediate decisions
 
-| Decision | Current direction |
-|---|---|
-| Spend on a new AI computer | No; use existing RTX 5060 / 8 GB VRAM / 16 GB RAM |
-| Primary personal AI model | Local, compact, benchmarked; no silent cloud fallback |
-| Long-term hardware | Unified-memory Linux workstation; select at purchase time |
-| Assistant ownership | EVE native app and data contracts, not a Hermes fork |
-| First interface | Small Qt Quick/QML application, Rust bridge as needed |
-| Compositor | Hyprland is the dedicated-station target; do not migrate the working laptop just to begin |
-| Home automation | Learn and reuse Home Assistant |
-| Camera intelligence | Local webcam experiments, then Frigate if useful |
-| Embedded learning | ESP32-C6 + ESPHome and a separate Rust firmware track |
-| Storage and memory | SQLite + original files first, Hindsight when measured benefit justifies it |
-| Development | OpenCode/Rune, GPT/Claude, Git, separate credentials and permissions |
-| Safety | No LLM authority over safety interlocks; no unrestricted root |
+| Decision                   | Current direction                                                                         |
+| -------------------------- | ----------------------------------------------------------------------------------------- |
+| Spend on a new AI computer | No; use existing RTX 5060 / 8 GB VRAM / 16 GB RAM                                         |
+| Primary personal AI model  | Local, compact, benchmarked; no silent cloud fallback                                     |
+| Long-term hardware         | Unified-memory Linux workstation; select at purchase time                                 |
+| Assistant ownership        | EVE native app and data contracts, not a Hermes fork                                      |
+| First interface            | Small Qt Quick/QML application, Rust bridge as needed                                     |
+| Compositor                 | Hyprland is the dedicated-station target; do not migrate the working laptop just to begin |
+| Home automation            | Learn and reuse Home Assistant                                                            |
+| Camera intelligence        | Local webcam experiments, then Frigate if useful                                          |
+| Embedded learning          | ESP32-C6 + ESPHome and a separate Rust firmware track                                     |
+| Storage and memory         | SQLite + original files first, Hindsight when measured benefit justifies it               |
+| Development                | OpenCode/Rune, GPT/Claude, Git, separate credentials and permissions                      |
+| Safety                     | No LLM authority over safety interlocks; no unrestricted root                             |
 
 ---
 
@@ -64,11 +65,11 @@ No autonomous all-powerful root account, no continuous LLM interpretation of eve
 
 ## 2. Three distinct ecosystems (do not collapse into one agent)
 
-| Domain | Tools and responsibilities | Trust boundary |
-|---|---|---|
-| Development | OpenCode + Rune (verify current compatibility), GPT/Claude through supported provider auth, Zed, Android Studio, Rust, Kotlin Compose, Java, web development, Git, LSP, test tools | No raw home camera media, biometric data, private memories or real home credentials by default |
-| Study and research | ChatGPT, optional Hermes Study/Research profiles, Hindsight Knowledge Banks when validated, original university files, interactive explanations, research reports | Cloud use is an explicit choice; sanitize personal data and keep originals locally |
-| EVE personal intelligence | Native EVE application, local models, home/vision/voice adapters, local memory, event and audit journal | Local-only inference by default, allowlisted tool access, independent safety controls |
+| Domain                    | Tools and responsibilities                                                                                                                                                         | Trust boundary                                                                                 |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Development               | OpenCode + Rune (verify current compatibility), GPT/Claude through supported provider auth, Zed, Android Studio, Rust, Kotlin Compose, Java, web development, Git, LSP, test tools | No raw home camera media, biometric data, private memories or real home credentials by default |
+| Study and research        | ChatGPT, optional Hermes Study/Research profiles, Hindsight Knowledge Banks when validated, original university files, interactive explanations, research reports                  | Cloud use is an explicit choice; sanitize personal data and keep originals locally             |
+| EVE personal intelligence | Native EVE application, local models, home/vision/voice adapters, local memory, event and audit journal                                                                            | Local-only inference by default, allowlisted tool access, independent safety controls          |
 
 The original $20/month subscription target is a budgeting preference, not a guarantee of current price, quota, third-party access or API entitlements. Do not rely on a consumer subscription as an unrestricted API. Use existing subscriptions and verify supported OpenCode/provider authentication when installing. Pi and Oh My Pi remain possible coding-harness alternatives, not extra mandatory installations. Agent Skills, AGENTS.md, MCP and ACP remain portable standards. [R01–R05]
 
@@ -106,31 +107,31 @@ The original $20/month subscription target is a budgeting preference, not a guar
 
 ### Build versus reuse
 
-| Reuse | Build only when needed |
-|---|---|
-| Home Assistant device registry, integrations, automations, dashboards, Companion app | Unified read/write tools and a native view of selected HA entities |
-| Frigate detection, recording, face library, go2rtc, media and event API | Event linking, selected-frame reasoning, UI media player, consent/review workflow |
-| llama.cpp or Ollama model runner | Model adapter, token budget, routing, structured output validation |
-| Whisper, Piper, Chatterbox, VAD and wake-word engines | Audio state machine, EVE sound identity, latency/cancellation logic |
-| Qt Quick, Qt Multimedia and existing Wayland compositor | EVE application, component library, multi-monitor modes, A2UI renderer |
-| Hindsight and PostgreSQL if needed | Canonical event store, export and retrieval policy |
-| systemd, Git, Nix, Restic, existing development tools | Deployment rules, health view, backup/restore checklist and reviewed skills |
+| Reuse                                                                                | Build only when needed                                                            |
+| ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| Home Assistant device registry, integrations, automations, dashboards, Companion app | Unified read/write tools and a native view of selected HA entities                |
+| Frigate detection, recording, face library, go2rtc, media and event API              | Event linking, selected-frame reasoning, UI media player, consent/review workflow |
+| llama.cpp or Ollama model runner                                                     | Model adapter, token budget, routing, structured output validation                |
+| Whisper, Piper, Chatterbox, VAD and wake-word engines                                | Audio state machine, EVE sound identity, latency/cancellation logic               |
+| Qt Quick, Qt Multimedia and existing Wayland compositor                              | EVE application, component library, multi-monitor modes, A2UI renderer            |
+| Hindsight and PostgreSQL if needed                                                   | Canonical event store, export and retrieval policy                                |
+| systemd, Git, Nix, Restic, existing development tools                                | Deployment rules, health view, backup/restore checklist and reviewed skills       |
 
 Use official integration APIs first. MCP is an agent-facing tool protocol, not a replacement for live video streaming, a message bus, authorization or a database. Direct WebSocket, MQTT, HTTP, Unix sockets and D-Bus remain useful. Do not create an MCP server for each internal function until another client actually needs it.
 
 ## 4. Decision register: which earlier ideas are superseded?
 
-| Earlier proposal | Consolidated decision |
-|---|---|
-| Hermes as permanent personal assistant runtime | Optional reference/prototyping tool. EVE owns its interface and contracts. |
-| Hermes Extensions first | Still a valid disposable comparison experiment. No requirement to build the permanent UI as an extension. |
-| Niri + Noctalia or Hyprland together | One compositor per machine/session. Hyprland is proposed for the eventual EVE station. Keep the existing desktop for early labs. No new shell required. |
-| High-end discrete GPU PC | User prefers unified memory eventually. No current purchase. |
-| 64–192 GB memory system now | Future target only; most such APU memory is soldered. Buying a small configuration does not imply RAM can later be expanded. |
-| Install all AI, vision and memory services | Run one heavy workload at a time; introduce services only after a successful isolated test. |
+| Earlier proposal                                | Consolidated decision                                                                                                                                                                            |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Hermes as permanent personal assistant runtime  | Optional reference/prototyping tool. EVE owns its interface and contracts.                                                                                                                       |
+| Hermes Extensions first                         | Still a valid disposable comparison experiment. No requirement to build the permanent UI as an extension.                                                                                        |
+| Niri + Noctalia or Hyprland together            | One compositor per machine/session. Hyprland is proposed for the eventual EVE station. Keep the existing desktop for early labs. No new shell required.                                          |
+| High-end discrete GPU PC                        | User prefers unified memory eventually. No current purchase.                                                                                                                                     |
+| 64–192 GB memory system now                     | Future target only; most such APU memory is soldered. Buying a small configuration does not imply RAM can later be expanded.                                                                     |
+| Install all AI, vision and memory services      | Run one heavy workload at a time; introduce services only after a successful isolated test.                                                                                                      |
 | Native Rust core plus Python agent from day one | Start with one minimal backend. Pydantic AI is a candidate for agent functionality; Rust is preferred for long-term typed integration. Do not force a second runtime until its benefit is clear. |
-| Fully unified mobile app immediately | Existing HA Companion and authenticated local web interface are sufficient first. Native phone app is a later choice. |
-| Continuous 24/7 operation on current laptop | Lab runs only while laptop is available; dedicated home host later if reliability is needed. |
+| Fully unified mobile app immediately            | Existing HA Companion and authenticated local web interface are sufficient first. Native phone app is a later choice.                                                                            |
+| Continuous 24/7 operation on current laptop     | Lab runs only while laptop is available; dedicated home host later if reliability is needed.                                                                                                     |
 
 ---
 
@@ -144,13 +145,13 @@ Initial targets: 4–8K context for a compact 4B model, Q4_K_M or comparable qua
 
 ### Workload profiles
 
-| Profile | Run | Pause/avoid |
-|---|---|---|
-| Voice lab | LLM, short STT, one TTS engine | Frigate enrichments, large indexing jobs |
-| Vision lab | One VLM or lightweight detector, webcam | Heavy TTS and large LLM if separate |
-| Home lab | HA Container, MQTT, device simulator | GPU model optional |
-| Memory lab | SQLite, optional Hindsight + DB + one local model | Unnecessary document/vision batches |
-| Coding | Editor and OpenCode, project-local toolchains | AI services not needed for coding; avoid Android emulator + multiple models |
+| Profile    | Run                                               | Pause/avoid                                                                 |
+| ---------- | ------------------------------------------------- | --------------------------------------------------------------------------- |
+| Voice lab  | LLM, short STT, one TTS engine                    | Frigate enrichments, large indexing jobs                                    |
+| Vision lab | One VLM or lightweight detector, webcam           | Heavy TTS and large LLM if separate                                         |
+| Home lab   | HA Container, MQTT, device simulator              | GPU model optional                                                          |
+| Memory lab | SQLite, optional Hindsight + DB + one local model | Unnecessary document/vision batches                                         |
+| Coding     | Editor and OpenCode, project-local toolchains     | AI services not needed for coding; avoid Android emulator + multiple models |
 
 Measure `free -h`, `nvidia-smi`, `df -h`, `systemctl --failed`, and process memory. Measure first token and first audible response, sustained tokens/s, STT time and TTS real-time factor. Keep enough system headroom to use the desktop. If swapping or GPU OOM occurs, unload models, reduce context, lower image size or choose a smaller model instead of accepting an unstable setup. ZRAM may help some CPU workloads but is not a substitute for VRAM.
 
@@ -158,15 +159,15 @@ Measure `free -h`, `nvidia-smi`, `df -h`, `systemctl --failed`, and process memo
 
 Verified starting candidates and watchlist (not an exhaustive ranking). Current official Qwen catalog lists newer large Qwen models, including Qwen4-family releases, but the latest large release is not automatically suitable for 8 GB. [R06–R09]
 
-| Model/runtime | Why evaluate | Status |
-|---|---|---|
-| Qwen3.5-4B | Compact multilingual multimodal candidate with official weights | First benchmark; use supported GGUF and compatible vision projector if required |
-| Qwen3.5-2B / 9B | Lower-memory / higher-capacity comparisons | Verify exact model card and quantization; one at a time |
-| LFM2.5 family | Small/efficient text and audio research direction | Optional watchlist; verify exact language, weights, runtime and license |
-| Gemma family | Alternative compact multimodal models | Compare official small checkpoint and runner support; no need to adopt solely for novelty |
-| Qwen3.8-27B or later comparable 20–35B | Potential unified-memory workstation models | Not today's default; retest at hardware purchase time |
-| llama.cpp | Local inference, GGUF, CUDA/Vulkan, compatible API | Preferred lab runtime for resource control |
-| Ollama | Convenient alternative for first tests | Use instead of llama.cpp if easier, not both indefinitely |
+| Model/runtime                          | Why evaluate                                                    | Status                                                                                    |
+| -------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Qwen3.5-4B                             | Compact multilingual multimodal candidate with official weights | First benchmark; use supported GGUF and compatible vision projector if required           |
+| Qwen3.5-2B / 9B                        | Lower-memory / higher-capacity comparisons                      | Verify exact model card and quantization; one at a time                                   |
+| LFM2.5 family                          | Small/efficient text and audio research direction               | Optional watchlist; verify exact language, weights, runtime and license                   |
+| Gemma family                           | Alternative compact multimodal models                           | Compare official small checkpoint and runner support; no need to adopt solely for novelty |
+| Qwen3.8-27B or later comparable 20–35B | Potential unified-memory workstation models                     | Not today's default; retest at hardware purchase time                                     |
+| llama.cpp                              | Local inference, GGUF, CUDA/Vulkan, compatible API              | Preferred lab runtime for resource control                                                |
+| Ollama                                 | Convenient alternative for first tests                          | Use instead of llama.cpp if easier, not both indefinitely                                 |
 
 Download weights only from trusted publishers or trusted converters. Record original model card, license, checksum, revision, quantization, prompt template and runner version. The model's advertised maximum context is not measured usable context. Verify tool-call format and multilingual quality. Start on CPU if CUDA installation is blocked; do not change the whole operating system solely for the first test.
 
@@ -207,16 +208,16 @@ Push-to-talk -> microphone -> speech-to-text -> local LLM
                                      TTS -> playback / captions
 ```
 
-| Layer | Start | Upgrade experiment |
-|---|---|---|
-| Recording/playback | PipeWire; existing microphone/headphones | Far-field microphone, echo cancellation, physical mute |
-| Speech-to-text | whisper.cpp multilingual base/small | faster-whisper or Qwen3-ASR compact if compatible |
-| Speech activity | Push-to-talk first | Silero VAD; endpointing |
-| Speech synthesis | Piper with an available appropriate voice | Chatterbox Multilingual; compare Arabic pronunciation and performance |
-| Voice character | One selected voice, volume and local UI sounds | Voice design / expressive TTS, only authorized voice recordings |
-| Wake word | Button (reliable) | openWakeWord/microWakeWord; verify language and custom model support |
-| Streaming | Short sentence-sized chunks | Pipecat or LiveKit Agents only if needed |
-| Full duplex | Not a first milestone | LFM audio, Moshi, PersonaPlex, OmniVoice, Qwen3-TTS/A3S as research candidates, not assumed to fit or support Arabic |
+| Layer              | Start                                          | Upgrade experiment                                                                                                   |
+| ------------------ | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Recording/playback | PipeWire; existing microphone/headphones       | Far-field microphone, echo cancellation, physical mute                                                               |
+| Speech-to-text     | whisper.cpp multilingual base/small            | faster-whisper or Qwen3-ASR compact if compatible                                                                    |
+| Speech activity    | Push-to-talk first                             | Silero VAD; endpointing                                                                                              |
+| Speech synthesis   | Piper with an available appropriate voice      | Chatterbox Multilingual; compare Arabic pronunciation and performance                                                |
+| Voice character    | One selected voice, volume and local UI sounds | Voice design / expressive TTS, only authorized voice recordings                                                      |
+| Wake word          | Button (reliable)                              | openWakeWord/microWakeWord; verify language and custom model support                                                 |
+| Streaming          | Short sentence-sized chunks                    | Pipecat or LiveKit Agents only if needed                                                                             |
+| Full duplex        | Not a first milestone                          | LFM audio, Moshi, PersonaPlex, OmniVoice, Qwen3-TTS/A3S as research candidates, not assumed to fit or support Arabic |
 
 Whisper multilingual and Chatterbox's Arabic support are documented. Piper is a lightweight fallback; individual voice availability and licenses differ. Chatterbox has reported Arabic tokenizer issues; test hamzas, numbers, names and mixed-language speech, not just an English demo. [R13–R19]
 
@@ -248,18 +249,18 @@ One window, a chat panel, a real voice waveform, a status indicator, a fake home
 
 ### Product views (future)
 
-| View | Data and interaction |
-|---|---|
-| EVE | Chat, captions, audio waveform, listening state, tool progress, approvals |
-| Overview | Home/host status, latest events, upcoming tasks, stale/unavailable indicators |
-| Home | Rooms, state, manual controls, scenes, history, alerts |
-| Vision | Live feeds, snapshots, recordings, detection filters, media permissions |
-| People | Consent records, enrolled faces, uncertain matches, review, correction/deletion |
-| Activity | Searchable chronological environment events with links to evidence |
-| Desktop | Windows, workspaces, displays, audio, battery, allowed actions |
-| Memory | Retrieved sources, curated facts, corrections, export/delete |
-| Skills | Installed capabilities, scopes, version, tests, enable/disable, dry runs |
-| System | RAM/VRAM, service health, errors, audit, privacy controls, backup status |
+| View     | Data and interaction                                                            |
+| -------- | ------------------------------------------------------------------------------- |
+| EVE      | Chat, captions, audio waveform, listening state, tool progress, approvals       |
+| Overview | Home/host status, latest events, upcoming tasks, stale/unavailable indicators   |
+| Home     | Rooms, state, manual controls, scenes, history, alerts                          |
+| Vision   | Live feeds, snapshots, recordings, detection filters, media permissions         |
+| People   | Consent records, enrolled faces, uncertain matches, review, correction/deletion |
+| Activity | Searchable chronological environment events with links to evidence              |
+| Desktop  | Windows, workspaces, displays, audio, battery, allowed actions                  |
+| Memory   | Retrieved sources, curated facts, corrections, export/delete                    |
+| Skills   | Installed capabilities, scopes, version, tests, enable/disable, dry runs        |
+| System   | RAM/VRAM, service health, errors, audit, privacy controls, backup status        |
 
 ### A2UI and dynamic native content
 
@@ -320,16 +321,16 @@ Only after virtual controls work, introduce one known local-control device or a 
 
 ## 12. Connectivity without unnecessary complexity
 
-| Technology | When to use |
-|---|---|
-| Wi-Fi + Ethernet | Existing LAN, development boards, local APIs; first choice because no coordinator purchase |
-| MQTT / Mosquitto | Device telemetry, availability, normalized events, Frigate/HA integration |
-| ESPHome native API | Convenient ESPHome-to-HA integration; encrypted API configured locally |
-| Zigbee + ZHA | When buying battery sensors; coordinator needed, local network |
-| Zigbee2MQTT | Alternative to ZHA if device coverage or workflow justifies it; do not run both for one coordinator |
-| Thread + Matter | Later if an actual device/use case requires it; Thread needs suitable border routing and commissioning |
-| BLE | Proximity or provisioning, only when necessary |
-| Ethernet/PoE | Future permanently mounted cameras or sensors where wiring is practical |
+| Technology         | When to use                                                                                            |
+| ------------------ | ------------------------------------------------------------------------------------------------------ |
+| Wi-Fi + Ethernet   | Existing LAN, development boards, local APIs; first choice because no coordinator purchase             |
+| MQTT / Mosquitto   | Device telemetry, availability, normalized events, Frigate/HA integration                              |
+| ESPHome native API | Convenient ESPHome-to-HA integration; encrypted API configured locally                                 |
+| Zigbee + ZHA       | When buying battery sensors; coordinator needed, local network                                         |
+| Zigbee2MQTT        | Alternative to ZHA if device coverage or workflow justifies it; do not run both for one coordinator    |
+| Thread + Matter    | Later if an actual device/use case requires it; Thread needs suitable border routing and commissioning |
+| BLE                | Proximity or provisioning, only when necessary                                                         |
+| Ethernet/PoE       | Future permanently mounted cameras or sensors where wiring is practical                                |
 
 Matter is an application interoperability standard; Thread is a low-power IP mesh transport, and Matter can also use Wi-Fi/Ethernet. ESP32-C6 has Wi-Fi 6 at 2.4 GHz, BLE and IEEE 802.15.4 radio support, but owning a C6 does not automatically make firmware a certified Matter device, a Thread border router or a Zigbee coordinator. [R34–R35]
 
@@ -352,15 +353,15 @@ Official Rust on ESP docs support a C6 RISC-V target and `esp-hal` no_std develo
 
 ### A small shopping list (optional planning allowances, not live quotes)
 
-| Item | Purpose | Approx. allowance |
-|---|---|---:|
-| ESP32-C6 DevKit (one) | Main experimentation board | €8–18 |
-| Data-capable USB cable, if not owned | Flash/power | €0–6 |
-| Breadboard + jumper wires + resistors + LEDs + buttons | Basic electronic lab | €8–18 |
-| BME280 or equivalent verified breakout | Temperature, humidity, pressure | €5–12 |
-| Magnetic reed switch / magnet or low-voltage contact sensor | Door event prototype | €2–6 |
-| Basic multimeter, if none | Voltage/resistance/continuity on safe low-voltage circuits | €10–25 |
-| LD2410-class module (later) | Presence experiment | €5–15 |
+| Item                                                        | Purpose                                                    | Approx. allowance |
+| ----------------------------------------------------------- | ---------------------------------------------------------- | ----------------: |
+| ESP32-C6 DevKit (one)                                       | Main experimentation board                                 |             €8–18 |
+| Data-capable USB cable, if not owned                        | Flash/power                                                |              €0–6 |
+| Breadboard + jumper wires + resistors + LEDs + buttons      | Basic electronic lab                                       |             €8–18 |
+| BME280 or equivalent verified breakout                      | Temperature, humidity, pressure                            |             €5–12 |
+| Magnetic reed switch / magnet or low-voltage contact sensor | Door event prototype                                       |              €2–6 |
+| Basic multimeter, if none                                   | Voltage/resistance/continuity on safe low-voltage circuits |            €10–25 |
+| LD2410-class module (later)                                 | Presence experiment                                        |             €5–15 |
 
 Do not buy everything: a C6 and basic electronics are enough for the first few labs. Reuse existing parts. Prices are illustrative EU budgeting bands, excluding shipping, not verified Bulgarian store offers. Check genuine board, pinout, power requirements and breakout voltage compatibility. Total starter allowance roughly €25–60 before optional multimeter/radar and shipping.
 
@@ -370,18 +371,18 @@ Use USB-powered, low-voltage breadboard experiments only. Disconnect power befor
 
 ## 14. Hands-on embedded projects, ordered by difficulty
 
-| ID | Project | Learn | Completion proof |
-|---|---|---|---|
-| E01 | Blink LED | Build/flash, GPIO, serial logs | LED pattern; reproducible build |
-| E02 | Button and debounce | Input, pull-up/down, time, state machine | One event per intentional press |
-| E03 | Room climate | I2C, BME280, calibrated reading, error handling | HA dashboard shows real values |
-| E04 | Wi-Fi status node | Connecting, reconnect, configuration | Recovers after access point restart |
-| E05 | MQTT sensor | Publish state, LWT, credentials, discovery | HA recognizes entity and offline state |
-| E06 | Door simulator | Reed switch, debounce, event timestamp | Open/closed history; no identity inference |
-| E07 | Presence radar | UART, signal tuning, detection zones | Distinguishes empty vs occupied room reasonably |
-| E08 | Smart desk button | Local event → HA automation → EVE log | Button starts study scene and shows audit |
-| E09 | Water tank simulator | Float/distance readings, calibration, hysteresis, faults | LED indicates simulated pump only |
-| E10 | Robust node | Watchdog, OTA/recovery, config version, tests | Safe restart and network failure behavior |
+| ID  | Project              | Learn                                                    | Completion proof                                |
+| --- | -------------------- | -------------------------------------------------------- | ----------------------------------------------- |
+| E01 | Blink LED            | Build/flash, GPIO, serial logs                           | LED pattern; reproducible build                 |
+| E02 | Button and debounce  | Input, pull-up/down, time, state machine                 | One event per intentional press                 |
+| E03 | Room climate         | I2C, BME280, calibrated reading, error handling          | HA dashboard shows real values                  |
+| E04 | Wi-Fi status node    | Connecting, reconnect, configuration                     | Recovers after access point restart             |
+| E05 | MQTT sensor          | Publish state, LWT, credentials, discovery               | HA recognizes entity and offline state          |
+| E06 | Door simulator       | Reed switch, debounce, event timestamp                   | Open/closed history; no identity inference      |
+| E07 | Presence radar       | UART, signal tuning, detection zones                     | Distinguishes empty vs occupied room reasonably |
+| E08 | Smart desk button    | Local event → HA automation → EVE log                    | Button starts study scene and shows audit       |
+| E09 | Water tank simulator | Float/distance readings, calibration, hysteresis, faults | LED indicates simulated pump only               |
+| E10 | Robust node          | Watchdog, OTA/recovery, config version, tests            | Safe restart and network failure behavior       |
 
 ### First Rust build environment
 
@@ -424,17 +425,17 @@ Timestamp on the server when wall time is not trusted; maintain boot/sequence an
 
 Buy one sensor for a problem, not a protocol for its own sake.
 
-| Need | Start with | Upgrade only if justified |
-|---|---|---|
-| Room temperature/humidity | BME280 or SHT4x breakout | Calibrated packaged sensor |
-| Presence | LD2410 mmWave or inexpensive PIR for movement | LD2450-class zone tracking or Everything Presence product; compare coverage |
-| Door/window | Reed switch or certified local Zigbee contact | Battery-powered packaged sensor after coordinator |
-| Water leakage | Certified local leak alarm/sensor | Multiple points only where water damage risk warrants them |
-| Water level | Non-invasive prototype, then appropriate rated level sensor | Industrial transmitter or certified float setup |
-| Lighting | Low-voltage LED bench output | One certified local-control lamp/switch with manual control |
-| Air quality | None unless useful | CO2 sensor such as SCD4x class, not a replacement for smoke/CO alarms |
-| Entrance | Existing camera/phone/webcam for learning | Local RTSP/ONVIF camera or PoE video doorbell |
-| Voice in rooms | Current microphone/phone | HA Voice PE or suitable voice satellite only when multi-room is needed |
+| Need                      | Start with                                                  | Upgrade only if justified                                                   |
+| ------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Room temperature/humidity | BME280 or SHT4x breakout                                    | Calibrated packaged sensor                                                  |
+| Presence                  | LD2410 mmWave or inexpensive PIR for movement               | LD2450-class zone tracking or Everything Presence product; compare coverage |
+| Door/window               | Reed switch or certified local Zigbee contact               | Battery-powered packaged sensor after coordinator                           |
+| Water leakage             | Certified local leak alarm/sensor                           | Multiple points only where water damage risk warrants them                  |
+| Water level               | Non-invasive prototype, then appropriate rated level sensor | Industrial transmitter or certified float setup                             |
+| Lighting                  | Low-voltage LED bench output                                | One certified local-control lamp/switch with manual control                 |
+| Air quality               | None unless useful                                          | CO2 sensor such as SCD4x class, not a replacement for smoke/CO alarms       |
+| Entrance                  | Existing camera/phone/webcam for learning                   | Local RTSP/ONVIF camera or PoE video doorbell                               |
+| Voice in rooms            | Current microphone/phone                                    | HA Voice PE or suitable voice satellite only when multi-room is needed      |
 
 mmWave can detect presence and approximate position but does not determine identity. Sensor performance depends on room, mounting and interference. A microphone or camera is not an appropriate default for private rooms. Use local non-imaging presence sensors there.
 
@@ -452,13 +453,13 @@ Record the tank capacity (if known), shape, accessible measurement point, distan
 
 Candidate measurement methods (selection requires site details):
 
-| Method | Strength | Limitation |
-|---|---|---|
-| Two float switches | Simple low/high thresholds | No continuous percentage, must be suitable for liquid and installation |
-| Non-contact ultrasonic | Continuous distance, no liquid contact | Condensation, foam, turbulence, blind zone, temperature and mounting affect readings |
-| Radar level sensor | Potentially more robust for some tanks | Higher cost; check geometry and specifications |
-| Hydrostatic pressure sensor | Continuous level in appropriate applications | Liquid compatibility, calibration, wiring, venting and tank type matter |
-| Existing certified controller telemetry | Avoid altering physical controls | Depends on documented compatible output/API |
+| Method                                  | Strength                                     | Limitation                                                                           |
+| --------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Two float switches                      | Simple low/high thresholds                   | No continuous percentage, must be suitable for liquid and installation               |
+| Non-contact ultrasonic                  | Continuous distance, no liquid contact       | Condensation, foam, turbulence, blind zone, temperature and mounting affect readings |
+| Radar level sensor                      | Potentially more robust for some tanks       | Higher cost; check geometry and specifications                                       |
+| Hydrostatic pressure sensor             | Continuous level in appropriate applications | Liquid compatibility, calibration, wiring, venting and tank type matter              |
+| Existing certified controller telemetry | Avoid altering physical controls             | Depends on documented compatible output/API                                          |
 
 ESPHome provides ultrasonic sensor support, but a generic bench module is not automatically waterproof, accurate in a tank or suitable for potable water. [R47] Start with a small open container and a safe low-voltage measurement setup on the bench, keeping electronics dry and isolated. If using distance readings, compute a percentage only from calibrated empty/full distances; clamp/flag impossible readings. Level percentage is not necessarily volume percentage in irregular tanks.
 
@@ -551,15 +552,15 @@ Eventually implement EVE mobile with a single authenticated API: Kotlin Compose 
 
 A model context window is volatile working memory; it is not durable memory. The future unified-memory workstation may allow larger context, but retrieval, structured event records and compaction remain essential.
 
-| Memory kind | Canonical store | Notes |
-|---|---|---|
-| Working | Session messages, bounded model context | Compaction, prompt/KV cache; no years of events in every call |
-| Episodic | SQLite normalized events | Source IDs, timestamps, uncertainty, evidence |
-| Personal/semantic | Curated local facts; Hindsight later | Stable preferences, experiences, corrections, user approval |
-| Knowledge | Original library + indexed retrieval | PDFs, documents, research; originals remain canonical |
-| Procedural | Agent Skills / Git | Reviewed instructions, scripts, tests and version history |
-| Live state | Home Assistant | Freshness and availability, not guessed from memory |
-| Visual | Frigate | Media, event IDs, face enrollment separately protected |
+| Memory kind       | Canonical store                         | Notes                                                         |
+| ----------------- | --------------------------------------- | ------------------------------------------------------------- |
+| Working           | Session messages, bounded model context | Compaction, prompt/KV cache; no years of events in every call |
+| Episodic          | SQLite normalized events                | Source IDs, timestamps, uncertainty, evidence                 |
+| Personal/semantic | Curated local facts; Hindsight later    | Stable preferences, experiences, corrections, user approval   |
+| Knowledge         | Original library + indexed retrieval    | PDFs, documents, research; originals remain canonical         |
+| Procedural        | Agent Skills / Git                      | Reviewed instructions, scripts, tests and version history     |
+| Live state        | Home Assistant                          | Freshness and availability, not guessed from memory           |
+| Visual            | Frigate                                 | Media, event IDs, face enrollment separately protected        |
 
 ### Memory implementation stages
 
@@ -605,14 +606,14 @@ Threats include stolen device credentials, malicious MQTT messages, untrusted we
 - Update environment downloads signed/trusted packages and verified model artifacts. Review lockfile and dependency changes. Do not give the home agent unrestricted internet, shell or package-install authority. Enable updates with human-approved changes.
 - Data minimization: do not record raw always-on audio; camera retention short by default; no cameras in private rooms; explicit face consent and deletion; document who may see what. Offline systems may still leak data through malicious insiders or software, so test.
 
-| Action | Default policy |
-|---|---|
-| Read approved benign sensor states | Allow authenticated authorized profile |
-| Virtual lamp / approved low-risk lights | Allow after validation and preauthorization |
-| Send local alert | Allow rule-based limited channel and content |
-| Enrollment, sensitive media exports, system changes | Explicit authenticated review; some operations disabled until supported |
-| Door lock, alarm disabling, physical pump controls | Deny from AI by default; independent controls and specific professional policy required |
-| Arbitrary root/shell, policy modification, secret extraction | Deny |
+| Action                                                       | Default policy                                                                          |
+| ------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| Read approved benign sensor states                           | Allow authenticated authorized profile                                                  |
+| Virtual lamp / approved low-risk lights                      | Allow after validation and preauthorization                                             |
+| Send local alert                                             | Allow rule-based limited channel and content                                            |
+| Enrollment, sensitive media exports, system changes          | Explicit authenticated review; some operations disabled until supported                 |
+| Door lock, alarm disabling, physical pump controls           | Deny from AI by default; independent controls and specific professional policy required |
+| Arbitrary root/shell, policy modification, secret extraction | Deny                                                                                    |
 
 Test invalid tool args, fake instructions, stale data, replay, agent crash, Internet disconnection, loss of a sensor, unauthorized phone and restore after failure. Manual controls and deterministic protection must still work when the AI is unavailable.
 
@@ -674,32 +675,32 @@ Acceptance criteria for the early prototype:
 
 Do not treat this as a deadline or install marathon. Select one fun demonstration and stop when it works. Keep a lab notebook with objective, setup, versions, screenshots (no private information), failures, measurements and what you learned.
 
-| Order | Experiment | Time scope (your own pace) | Outcome |
-|---|---|---|---|
-| 1 | Inventory + local model | One or several sessions | A compact local AI chat works |
-| 2 | Voice V1 | One or several sessions | EVE hears and speaks using your laptop |
-| 3 | HA virtual home H1 | One or several sessions | Dashboard, lamp, presence, tank and automation traces |
-| 4 | Safe model tool H2 | A few sessions | Voice/text changes virtual lamp and verifies state |
-| 5 | Vision C1 | A few sessions | Display webcam or authorized clip and describe snapshot |
-| 6 | Native UI prototype | A few sessions | Voice state animation, chat, mock home, event list |
-| 7 | Event journal and memory | A few sessions | Past events survive restart and can be searched |
-| 8 | Offline test | One session | WAN disconnected; core local paths still work |
+| Order | Experiment               | Time scope (your own pace) | Outcome                                                 |
+| ----- | ------------------------ | -------------------------- | ------------------------------------------------------- |
+| 1     | Inventory + local model  | One or several sessions    | A compact local AI chat works                           |
+| 2     | Voice V1                 | One or several sessions    | EVE hears and speaks using your laptop                  |
+| 3     | HA virtual home H1       | One or several sessions    | Dashboard, lamp, presence, tank and automation traces   |
+| 4     | Safe model tool H2       | A few sessions             | Voice/text changes virtual lamp and verifies state      |
+| 5     | Vision C1                | A few sessions             | Display webcam or authorized clip and describe snapshot |
+| 6     | Native UI prototype      | A few sessions             | Voice state animation, chat, mock home, event list      |
+| 7     | Event journal and memory | A few sessions             | Past events survive restart and can be searched         |
+| 8     | Offline test             | One session                | WAN disconnected; core local paths still work           |
 
 Only buy a board after deciding which experiment interests you. If the initial model is slow, improve quantization or use simpler tasks rather than spend money immediately. The first demonstration can be “EVE, turn on my virtual desk lamp and tell me the water level,” with real local speech and a simulated home dashboard.
 
 ## 27. Suggested milestones over the next years
 
-| Milestone | Build | Exit gate |
-|---|---|---|
-| M0 — Exploration, December 2026 onward | Existing laptop, local model, voice, virtual HA, static vision | One working offline demo; recorded limits |
-| M1 — Embedded desk lab | One ESP32-C6, simple sensors, ESPHome + Rust track | Real sensor telemetry and safe low-voltage output |
-| M2 — EVE native alpha | Qt/QML, basic typed tools, event SQLite, memory | UI/manual control and local AI share same tool policy |
-| M3 — Home pilot | One real low-risk device, one camera, Frigate/HA, notifications | Detection, event evidence, local control and offline tests |
-| M4 — Reliable home host | Repurpose suitable old PC/mini PC if available, HA/IoT always on | Home services independent of laptop sleep; tested backup |
-| M5 — Expanded perception | Presence zones, approved face library, visitor review, absence summary, read-only tank monitor | Reliable event journal; privacy and safety assessment |
-| M6 — Generative UI and personal memory | A2UI subset renderer, context manager, Hindsight if needed, mobile interface | Validated native components, tool policy, memory migration |
-| M7 — Unified-memory EVE station | Buy when affordable and justified by benchmarks; 24/7 operation | Migrate models/data, multi-display, improved context, power/thermal tests |
-| M8 — Continuous evolution | Skills, improved voice, approved maintenance, new hardware | New capability can be added without destabilizing existing system |
+| Milestone                              | Build                                                                                          | Exit gate                                                                 |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| M0 — Exploration, December 2026 onward | Existing laptop, local model, voice, virtual HA, static vision                                 | One working offline demo; recorded limits                                 |
+| M1 — Embedded desk lab                 | One ESP32-C6, simple sensors, ESPHome + Rust track                                             | Real sensor telemetry and safe low-voltage output                         |
+| M2 — EVE native alpha                  | Qt/QML, basic typed tools, event SQLite, memory                                                | UI/manual control and local AI share same tool policy                     |
+| M3 — Home pilot                        | One real low-risk device, one camera, Frigate/HA, notifications                                | Detection, event evidence, local control and offline tests                |
+| M4 — Reliable home host                | Repurpose suitable old PC/mini PC if available, HA/IoT always on                               | Home services independent of laptop sleep; tested backup                  |
+| M5 — Expanded perception               | Presence zones, approved face library, visitor review, absence summary, read-only tank monitor | Reliable event journal; privacy and safety assessment                     |
+| M6 — Generative UI and personal memory | A2UI subset renderer, context manager, Hindsight if needed, mobile interface                   | Validated native components, tool policy, memory migration                |
+| M7 — Unified-memory EVE station        | Buy when affordable and justified by benchmarks; 24/7 operation                                | Migrate models/data, multi-display, improved context, power/thermal tests |
+| M8 — Continuous evolution              | Skills, improved voice, approved maintenance, new hardware                                     | New capability can be added without destabilizing existing system         |
 
 Order is flexible: if Rust hardware is more fun than UI, do it earlier. Learning matters more than completing a fixed schedule. Do not predict unreleased 2027 products or treat the future milestones as guaranteed release dates.
 
@@ -707,28 +708,28 @@ Order is flexible: if Rust hardware is more fun than UI, do it earlier. Learning
 
 All numbers below are planning bands, not researched live shopping quotes, and exclude shipping/taxes unless known. No new hardware is assumed to be owned other than the stated laptop.
 
-| Stage | What to buy only if needed | Target allowance |
-|---|---|---:|
-| Free | Existing laptop, phone, mic, webcam or local recordings; open-source software | €0 |
-| Tiny electronics | One C6, breadboard, LEDs/button, cable, simple sensor | €25–60 |
-| Sensor expansion | One additional board, climate/presence/contact sensor, tools if missing | €20–80 |
-| Camera pilot | One local RTSP camera if no usable existing one | €50–130 |
-| HA always-on host | Reuse an old compatible device first; used low-power PC if none | €0–250+ |
-| Future network | Required cabling, PoE switch if used, Zigbee coordinator only when necessary, UPS | €0 initially; plan €100–300+ later |
-| Future displays | Reuse one monitor, add 27-inch QHD IPS displays gradually | €0 now; price at purchase |
-| Tank instrumentation | Site-specific professionally appropriate equipment/install | Unknown; obtain qualified assessment before budgeting |
-| Unified-memory workstation | Save over years; compare platforms when affordable | No purchase commitment or fixed current quote |
+| Stage                      | What to buy only if needed                                                        |                                      Target allowance |
+| -------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------: |
+| Free                       | Existing laptop, phone, mic, webcam or local recordings; open-source software     |                                                    €0 |
+| Tiny electronics           | One C6, breadboard, LEDs/button, cable, simple sensor                             |                                                €25–60 |
+| Sensor expansion           | One additional board, climate/presence/contact sensor, tools if missing           |                                                €20–80 |
+| Camera pilot               | One local RTSP camera if no usable existing one                                   |                                               €50–130 |
+| HA always-on host          | Reuse an old compatible device first; used low-power PC if none                   |                                               €0–250+ |
+| Future network             | Required cabling, PoE switch if used, Zigbee coordinator only when necessary, UPS |                    €0 initially; plan €100–300+ later |
+| Future displays            | Reuse one monitor, add 27-inch QHD IPS displays gradually                         |                             €0 now; price at purchase |
+| Tank instrumentation       | Site-specific professionally appropriate equipment/install                        | Unknown; obtain qualified assessment before budgeting |
+| Unified-memory workstation | Save over years; compare platforms when affordable                                |         No purchase commitment or fixed current quote |
 
 Upgrade decision triggers: actual RAM pressure, sustained GPU OOM, unacceptable voice latency after optimization, need for truly always-on home services, lack of reliable local device coverage, or a real UI/display limitation. The most useful first upgrade may be a low-power always-on host for HA and events, not a faster LLM. If the laptop supports inexpensive RAM expansion, 32 GB could help concurrent services; verify before purchase.
 
 ### Savings illustration
 
 | Monthly saving | 1 year | 2 years | 3 years |
-|---:|---:|---:|---:|
-| €25 | €300 | €600 | €900 |
-| €50 | €600 | €1,200 | €1,800 |
-| €100 | €1,200 | €2,400 | €3,600 |
-| €150 | €1,800 | €3,600 | €5,400 |
+| -------------: | -----: | ------: | ------: |
+|            €25 |   €300 |    €600 |    €900 |
+|            €50 |   €600 |  €1,200 |  €1,800 |
+|           €100 | €1,200 |  €2,400 |  €3,600 |
+|           €150 | €1,800 |  €3,600 |  €5,400 |
 
 Simple accumulation, no return/inflation assumption, not a spending recommendation. A large workstation should not be a prerequisite for your education or enjoyment.
 
@@ -782,70 +783,70 @@ Definition of done for any integration: pinned dependencies, documented setup, s
 
 Source review date: 8 December 2026. **Checked** means relevant official documentation or upstream model/repository pages were retrieved during this consolidation. It does not mean installed or end-to-end tested. **Retained** means a link/idea from the preceding plans or a stable upstream reference; recheck it before adopting. No guarantee that the current master branch is packaged in NixOS. Use pinned installed-release documentation and licenses. Links below serve as the human/agent reading path, not a claim that every optional library was independently benchmarked.
 
-| ID | Reference | Status / use |
-|---|---|---|
-| R01 | [OpenCode providers](https://opencode.ai/docs/providers/) | Retained — authentication and provider conditions |
-| R02 | [OpenCode Rune](https://github.com/anomalyco/opencode-rune) | Retained — prior UI preference, recheck repository/current support |
-| R03 | [Agent Client Protocol](https://agentclientprotocol.com/) | Retained — coding clients |
-| R04 | [Agent Skills](https://agentskills.io/) / [AGENTS.md](https://agents.md/) | Retained — portable skill/instruction conventions |
-| R05 | [Model Context Protocol](https://modelcontextprotocol.io/) | Retained — interoperable tools |
-| R06 | [llama.cpp server](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) | Checked — local server, CUDA, compatible API, multimodal |
-| R07 | [llama.cpp build guide](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md) | Checked — Vulkan/CUDA build options |
-| R08 | [Qwen3.5-4B model card](https://huggingface.co/Qwen/Qwen3.5-4B) | Checked — compact candidate |
-| R09 | [Qwen official model catalog](https://huggingface.co/Qwen/models) | Checked — newer models exist; not a fit benchmark |
-| R10 | [Hermes agent](https://github.com/NousResearch/hermes-agent) / [Hindsight self-hosted Hermes example](https://hindsight.ai/oss/blog/2026/07/17/hermes-hindsight-open-stack) | Example checked; Hermes retained as optional |
-| R11 | [Pydantic AI docs](https://pydantic.dev/docs/ai/overview/) | Checked — agent framework |
-| R12 | [Rig](https://github.com/0xPlaygrounds/rig) / [Rust MCP SDK](https://github.com/modelcontextprotocol/rust-sdk) | Retained — alternate Rust agent path |
-| R13 | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) / [models](https://github.com/ggml-org/whisper.cpp/blob/master/models/README.md) | Checked — multilingual STT |
-| R14 | [Piper](https://github.com/OHF-Voice/piper1-gpl) | Checked — local TTS |
-| R15 | [Chatterbox](https://github.com/resemble-ai/chatterbox) / [issues](https://github.com/resemble-ai/chatterbox/issues) | Checked — Arabic supported, quality issues possible |
-| R16 | [Silero VAD](https://github.com/snakers4/silero-vad) | Checked — voice activity |
-| R17 | [openWakeWord](https://github.com/dscripka/openWakeWord) | Checked — wake word framework, custom/language tests needed |
-| R18 | [PipeWire](https://pipewire.org/) | Retained — Linux audio/video infrastructure |
-| R19 | [Pipecat](https://github.com/pipecat-ai/pipecat) / [LiveKit Agents](https://github.com/livekit/agents) | Retained — optional advanced audio pipelines |
-| R20 | [HA local voice](https://www.home-assistant.io/voice_control/voice_remote_local_assistant/) / [Assist pipelines](https://contributors.home-assistant.io/core/internals/assist-pipelines/) | Checked — local STT/TTS and WebSocket pipeline |
-| R21 | [Qt Quick](https://doc.qt.io/qt-6/qtquick-index.html) | Retained — native UI |
-| R22 | [Qt and Wayland](https://doc.qt.io/qt-6/wayland-and-qt.html) / [Qt Multimedia Linux](https://doc.qt.io/qt-6/qtmultimedia-linux.html) | Checked — media and Wayland limits |
-| R23 | [CXX-Qt](https://github.com/KDAB/cxx-qt) | Checked — Rust interop |
-| R24 | [Qt Bridge for Rust](https://www.qt.io/development/qt-framework/qt-bridges/rust-gui) | Retained — evaluate maturity before adoption |
-| R25 | [A2UI](https://a2ui.org/) | Checked — v1.0 site, no verified QML renderer |
-| R26 | [AG-UI](https://ag-ui.com/) | Retained — optional event/UI transport |
-| R27 | [MCP Apps](https://modelcontextprotocol.io/) | Retained — check renderer requirements |
-| R28 | [Hyprland IPC](https://wiki.hypr.land/IPC/) / [hyprctl](https://wiki.hypr.land/configuring/core/advanced-configuration/using-hyprctl/) | Checked — desktop control |
-| R29 | [Home Assistant getting started](https://www.home-assistant.io/getting-started) / [installation](https://www.home-assistant.io/installation/) | Checked — beginner path, supported installs |
-| R30 | [HA FAQ](https://www.home-assistant.io/faq/) | Checked — HA OS vs Container |
-| R31 | [NixOS Wiki HA](https://wiki.nixos.org/wiki/Home_Assistant) | Checked — Nix-specific options |
-| R32 | [HA MCP Server](https://www.home-assistant.io/integrations/mcp_server/) | Checked — official server, exposed capabilities |
-| R33 | [HA WebSocket API](https://contributors.home-assistant.io/core/internals/websocket-api/) | Checked — state/events integration |
-| R34 | [ESPHome ESP32 platform](https://esphome.io/components/esp32/) / [native API](https://esphome.io/components/api/) | Checked — C6 support, HA node integration |
-| R35 | [Espressif C6 hardware overview](https://docs.espressif.com/projects/esp-idf/en/stable/esp32c6/about.html) / [ESP-Matter](https://docs.espressif.com/projects/esp-matter/en/latest/esp32c6/introduction.html) | Checked — radio capabilities, Matter options |
-| R36 | [Rust on ESP Book](https://docs.espressif.com/projects/rust/book/) / [toolchain](https://docs.espressif.com/projects/rust/book/getting-started/toolchain.html) | Checked — C6 target setup |
-| R37 | [esp-hal](https://github.com/esp-rs/esp-hal) | Checked — no_std HAL and examples |
-| R38 | [esp-generate](https://github.com/esp-rs/esp-generate) | Checked — project template generator |
-| R39 | [espflash](https://github.com/esp-rs/espflash) | Checked — supported C6 flashing |
-| R40 | [esp-rs ecosystem](https://docs.espressif.com/projects/rust/book/introduction/ancillary-crates.html) | Checked — current related crates and scheduler |
-| R41 | [Rust async on ESP](https://docs.espressif.com/projects/rust/book/application-development/async.html) | Checked — async path; check release compatibility |
-| R42 | [esp-idf-hal](https://github.com/esp-rs/esp-idf) | Checked — alternative Rust ESP-IDF path |
-| R43 | [ESP32-C6 DevKitC-1 guide](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html) | Checked — actual board revision and hardware pinout |
-| R44 | [ESPHome BME280](https://esphome.io/components/sensor/bme280/) | Checked — climate node |
-| R45 | [ESPHome LD2410](https://esphome.io/components/sensor/ld2410/) | Checked — radar presence |
-| R46 | [HA MQTT](https://www.home-assistant.io/integrations/mqtt/) / [ESPHome MQTT](https://esphome.io/components/mqtt/) | Checked — state/telemetry |
-| R47 | [ESPHome ultrasonic distance](https://esphome.io/components/sensor/ultrasonic/) | Checked — bench experiment, not tank/pump safety certification |
-| R48 | [Frigate getting started](https://docs.frigate.video/guides/getting_started/) / [installation](https://docs.frigate.video/frigate/installation/) | Checked — camera pilot |
-| R49 | [Frigate hardware](https://docs.frigate.video/frigate/hardware/) / [camera setup](https://docs.frigate.video/frigate/camera_setup/) | Checked — stream compatibility, hardware selection |
-| R50 | [Frigate MQTT](https://docs.frigate.video/integrations/mqtt/) / [HTTP API](https://docs.frigate.video/integrations/api/frigate-http-api/) | Checked — integration contracts |
-| R51 | [Frigate restream](https://docs.frigate.video/configuration/restream/) / [detectors](https://docs.frigate.video/configuration/object_detectors/) | Checked — video path, detection |
-| R52 | [Frigate HA integration](https://docs.frigate.video/integrations/home-assistant/) | Retained — follow installed-release setup |
-| R53 | [MediaMTX](https://github.com/bluenviron/mediamtx) / [FFmpeg publishing](https://github.com/bluenviron/mediamtx/blob/main/docs/3-publish/08-ffmpeg.md) | Checked — use existing webcam/video as stream |
-| R54 | [Frigate face recognition](https://docs.frigate.video/configuration/face_recognition/) | Checked — enrollment/review, initial downloads |
-| R55 | [Hindsight configuration](https://hindsight.ai/oss/developer/configuration) | Checked — local model/embedding choices |
-| R56 | [Hindsight Knowledge Banks](https://hindsight.ai/oss/developer/knowledge-banks) | Checked — document retrieval |
-| R57 | [Hindsight model providers](https://hindsight.ai/oss/developer/models) | Checked — compare local providers, avoid cloud defaults |
-| R58 | [Hindsight installation](https://hindsight.ai/oss/developer/installation) | Checked — resource cost and deployment |
-| R59 | [NixOS](https://nixos.org/) / [Home Manager](https://github.com/nix-community/home-manager) | Retained — reproducibility |
-| R60 | [Restic](https://restic.net/) | Retained — encrypted backups |
-| R61 | [sops-nix](https://github.com/Mic92/sops-nix) | Retained — secrets management |
-| R62 | [Framework Desktop](https://frame.work/desktop) | Checked — platform reference, not a verified current Bulgarian quote |
+| ID  | Reference                                                                                                                                                                                                     | Status / use                                                         |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| R01 | [OpenCode providers](https://opencode.ai/docs/providers/)                                                                                                                                                     | Retained — authentication and provider conditions                    |
+| R02 | [OpenCode Rune](https://github.com/anomalyco/opencode-rune)                                                                                                                                                   | Retained — prior UI preference, recheck repository/current support   |
+| R03 | [Agent Client Protocol](https://agentclientprotocol.com/)                                                                                                                                                     | Retained — coding clients                                            |
+| R04 | [Agent Skills](https://agentskills.io/) / [AGENTS.md](https://agents.md/)                                                                                                                                     | Retained — portable skill/instruction conventions                    |
+| R05 | [Model Context Protocol](https://modelcontextprotocol.io/)                                                                                                                                                    | Retained — interoperable tools                                       |
+| R06 | [llama.cpp server](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)                                                                                                                  | Checked — local server, CUDA, compatible API, multimodal             |
+| R07 | [llama.cpp build guide](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md)                                                                                                                      | Checked — Vulkan/CUDA build options                                  |
+| R08 | [Qwen3.5-4B model card](https://huggingface.co/Qwen/Qwen3.5-4B)                                                                                                                                               | Checked — compact candidate                                          |
+| R09 | [Qwen official model catalog](https://huggingface.co/Qwen/models)                                                                                                                                             | Checked — newer models exist; not a fit benchmark                    |
+| R10 | [Hermes agent](https://github.com/NousResearch/hermes-agent) / [Hindsight self-hosted Hermes example](https://hindsight.ai/oss/blog/2026/07/17/hermes-hindsight-open-stack)                                   | Example checked; Hermes retained as optional                         |
+| R11 | [Pydantic AI docs](https://pydantic.dev/docs/ai/overview/)                                                                                                                                                    | Checked — agent framework                                            |
+| R12 | [Rig](https://github.com/0xPlaygrounds/rig) / [Rust MCP SDK](https://github.com/modelcontextprotocol/rust-sdk)                                                                                                | Retained — alternate Rust agent path                                 |
+| R13 | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) / [models](https://github.com/ggml-org/whisper.cpp/blob/master/models/README.md)                                                                       | Checked — multilingual STT                                           |
+| R14 | [Piper](https://github.com/OHF-Voice/piper1-gpl)                                                                                                                                                              | Checked — local TTS                                                  |
+| R15 | [Chatterbox](https://github.com/resemble-ai/chatterbox) / [issues](https://github.com/resemble-ai/chatterbox/issues)                                                                                          | Checked — Arabic supported, quality issues possible                  |
+| R16 | [Silero VAD](https://github.com/snakers4/silero-vad)                                                                                                                                                          | Checked — voice activity                                             |
+| R17 | [openWakeWord](https://github.com/dscripka/openWakeWord)                                                                                                                                                      | Checked — wake word framework, custom/language tests needed          |
+| R18 | [PipeWire](https://pipewire.org/)                                                                                                                                                                             | Retained — Linux audio/video infrastructure                          |
+| R19 | [Pipecat](https://github.com/pipecat-ai/pipecat) / [LiveKit Agents](https://github.com/livekit/agents)                                                                                                        | Retained — optional advanced audio pipelines                         |
+| R20 | [HA local voice](https://www.home-assistant.io/voice_control/voice_remote_local_assistant/) / [Assist pipelines](https://contributors.home-assistant.io/core/internals/assist-pipelines/)                     | Checked — local STT/TTS and WebSocket pipeline                       |
+| R21 | [Qt Quick](https://doc.qt.io/qt-6/qtquick-index.html)                                                                                                                                                         | Retained — native UI                                                 |
+| R22 | [Qt and Wayland](https://doc.qt.io/qt-6/wayland-and-qt.html) / [Qt Multimedia Linux](https://doc.qt.io/qt-6/qtmultimedia-linux.html)                                                                          | Checked — media and Wayland limits                                   |
+| R23 | [CXX-Qt](https://github.com/KDAB/cxx-qt)                                                                                                                                                                      | Checked — Rust interop                                               |
+| R24 | [Qt Bridge for Rust](https://www.qt.io/development/qt-framework/qt-bridges/rust-gui)                                                                                                                          | Retained — evaluate maturity before adoption                         |
+| R25 | [A2UI](https://a2ui.org/)                                                                                                                                                                                     | Checked — v1.0 site, no verified QML renderer                        |
+| R26 | [AG-UI](https://ag-ui.com/)                                                                                                                                                                                   | Retained — optional event/UI transport                               |
+| R27 | [MCP Apps](https://modelcontextprotocol.io/)                                                                                                                                                                  | Retained — check renderer requirements                               |
+| R28 | [Hyprland IPC](https://wiki.hypr.land/IPC/) / [hyprctl](https://wiki.hypr.land/configuring/core/advanced-configuration/using-hyprctl/)                                                                        | Checked — desktop control                                            |
+| R29 | [Home Assistant getting started](https://www.home-assistant.io/getting-started) / [installation](https://www.home-assistant.io/installation/)                                                                 | Checked — beginner path, supported installs                          |
+| R30 | [HA FAQ](https://www.home-assistant.io/faq/)                                                                                                                                                                  | Checked — HA OS vs Container                                         |
+| R31 | [NixOS Wiki HA](https://wiki.nixos.org/wiki/Home_Assistant)                                                                                                                                                   | Checked — Nix-specific options                                       |
+| R32 | [HA MCP Server](https://www.home-assistant.io/integrations/mcp_server/)                                                                                                                                       | Checked — official server, exposed capabilities                      |
+| R33 | [HA WebSocket API](https://contributors.home-assistant.io/core/internals/websocket-api/)                                                                                                                      | Checked — state/events integration                                   |
+| R34 | [ESPHome ESP32 platform](https://esphome.io/components/esp32/) / [native API](https://esphome.io/components/api/)                                                                                             | Checked — C6 support, HA node integration                            |
+| R35 | [Espressif C6 hardware overview](https://docs.espressif.com/projects/esp-idf/en/stable/esp32c6/about.html) / [ESP-Matter](https://docs.espressif.com/projects/esp-matter/en/latest/esp32c6/introduction.html) | Checked — radio capabilities, Matter options                         |
+| R36 | [Rust on ESP Book](https://docs.espressif.com/projects/rust/book/) / [toolchain](https://docs.espressif.com/projects/rust/book/getting-started/toolchain.html)                                                | Checked — C6 target setup                                            |
+| R37 | [esp-hal](https://github.com/esp-rs/esp-hal)                                                                                                                                                                  | Checked — no_std HAL and examples                                    |
+| R38 | [esp-generate](https://github.com/esp-rs/esp-generate)                                                                                                                                                        | Checked — project template generator                                 |
+| R39 | [espflash](https://github.com/esp-rs/espflash)                                                                                                                                                                | Checked — supported C6 flashing                                      |
+| R40 | [esp-rs ecosystem](https://docs.espressif.com/projects/rust/book/introduction/ancillary-crates.html)                                                                                                          | Checked — current related crates and scheduler                       |
+| R41 | [Rust async on ESP](https://docs.espressif.com/projects/rust/book/application-development/async.html)                                                                                                         | Checked — async path; check release compatibility                    |
+| R42 | [esp-idf-hal](https://github.com/esp-rs/esp-idf)                                                                                                                                                              | Checked — alternative Rust ESP-IDF path                              |
+| R43 | [ESP32-C6 DevKitC-1 guide](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html)                                                                             | Checked — actual board revision and hardware pinout                  |
+| R44 | [ESPHome BME280](https://esphome.io/components/sensor/bme280/)                                                                                                                                                | Checked — climate node                                               |
+| R45 | [ESPHome LD2410](https://esphome.io/components/sensor/ld2410/)                                                                                                                                                | Checked — radar presence                                             |
+| R46 | [HA MQTT](https://www.home-assistant.io/integrations/mqtt/) / [ESPHome MQTT](https://esphome.io/components/mqtt/)                                                                                             | Checked — state/telemetry                                            |
+| R47 | [ESPHome ultrasonic distance](https://esphome.io/components/sensor/ultrasonic/)                                                                                                                               | Checked — bench experiment, not tank/pump safety certification       |
+| R48 | [Frigate getting started](https://docs.frigate.video/guides/getting_started/) / [installation](https://docs.frigate.video/frigate/installation/)                                                              | Checked — camera pilot                                               |
+| R49 | [Frigate hardware](https://docs.frigate.video/frigate/hardware/) / [camera setup](https://docs.frigate.video/frigate/camera_setup/)                                                                           | Checked — stream compatibility, hardware selection                   |
+| R50 | [Frigate MQTT](https://docs.frigate.video/integrations/mqtt/) / [HTTP API](https://docs.frigate.video/integrations/api/frigate-http-api/)                                                                     | Checked — integration contracts                                      |
+| R51 | [Frigate restream](https://docs.frigate.video/configuration/restream/) / [detectors](https://docs.frigate.video/configuration/object_detectors/)                                                              | Checked — video path, detection                                      |
+| R52 | [Frigate HA integration](https://docs.frigate.video/integrations/home-assistant/)                                                                                                                             | Retained — follow installed-release setup                            |
+| R53 | [MediaMTX](https://github.com/bluenviron/mediamtx) / [FFmpeg publishing](https://github.com/bluenviron/mediamtx/blob/main/docs/3-publish/08-ffmpeg.md)                                                        | Checked — use existing webcam/video as stream                        |
+| R54 | [Frigate face recognition](https://docs.frigate.video/configuration/face_recognition/)                                                                                                                        | Checked — enrollment/review, initial downloads                       |
+| R55 | [Hindsight configuration](https://hindsight.ai/oss/developer/configuration)                                                                                                                                   | Checked — local model/embedding choices                              |
+| R56 | [Hindsight Knowledge Banks](https://hindsight.ai/oss/developer/knowledge-banks)                                                                                                                               | Checked — document retrieval                                         |
+| R57 | [Hindsight model providers](https://hindsight.ai/oss/developer/models)                                                                                                                                        | Checked — compare local providers, avoid cloud defaults              |
+| R58 | [Hindsight installation](https://hindsight.ai/oss/developer/installation)                                                                                                                                     | Checked — resource cost and deployment                               |
+| R59 | [NixOS](https://nixos.org/) / [Home Manager](https://github.com/nix-community/home-manager)                                                                                                                   | Retained — reproducibility                                           |
+| R60 | [Restic](https://restic.net/)                                                                                                                                                                                 | Retained — encrypted backups                                         |
+| R61 | [sops-nix](https://github.com/Mic92/sops-nix)                                                                                                                                                                 | Retained — secrets management                                        |
+| R62 | [Framework Desktop](https://frame.work/desktop)                                                                                                                                                               | Checked — platform reference, not a verified current Bulgarian quote |
 
 ### Optional watchlist — no installation commitment
 
