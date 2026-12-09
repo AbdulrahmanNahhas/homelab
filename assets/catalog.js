@@ -3,11 +3,23 @@ window.createHomeLabCatalog = ({ esc, icon, statuses }) => {
   const statusTones = new Map(Object.values(statuses));
   const clone = (id) => document.getElementById(id).content.firstElementChild.cloneNode(true);
 
-  function toolEntry(template, [name, description, url, status = "Open", technology, repo]) {
+  function toolLink(url, label, name) {
+    const link = document.createElement("a");
+    link.className = "tool-link";
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = label;
+    link.setAttribute("aria-label", `${name} — ${label}`);
+    return link;
+  }
+
+  function toolEntry(template, { name, description, website, github, status = "Open", technology, notes, checked, sources = [] }) {
     const entry = clone(template);
     const [label, tone] = statuses[status];
     entry.querySelector("[data-tool-name]").textContent = name;
-    entry.querySelector("[data-tool-description]").textContent = description || "No specific reason recorded.";
+    const summary = entry.querySelector("[data-tool-description]");
+    summary.textContent = description || "No specific reason recorded.";
     const badge = entry.querySelector("[data-tool-status]");
     badge.textContent = label;
     badge.classList.add(`tone-${tone}`);
@@ -15,17 +27,37 @@ window.createHomeLabCatalog = ({ esc, icon, statuses }) => {
     if (technology) tech.textContent = technology;
     else tech.remove();
     const links = entry.querySelector("[data-tool-links]");
-    for (const target of new Set([url, repo])) {
+    for (const target of new Set([website, github])) {
       if (!/^https?:\/\//i.test(target)) continue;
       const label = new URL(target).hostname === "github.com" ? "GitHub" : "Website";
-      const link = document.createElement("a");
-      link.className = "tool-link";
-      link.href = target;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = label;
-      link.setAttribute("aria-label", `${name} — ${label}`);
-      links.append(link);
+      links.append(toolLink(target, label, name));
+    }
+    if (notes || checked || sources.length) {
+      const details = document.createElement("details");
+      details.className = "tool-details";
+      const heading = document.createElement("summary");
+      heading.textContent = "Research details";
+      details.append(heading);
+      if (notes) {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = notes;
+        details.append(paragraph);
+      }
+      if (checked) {
+        const paragraph = document.createElement("p");
+        const date = document.createElement("time");
+        date.dateTime = checked;
+        date.textContent = checked;
+        paragraph.append("Checked ", date);
+        details.append(paragraph);
+      }
+      const references = document.createElement("div");
+      references.className = "tool-links";
+      for (const { url, label } of sources) {
+        if (/^https?:\/\//i.test(url)) references.append(toolLink(url, label, name));
+      }
+      if (references.childElementCount) details.append(references);
+      summary.after(details);
     }
     return entry;
   }
@@ -52,7 +84,7 @@ window.createHomeLabCatalog = ({ esc, icon, statuses }) => {
     </div>`;
   }
 
-  function mount(root, group, { showShortlist = false } = {}) {
+  function mount(root, group) {
     const $ = (selector) => root.querySelector(selector);
     const query = $("#tool-query");
     const clear = $("#clear-tools");
@@ -62,7 +94,7 @@ window.createHomeLabCatalog = ({ esc, icon, statuses }) => {
     const shortlist = [];
     const otherTools = [];
     for (const item of group.items) {
-      const featured = showShortlist && ["Selected", "Trial", "Blocked"].includes(item[3]);
+      const featured = group.shortlist && ["Selected", "Trial", "Blocked"].includes(item.status);
       (featured ? shortlist : otherTools).push(item);
     }
 
@@ -75,8 +107,8 @@ window.createHomeLabCatalog = ({ esc, icon, statuses }) => {
       const words = query.value.toLowerCase().split(/\s+/).filter(Boolean);
       const status = active().dataset.value;
       clear.hidden = !words.length && !status;
-      const matches = ([name, description, , itemStatus = "Open", technology = ""]) => {
-        const text = `${name} ${description} ${technology} ${group.title}`.toLowerCase();
+      const matches = ({ name, description = "", status: itemStatus = "Open", technology = "", notes = "" }) => {
+        const text = `${name} ${description} ${technology} ${notes} ${group.title}`.toLowerCase();
         return (!status || statuses[itemStatus][0] === status) && words.every((word) => text.includes(word));
       };
       const featured = shortlist.filter(matches);

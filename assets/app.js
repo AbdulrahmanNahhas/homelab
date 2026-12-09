@@ -268,7 +268,7 @@
     if (catalogRoot) {
       const groups = section.id === "lab" ? infrastructure : tools;
       const group = groups.find(({ id }) => id === catalogRoot.dataset.catalogScope);
-      catalog.mount(catalogRoot, group, { showShortlist: ["harnesses", "apps"].includes(group.id) });
+      catalog.mount(catalogRoot, group);
     }
     if (focus) {
       $("#main").focus({ preventScroll: true });

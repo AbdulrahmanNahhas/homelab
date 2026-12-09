@@ -64,23 +64,44 @@ for (const plan of subscriptions.plans) {
 }
 
 const statuses = context.window.HOMELAB_TOOL_STATUSES;
+const toolFields = new Set(["name", "description", "website", "github", "status", "technology", "notes", "checked", "sources"]);
+const text = (value) => typeof value === "string" && value.trim().length > 0;
+
 function checkCatalog(categories, scope, requireSource) {
   unique(categories.map(({ title }) => title), `${scope} categories`);
-  const entries = categories.flatMap(({ items }) => items);
-  for (const { title, items } of categories) {
-    unique(items.map(([name]) => name.toLowerCase()), `${scope} / ${title} tool names`);
-  }
-  for (const [name, description, url, status = "Open", , repo] of entries) {
-    assert.ok(name && (description || status === "Declined"), `Missing description: ${name}`);
-    assert.ok(!requireSource || url || repo, `Missing public source: ${name}`);
-    if (url) source(url);
-    if (repo) {
-      source(repo);
-      assert.equal(new URL(repo).hostname, "github.com", `Expected GitHub repo: ${name}`);
+  for (const { title, items, shortlist } of categories) {
+    assert.ok(shortlist === undefined || typeof shortlist === "boolean", `Invalid shortlist: ${title}`);
+    for (const item of items) {
+      const { name, description, website, github, status = "Open", technology, notes, checked, sources } = item;
+      assert.ok(text(name), `Missing tool name: ${scope} / ${title}`);
+      for (const key of Object.keys(item)) assert.ok(toolFields.has(key), `Unknown field ${key}: ${name}`);
+      assert.ok(Object.hasOwn(statuses, status), `Unknown status for ${name}: ${status}`);
+      assert.ok(text(description) || (description === undefined && status === "Declined"), `Missing description: ${name}`);
+      assert.ok(!requireSource || website || github, `Missing public source: ${name}`);
+      if (website !== undefined) source(website);
+      if (github !== undefined) {
+        source(github);
+        assert.equal(new URL(github).hostname, "github.com", `Expected GitHub repo: ${name}`);
+      }
+      for (const [field, value] of Object.entries({ technology, notes })) {
+        assert.ok(value === undefined || text(value), `Invalid ${field}: ${name}`);
+      }
+      if (checked !== undefined) {
+        assert.match(checked, /^\d{4}-\d{2}-\d{2}$/, `Invalid checked date: ${name}`);
+        const date = new Date(`${checked}T00:00:00Z`);
+        assert.ok(Number.isFinite(+date) && date.toISOString().startsWith(checked), `Invalid checked date: ${name}`);
+      }
+      if (sources !== undefined) {
+        assert.ok(Array.isArray(sources) && sources.length, `Invalid sources: ${name}`);
+        for (const { label, url } of sources) {
+          assert.ok(text(label), `Missing source label: ${name}`);
+          source(url);
+        }
+      }
     }
-    assert.ok(Object.hasOwn(statuses, status), `Unknown status for ${name}: ${status}`);
+    unique(items.map(({ name }) => name.toLowerCase()), `${scope} / ${title} tool names`);
   }
-  return entries;
+  return categories.flatMap(({ items }) => items);
 }
 const tools = checkCatalog(groups, "Stack", true);
 const infrastructureTools = checkCatalog(infrastructure, "Lab", false);

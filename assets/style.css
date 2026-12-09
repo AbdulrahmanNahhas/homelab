@@ -188,6 +188,9 @@ main { max-width: 1180px; margin: auto; padding: clamp(24px, 4vw, 42px) clamp(17
 .row-body { flex: 1; min-width: 0; }
 .row-body strong { font-weight: 550; overflow-wrap: anywhere; }
 .row-body p { font-size: 12px; margin-top: 2px; }
+.tool-details { margin-top: 4px; font-size: 12px; }
+.tool-details summary { color: var(--muted); cursor: pointer; }
+.tool-details p { white-space: pre-line; }
 .catalog-row-title, .catalog-row-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
 .catalog-row-meta { justify-content: flex-end; }
 .tool-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
