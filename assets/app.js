@@ -36,7 +36,7 @@
   })).filter((group) => group.tasks.length);
   const stackTabs = [...review.topics, { id: "catalog", title: "Catalog" }];
   const statuses = window.HOMELAB_TOOL_STATUSES;
-  const statusLabels = [...new Set(Object.values(statuses).map(([label]) => label))];
+  const statusTones = new Map(Object.values(statuses));
   const toolByName = new Map(tools.flatMap(({ items }) => items.map((item) => [item[0], item])));
 
   function statusBadge(status) {
@@ -226,15 +226,15 @@
       <header class="panel catalog-header">
         <div class="catalog-heading"><h2>Tool catalog</h2><span class="count" id="tool-count" role="status"></span></div>
         <label class="search">${icon("search")}<input type="search" id="tool-query" aria-label="Search tools" placeholder="Search tools…"></label>
-        <div class="catalog-filters">
-          <label class="catalog-filter">Category <select id="tool-category">
-            <option value="">All categories</option>
-            ${tools.map((group, index) => `<option value="${index}">${esc(group.title)}</option>`).join("")}
-          </select></label>
-          <label class="catalog-filter">Status <select id="tool-status">
-            <option value="">All statuses</option>
-            ${statusLabels.map((label) => `<option>${esc(label)}</option>`).join("")}
-          </select></label>
+        <div class="catalog-categories" role="group" aria-label="Category">
+          ${catalogButton("category", "", "All categories")}
+          ${tools.map((group, index) => catalogButton("category", index, group.title)).join("")}
+        </div>
+        <div class="catalog-status-row">
+          <div class="catalog-statuses" role="group" aria-label="Status">
+            ${catalogButton("status", "", "Any status", "status-badge")}
+            ${[...statusTones].map(([label, tone]) => catalogButton("status", label, label, `status-badge tone-${tone}`)).join("")}
+          </div>
           <button type="button" class="btn" id="clear-tools" hidden>Reset</button>
         </div>
       </header>
@@ -242,10 +242,19 @@
     </div>`;
   }
 
+  function catalogButton(filter, value, label, classes = "catalog-tab") {
+    return `<button type="button" class="${esc(classes)}" data-catalog-filter="${esc(filter)}" data-value="${esc(value)}"
+      aria-pressed="${value === ""}" aria-controls="tool-results">${esc(label)}</button>`;
+  }
+
+  function activeCatalogFilter(filter) {
+    return $(`[data-catalog-filter="${filter}"][aria-pressed="true"]`);
+  }
+
   function filterTools() {
     const words = $("#tool-query").value.toLowerCase().split(/\s+/).filter(Boolean);
-    const status = $("#tool-status").value;
-    const group = $("#tool-category").value;
+    const status = activeCatalogFilter("status").dataset.value;
+    const group = activeCatalogFilter("category").dataset.value;
     $("#clear-tools").hidden = !words.length && !status && group === "";
     const groups = group === "" ? tools : [tools[Number(group)]];
     let count = 0;
@@ -365,10 +374,18 @@
   });
   window.matchMedia("(max-width: 720px)").addEventListener("change", () => toggleMenu(false));
   $("#content").addEventListener("click", (event) => {
+    const filter = event.target.closest("[data-catalog-filter]");
+    if (filter) {
+      activeCatalogFilter(filter.dataset.catalogFilter).setAttribute("aria-pressed", "false");
+      filter.setAttribute("aria-pressed", "true");
+      filterTools();
+    }
     if (event.target.closest("#clear-tools")) {
       $("#tool-query").value = "";
-      $("#tool-status").value = "";
-      $("#tool-category").value = "";
+      for (const kind of ["category", "status"]) {
+        activeCatalogFilter(kind).setAttribute("aria-pressed", "false");
+        $(`[data-catalog-filter="${kind}"][data-value=""]`).setAttribute("aria-pressed", "true");
+      }
       filterTools();
       $("#tool-query").focus();
     }
@@ -376,9 +393,6 @@
   });
   $("#content").addEventListener("input", (event) => {
     if (event.target.id === "tool-query") filterTools();
-  });
-  $("#content").addEventListener("change", (event) => {
-    if (["tool-status", "tool-category"].includes(event.target.id)) filterTools();
   });
   window.addEventListener("hashchange", () => {
     toggleMenu(false);
