@@ -12,6 +12,11 @@
   --text: #e9e9e9;
   --muted: #a2a2a2;
   --accent: #dedede;
+  --status-green: #8cdda9;
+  --status-blue: #9dc9ff;
+  --status-amber: #f0c77c;
+  --status-red: #ffa6a1;
+  --status-violet: #cdb9ff;
   --radius: 10px;
   --frame-gap: clamp(10px, 1.2vw, 16px);
   font: 15px/1.55 Inter, ui-sans-serif, system-ui, sans-serif;
@@ -30,6 +35,11 @@ html[data-theme=light] {
   --text: #252525;
   --muted: #666;
   --accent: #333;
+  --status-green: #22623c;
+  --status-blue: #214f87;
+  --status-amber: #78530c;
+  --status-red: #8c322d;
+  --status-violet: #5d398b;
 }
 
 * { box-sizing: border-box; }
@@ -137,15 +147,13 @@ main { max-width: 1180px; margin: auto; padding: clamp(24px, 4vw, 42px) clamp(17
 }
 .facts dt { font-weight: 550; }
 .facts dd { margin: 0; color: var(--muted); }
-.tabgrid, .segments, .toolbar, .settings-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-.tabgrid { padding-bottom: 13px; border-bottom: 1px solid var(--line); }
+.segments, .toolbar, .settings-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .segments { margin-bottom: 14px; }
-.tab, .segments a {
+.segments a {
   display: inline-flex; align-items: center; gap: 7px; border: 1px solid transparent;
   background: transparent; padding: 6px 10px; color: var(--muted); border-radius: 6px; font-size: 12px;
 }
-.tab .ico { width: 14px; height: 14px; }
-.tab:hover, .tab[aria-pressed=true], .segments a:hover, .segments a[aria-current] {
+.segments a:hover, .segments a[aria-current] {
   background: var(--surface3); border-color: var(--line); color: var(--text); text-decoration: none;
 }
 .toolbar { gap: 10px; margin-bottom: 12px; }
@@ -157,8 +165,8 @@ main { max-width: 1180px; margin: auto; padding: clamp(24px, 4vw, 42px) clamp(17
 .search input { width: 100%; background: transparent; border: 0; padding: 8px 0; outline: none; }
 .search .ico { width: 15px; height: 15px; }
 .search:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
-.catalog-filter { display: flex; align-items: center; gap: 8px; color: var(--muted); }
-.catalog-filter select { background: var(--surface2); border: 1px solid var(--line); border-radius: 7px; padding: 7px; }
+.catalog-filter { display: flex; align-items: center; gap: 8px; color: var(--muted); min-width: 0; }
+.catalog-filter select { min-width: 0; max-width: 100%; background: var(--surface2); border: 1px solid var(--line); border-radius: 7px; padding: 7px; }
 .tool-group { margin-top: 20px; }
 .tool-group h2 { font-size: 15px; }
 .tool-group h2 .ico { margin-right: 4px; color: var(--muted); }
@@ -167,13 +175,47 @@ main { max-width: 1180px; margin: auto; padding: clamp(24px, 4vw, 42px) clamp(17
 .row-body { flex: 1; min-width: 0; }
 .row-body strong { font-weight: 550; overflow-wrap: anywhere; }
 .row-body p { font-size: 12px; margin-top: 2px; }
+.catalog-row-title, .catalog-row-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.catalog-row-meta { justify-content: flex-end; }
+.status-badge {
+  --tone: var(--muted);
+  display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+  padding: 3px 8px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--tone) 28%, transparent);
+  background: color-mix(in srgb, var(--tone) 11%, transparent);
+  color: var(--tone); font-size: 11px; font-weight: 650; white-space: nowrap;
+}
+.status-badge::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.tone-green { --tone: var(--status-green); }
+.tone-blue { --tone: var(--status-blue); }
+.tone-amber { --tone: var(--status-amber); }
+.tone-red { --tone: var(--status-red); }
+.tone-violet { --tone: var(--status-violet); }
 .stage { font-size: 11px; white-space: nowrap; border: 1px solid var(--line); border-radius: 5px; padding: 3px 7px; color: var(--muted); }
 .external { padding: 6px; display: grid; place-items: center; color: var(--muted); border-radius: 6px; flex: none; }
 .external:hover { background: var(--surface3); color: var(--text); }
 .external .ico { width: 15px; height: 15px; }
 .empty { text-align: center; padding: 25px; }
 
-/* Focused research, separate from the full tool catalog */
+/* Coding shortlist and stack reviews */
+.coding-intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; }
+.coding-intro p { margin-top: 3px; }
+.coding-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 252px), 1fr)); gap: 12px; }
+.coding-card { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+.coding-card header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px; }
+.coding-card h3 { font-size: 16px; overflow-wrap: anywhere; }
+.coding-card p { margin-top: 0; }
+.coding-card footer {
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  border-top: 1px solid var(--line); margin-top: auto; padding-top: 8px;
+}
+.technology {
+  display: inline-flex; align-items: center; gap: 5px; max-width: 100%; padding: 2px 7px;
+  background: var(--surface2); border-radius: 5px; color: var(--muted); font-size: 11px;
+}
+.technology .ico { width: 12px; height: 12px; }
+.coding-date { margin-top: 20px; }
+
 .review-heading { margin: 20px 0 16px; }
 .review-heading h2 { margin: 4px 0 3px; }
 .review-heading p, .review-row p { max-width: 76ch; }
@@ -269,10 +311,14 @@ main { max-width: 1180px; margin: auto; padding: clamp(24px, 4vw, 42px) clamp(17
 
 @media (max-width: 480px) {
   .cards, .overview-grid { grid-template-columns: 1fr; }
+  .catalog-filter { flex: 1 1 100%; justify-content: space-between; }
+  .catalog-filter select { width: 65%; }
+  .data-row { flex-wrap: wrap; }
+  .row-body { flex-basis: 100%; }
 }
 
 @media print {
-  .sidebar, .btn, .btn.mobile-menu, .toolbar, .tabgrid { display: none; }
+  .sidebar, .btn, .btn.mobile-menu, .toolbar { display: none; }
   .shell { display: block; height: auto; padding: 0; }
   .workspace { border: 0; overflow: visible; }
   .workspace-scroll { height: auto; overflow: visible; }

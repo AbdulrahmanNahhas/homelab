@@ -29,9 +29,10 @@
   Maintain them as agent records: mark completed tasks and add the next useful
   one if missing. The dashboard's Up next and Next steps show only open
   discussion or action items, not the notes or completed-task log.
-- Keep Stack to the shortlist, decision status, and key tradeoffs. Separate
-  harnesses, apps, and subscriptions. Leave research discussion and rejected
-  lists in the thread; keep the catalog for tools not covered in Stack.
+- Keep Stack to the shortlist and key tradeoffs. Separate harnesses, apps,
+  and subscriptions. Keep researched tools in the Catalog, including undecided
+  and declined entries. Record a decline reason only when one was established.
+  Coding cards reference Catalog entries; keep long research discussion in the thread.
 - EVE needs broad control of its own desktop. Keep household credentials,
   coding credentials, and host recovery separate from that authority.
 

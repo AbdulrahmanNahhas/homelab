@@ -85,6 +85,7 @@ window.HOMELAB = {
     { id: "map-current-stacks", status: "done", title: "Review the coding tools and December subscriptions." },
     { id: "screen-coding-orchestrators", status: "done", title: "Screen the Popular directory and compare native desktop and Android options." },
     { id: "record-coding-shortlist", status: "done", title: "Record the harness and app shortlists separately." },
+    { id: "record-coding-tool-decisions", status: "done", title: "Record shortlisted, undecided, and declined coding options in the catalog." },
     { id: "catalog-december-models", status: "done", title: "Record the public December model catalogs and limits." },
     { id: "review-hindsight", status: "done", title: "Separate Hermes memory from Hindsight document search." },
   ],

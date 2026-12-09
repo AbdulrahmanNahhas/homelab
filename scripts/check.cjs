@@ -62,16 +62,37 @@ for (const plan of subscriptions.plans) {
   }
 }
 
+const tools = groups.flatMap(({ items }) => items);
+const statuses = context.window.HOMELAB_TOOL_STATUSES;
+unique(tools.map(([name]) => name.toLowerCase()), "tool names");
+for (const [name, description, url, status = "Open"] of tools) {
+  assert.ok(name && (description || status === "Declined"), `Missing description: ${name}`);
+  if (url) source(url);
+  assert.ok(Object.hasOwn(statuses, status), `Unknown status for ${name}: ${status}`);
+}
+for (const status of context.window.HOMELAB_TOOL_SHORTLIST) assert.ok(Object.hasOwn(statuses, status));
+const toolByName = new Map(tools.map((tool) => [tool[0], tool]));
+
 for (const topic of review.topics) {
   assert.ok(topic.title && topic.verdict && topic.summary);
-  assert.ok(topic.findings?.length || topic.sources?.length);
-  assert.ok(topic.comparison.length && topic.comparison.every(({ rows }) => rows.length &&
-    rows.every((row) => row.length === (topic.columns?.length ?? 3) && row.every(Boolean))));
-  for (const link of topic.sources ?? []) {
-    assert.ok(link.label);
-    source(link.url);
+  if (topic.shortlist) {
+    unique(topic.shortlist.map(({ title }) => title), `${topic.title} shortlist groups`);
+    for (const { title, items } of topic.shortlist) {
+      unique(items, `${title} shortlist entries`);
+      for (const name of items) {
+        const tool = toolByName.get(name);
+        assert.ok(tool, `Missing catalog entry: ${name}`);
+        const [, description, url, status, technology] = tool;
+        assert.ok(description && url && technology && ["Trial", "Blocked", "Selected"].includes(status),
+          `Incomplete shortlist card: ${name}`);
+      }
+    }
+    continue;
   }
-  for (const finding of topic.findings ?? []) {
+  assert.ok(topic.findings.length);
+  assert.ok(topic.comparison.length && topic.comparison.every(({ rows }) => rows.length &&
+    rows.every((row) => row.length === 3 && row.every(Boolean))));
+  for (const finding of topic.findings) {
     assert.ok(finding.title && finding.text);
     for (const link of finding.sources ?? []) {
       assert.ok(link.label);
@@ -80,11 +101,4 @@ for (const topic of review.topics) {
   }
 }
 
-const tools = groups.flatMap(({ items }) => items);
-unique(tools.map(([name]) => name.toLowerCase()), "tool names");
-for (const [name, description, url, status = "Open"] of tools) {
-  assert.ok(name && description);
-  if (url) source(url);
-  assert.ok(context.window.HOMELAB_TOOL_STATUSES.includes(status), `Unknown status for ${name}: ${status}`);
-}
 console.log(`Checked assets, ${review.topics.length} review topics, ${subscriptions.plans.length} subscription catalogs, and ${tools.length} tools.`);

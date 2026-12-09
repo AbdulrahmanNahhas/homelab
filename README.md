@@ -11,12 +11,11 @@ action agenda. Only the theme is saved in the browser.
 ## Edit
 
 - [`data/project.js`](data/project.js) — devices, projects, agent notes, and tasks.
-- [`data/review.js`](data/review.js) — dated evidence and comparisons.
+- [`data/review.js`](data/review.js) — dated evidence, comparisons, and Coding shortlist order.
 - [`data/subscriptions.js`](data/subscriptions.js) — public model and usage snapshots.
-- [`data/tools.js`](data/tools.js) — tools not covered by Stack decisions. **Baseline** = prior
-  planning choice or current working setup; **Trial** = evaluate next;
-  **Watch** = track with a reason; **Open** = undecided;
-  **Idea** = capability or reference; **Deferred** = not needed now.
+- [`data/tools.js`](data/tools.js) — catalog and decision status, including tools shown
+  on the Coding shortlist. `Open` displays as **Undecided**, `Trial` as **Active candidate**.
+  For `Declined`, leave the reason empty if none was recorded.
 - [Reference notes](docs/README.md) — prior rationale and sources, not a second plan.
 
 Run `node scripts/check.cjs` to check the data and page assets, then open

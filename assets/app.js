@@ -37,6 +37,12 @@
   const stackTabs = [...review.topics, { id: "catalog", title: "Catalog" }];
   const shortlist = window.HOMELAB_TOOL_SHORTLIST;
   const statuses = window.HOMELAB_TOOL_STATUSES;
+  const toolByName = new Map(tools.flatMap(({ items }) => items.map((item) => [item[0], item])));
+
+  function statusBadge(status) {
+    const [label, tone] = statuses[status];
+    return `<span class="status-badge tone-${esc(tone)}">${esc(label)}</span>`;
+  }
 
   function sourceLink(url, label, iconOnly = false) {
     if (!/^https?:\/\//i.test(url)) return "";
@@ -136,20 +142,39 @@
     const topic = stackTabs.find((item) => item.id === id) ?? review.topics[0];
     const navigation = sectionLinks("review", "Stack topics", stackTabs, topic);
     if (topic.id === "catalog") return navigation + catalog();
+    if (topic.shortlist) return navigation + codingShortlist(topic);
     return `${navigation}<div class="panel">
       <header class="review-heading">
         <p class="eyebrow">${esc(topic.title)}</p>
         <h2>${esc(topic.verdict)}</h2><p>${esc(topic.summary)}</p>
       </header>
-      <div class="stack-comparison">${modelTable(topic.columns ?? ["Option", "Why use it", "Tradeoff"], topic.comparison)}</div>
-      ${(topic.findings ?? []).map((item) => `<article class="review-row">
+      <div class="stack-comparison">${modelTable(["Option", "Why use it", "Tradeoff"], topic.comparison)}</div>
+      ${topic.findings.map((item) => `<article class="review-row">
         <header><h3>${esc(item.title)}</h3>${item.label ? `<span class="stage">${esc(item.label)}</span>` : ""}</header>
         <p>${esc(item.text)}</p>
         ${sourceLinks(item.sources)}
       </article>`).join("")}
-      ${topic.sources ? `<details class="disclosure"><summary>Sources</summary>${sourceLinks(topic.sources)}</details>` : ""}
       <p class="eyebrow">Sources checked <time datetime="${esc(review.checked)}">${esc(review.checked)}</time></p>
     </div>`;
+  }
+
+  function codingShortlist(topic) {
+    return `<header class="panel coding-intro">
+        <div><h2>${esc(topic.verdict)}</h2><p>${esc(topic.summary)}</p></div>
+        <a class="btn" href="#review/catalog">Browse catalog</a>
+      </header>
+      ${topic.shortlist.map((group) => `<section class="page-section">
+        <h2 class="row-heading">${icon(group.icon)}${esc(group.title)}</h2>
+        <div class="coding-grid">${group.items.map((key) => {
+          const [name, reason, url, status, technology] = toolByName.get(key);
+          return `<article class="card coding-card">
+            <header><h3>${esc(name)}</h3>${statusBadge(status)}</header>
+            <p>${esc(reason)}</p>
+            <footer><span class="technology">${icon("layers")}${esc(technology)}</span>${sourceLink(url, `${name} source`, true)}</footer>
+          </article>`;
+        }).join("")}</div>
+      </section>`).join("")}
+      <p class="eyebrow coding-date">Sources checked <time datetime="${esc(review.checked)}">${esc(review.checked)}</time></p>`;
   }
 
   function subscriptionPage(id) {
@@ -202,19 +227,19 @@
 
   function catalog() {
     return `<div class="panel">
-      <header class="detail-heading"><h2>Tool catalog</h2><p>Other candidates, separate from the current stack decisions.</p></header>
+      <header class="detail-heading"><h2>Tool catalog</h2><p>Search decisions, undecided options, and references. Declined entries show a reason when one was recorded.</p></header>
       <div class="toolbar">
         <label class="search">${icon("search")}<input type="search" id="tool-query" aria-label="Search tools" placeholder="Search tools…"></label>
         <label class="catalog-filter">Status <select id="tool-status">
           <option value="">All statuses</option>
-          <option value="shortlist">Shortlist (baseline, trial, watch)</option>
-          ${statuses.map((status) => `<option>${esc(status)}</option>`).join("")}
+          <option value="shortlist">Shortlist &amp; watchlist</option>
+          ${Object.entries(statuses).map(([status, [label]]) => `<option value="${esc(status)}">${esc(label)}</option>`).join("")}
+        </select></label>
+        <label class="catalog-filter">Category <select id="tool-category">
+          <option value="">All categories</option>
+          ${tools.map((group, index) => `<option value="${index}">${esc(group.title)}</option>`).join("")}
         </select></label>
         <button type="button" class="btn" id="clear-tools">Clear filters</button>
-      </div>
-      <div class="tabgrid" role="group" aria-label="Tool categories">
-        <button type="button" class="tab" data-group="all" aria-pressed="true">All categories</button>
-        ${tools.map((group, index) => `<button type="button" class="tab" data-group="${index}" aria-pressed="false">${icon(group.icon)}${esc(group.title)}</button>`).join("")}
       </div>
       <p class="eyebrow" id="tool-count" role="status"></p><div id="tool-results"></div>
     </div>`;
@@ -223,22 +248,24 @@
   function filterTools() {
     const words = $("#tool-query").value.toLowerCase().split(/\s+/).filter(Boolean);
     const status = $("#tool-status").value;
-    const group = $("[data-group][aria-pressed=true]").dataset.group;
-    const groups = group === "all" ? tools : [tools[Number(group)]];
+    const group = $("#tool-category").value;
+    const groups = group === "" ? tools : [tools[Number(group)]];
     let count = 0;
     const results = groups.map((category) => {
-      const items = category.items.filter(([name, description, , itemStatus = "Open"]) => {
+      const items = category.items.filter(([name, description, , itemStatus = "Open", technology = ""]) => {
         const matchesStatus = !status || (status === "shortlist" ? shortlist.includes(itemStatus) : itemStatus === status);
-        const text = `${name} ${description} ${category.title}`.toLowerCase();
+        const text = `${name} ${description} ${technology} ${category.title}`.toLowerCase();
         return matchesStatus && words.every((word) => text.includes(word));
       });
       count += items.length;
       if (!items.length) return "";
       return `<section class="tool-group"><h2>${icon(category.icon)} ${esc(category.title)}</h2>
-        <div class="row-list">${items.map(([name, description, url, itemStatus = "Open"]) => `<article class="data-row">
-          <div class="row-body"><strong>${esc(name)}</strong><p>${esc(description)}</p></div>
-          <span class="stage">${esc(itemStatus)}</span>
-          ${sourceLink(url, `Source for ${name}`, true)}
+        <div class="row-list">${items.map(([name, description, url, itemStatus = "Open", technology]) => `<article class="data-row">
+          <div class="row-body">
+            <div class="catalog-row-title"><strong>${esc(name)}</strong>${technology ? `<span class="technology">${esc(technology)}</span>` : ""}</div>
+            <p>${esc(description || "No specific reason recorded.")}</p>
+          </div>
+          <div class="catalog-row-meta">${statusBadge(itemStatus)}${sourceLink(url, `Source for ${name}`, true)}</div>
         </article>`).join("")}</div>
       </section>`;
     }).join("");
@@ -339,19 +366,12 @@
     if ($("#sidebar").classList.contains("open") && !event.target.closest("#sidebar, #menu")) toggleMenu(false);
   });
   window.matchMedia("(max-width: 720px)").addEventListener("change", () => toggleMenu(false));
-  function selectToolGroup(group) {
-    $("[data-group][aria-pressed=true]").setAttribute("aria-pressed", "false");
-    group.setAttribute("aria-pressed", "true");
-    filterTools();
-  }
-
   $("#content").addEventListener("click", (event) => {
-    const group = event.target.closest("[data-group]");
-    if (group) selectToolGroup(group);
     if (event.target.closest("#clear-tools")) {
       $("#tool-query").value = "";
       $("#tool-status").value = "";
-      selectToolGroup($('[data-group="all"]'));
+      $("#tool-category").value = "";
+      filterTools();
       $("#tool-query").focus();
     }
     if (event.target.closest("#export")) exportChecklist();
@@ -360,7 +380,7 @@
     if (event.target.id === "tool-query") filterTools();
   });
   $("#content").addEventListener("change", (event) => {
-    if (event.target.id === "tool-status") filterTools();
+    if (["tool-status", "tool-category"].includes(event.target.id)) filterTools();
   });
   window.addEventListener("hashchange", () => {
     toggleMenu(false);
