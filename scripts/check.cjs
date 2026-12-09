@@ -41,6 +41,11 @@ ids(review.topics, "review topics");
 assert.match(review.checked, /^\d{4}-\d{2}-\d{2}$/);
 ids(subscriptions.plans, "subscriptions");
 assert.match(subscriptions.checked, /^\d{4}-\d{2}-\d{2}$/);
+assert.ok(subscriptions.currentTotal && subscriptions.candidate.title && subscriptions.candidate.price && subscriptions.candidate.text);
+for (const link of subscriptions.candidate.sources) {
+  assert.ok(link.label);
+  source(link.url);
+}
 for (const plan of subscriptions.plans) {
   assert.ok(plan.title && plan.price && plan.recommendation && plan.facts.length && plan.groups.length);
   unique(plan.groups.flatMap(({ rows }) => rows.map(([name]) => name)), `${plan.title} model rows`);
@@ -58,9 +63,15 @@ for (const plan of subscriptions.plans) {
 }
 
 for (const topic of review.topics) {
-  assert.ok(topic.title && topic.verdict && topic.summary && topic.findings.length);
-  assert.ok(topic.comparison.length > 1 && topic.comparison.every((row) => row.length === 3 && row.every(Boolean)));
-  for (const finding of topic.findings) {
+  assert.ok(topic.title && topic.verdict && topic.summary);
+  assert.ok(topic.findings?.length || topic.sources?.length);
+  assert.ok(topic.comparison.length && topic.comparison.every(({ rows }) => rows.length &&
+    rows.every((row) => row.length === (topic.columns?.length ?? 3) && row.every(Boolean))));
+  for (const link of topic.sources ?? []) {
+    assert.ok(link.label);
+    source(link.url);
+  }
+  for (const finding of topic.findings ?? []) {
     assert.ok(finding.title && finding.text);
     for (const link of finding.sources ?? []) {
       assert.ok(link.label);

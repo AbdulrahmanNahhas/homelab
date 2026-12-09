@@ -5,99 +5,54 @@ window.HOMELAB_REVIEW = {
     {
       id: "coding",
       title: "Coding",
-      verdict: "Choose Pi. Trial Herdr for the apps.",
-      summary: "Use one coding harness on the laptop and Dell. Start laptop-only work locally; start work that should outlive the laptop on the Dell. Herdr is the first native desktop and Android pairing to evaluate, not a second harness.",
+      verdict: "Coding shortlist",
+      summary: "No harness selected. Prefer native Linux apps and user-controlled sessions.",
+      columns: ["Option", "Status", "Fit or constraint"],
       comparison: [
-        ["Pi + Herdr Desktop / Mobile", "GPUI on Linux, phone access to the live Dell terminal over SSH, no required Herdr account or relay.", "Terminal-first, not rich chat. Verify the pinned NixOS packages and same-session Android handoff."],
-        ["Pi + plain SSH", "Fallback: use a Dell tmux session from the laptop and ConnectBot on Android. Pi keeps its own session files either way.", "No agent inbox or rich mobile chat. Saved history can be resumed after a reboot; an in-flight process cannot."],
-        ["Pi + Ghostex", "Native GPUI workspace and mobile chat without changing the harness. SSH is an alternative to Easy Connect.", "Broader and more maintainer-dependent. Verify Pi chat, headless Dell access, and which remote features work without Easy Connect."],
-        ["OpenCode 2 + Rune / Mobile", "Best integrated chat and review alternative. Rune is native Rust; Android is first-party. OpenCode can run on the Dell without Go.", "Rune is dev-only, with CLI version matching. Official off-LAN pairing uses OpenTunnel; verify a private alternative."],
+        { title: "Harness options", rows: [
+          ["OpenCode 2", "Candidate", "TypeScript · Self-hostable server, provider choice, first-party clients."],
+          ["Pi", "Candidate", "TypeScript · Small, extensible core. Local sessions and replaceable providers."],
+          ["Oh My Pi (OMP)", "Candidate", "TypeScript / Rust · Pi fork with built-in language-server and debugger tools."],
+          ["Delta", "Candidate", "Rust · Integrated agent and collaborative worktrees. Remote dispatch uses Delta’s servers."],
+          ["Pax", "Candidate", "Python · Beta coding TUI built on Pydantic AI Harness; pluggable tools and sandboxes."],
+          ["Codex · Claude Code", "Reference", "Coding quality, context handling, and agent architecture."],
+        ] },
+        { title: "Desktop and mobile apps", rows: [
+          ["OpenCode Rune + Mobile", "Candidate", "Native Rune desktop (dev channel) and official Android app. OpenCode only."],
+          ["Herdr Desktop + Mobile", "Candidate", "GPUI on Linux. Android attaches to herdr-core over SSH; no public mobile source found."],
+          ["Rex", "Candidate · blocked", "Native terminal and multiplexer. Linux server available; Linux desktop and first-party Android pending."],
+          ["T3 Code Desktop + Mobile", "Candidate", "Electron desktop and React Native Android. Headless Dell backend with private pairing."],
+          ["Zed", "Candidate", "GPUI editor with SSH and ACP. No mobile client."],
+          ["Delta", "Candidate", "Native collaborative app with integrated agent. Synced threads use managed storage."],
+          ["Pi GPUI", "Reference", "Native Pi chat on Linux; Linux beta, no verified phone handoff."],
+          ["Heeler · Moshi", "Reference", "Third-party mobile terminal clients."],
+        ] },
+        { title: "Extensions and standards · later", rows: [
+          ["Oh My OpenAgent · Pi Extensions · Superpowers", "Reference", "Workflows, extensions, and reusable engineering skills."],
+          ["Agent Skills · AGENTS.md", "Reference", "Portable skills and repository instructions."],
+          ["ACP · MCP", "Reference", "Agent-to-client connections and external tools, respectively."],
+        ] },
       ],
-      findings: [
-        {
-          title: "The Dell owns the running session",
-          label: "First trial",
-          text: "Run Pi under herdr-core on the Dell. Use Herdr Desktop on the laptop and Herdr Mobile on Android, connecting privately over SSH. Mobile cannot attach to the separate Herdr TUI runtime. Disable desktop usage reports. Keep repos and skills in Git, Pi sessions in private backups, and coding credentials separate from EVE. Pi can use Go now or a local model later; local session storage does not make hosted inference private.",
-          sources: [
-            { label: "Herdr Mobile", url: "https://herdr.dev/mobile/" },
-            { label: "Herdr privacy", url: "https://herdr.dev/privacy/" },
-            { label: "Nixpkgs: herdr-desktop and herdr-core", url: "https://github.com/NixOS/nixpkgs/pull/595558" },
-            { label: "Pi sessions", url: "https://docs.pi.dev/latest/sessions" },
-            { label: "Pi security", url: "https://docs.pi.dev/latest/security" },
-            { label: "Local models", url: "https://docs.pi.dev/latest/llama-cpp" },
-            { label: "ConnectBot", url: "https://github.com/connectbot/connectbot" },
-          ],
-        },
-        {
-          title: "Native chat without switching harnesses",
-          label: "Watch",
-          text: "Use Zed as the editor if wanted; it can also run Pi through ACP, but do not assume its agent panel attaches to a live Herdr terminal. Orbit Pi and Pi GPUI offer native local chat over Pi RPC and reuse saved Pi sessions. They are young projects, and a local RPC client is not a Dell-to-phone handoff. Try Ghostex before adding a separate Pi mobile bridge if rich chat on Android is essential.",
-          sources: [
-            { label: "Zed external agents", url: "https://zed.dev/docs/ai/external-agents" },
-            { label: "Orbit Pi release", url: "https://github.com/imrj05/orbit/releases/tag/v0.2.24" },
-            { label: "Pi GPUI Linux beta", url: "https://pi-gpui.dev/linux/" },
-            { label: "Ghostex on Android", url: "https://ghostex.dev/docs/anywhere/phone" },
-            { label: "Ghostex SSH and headless hosts", url: "https://ghostex.dev/docs/anywhere/other-computers" },
-          ],
-        },
-        {
-          title: "What would make OpenCode win?",
-          text: "Use a small bug with a failing test. First check private laptop → Dell → Android handoff while work runs, including with the laptop asleep. If native chat and diff review are materially better in Rune and Mobile, compare Pi and OpenCode in fresh worktrees using the same commit, prompt, Go model, and reasoning effort. Repeat; compare passing tests and diff quality first, then time, cache hits, and Go allowance used. Higher token consumption has not been demonstrated.",
-          sources: [
-            { label: "OpenCode Mobile pairing", url: "https://opencode.ai/mobile" },
-            { label: "Rune release channels", url: "https://github.com/anomalyco/opencode-rune/blob/dev/docs/releasing.md" },
-            { label: "Rune and CLI versions", url: "https://github.com/anomalyco/opencode-rune/blob/dev/docs/trying-opencode-rune.md" },
-            { label: "Go in Pi", url: "https://docs.pi.dev/latest/subscriptions#opencode-go" },
-            { label: "Go request accounting", url: "https://opencode.ai/docs/console/api/inference/#cost" },
-          ],
-        },
-        {
-          title: "Other harnesses",
-          text: "Oh My Pi is the most interesting terminal alternative if built-in language-server and debugger tools become important; it is a separate Pi fork, not a frontend. Goose has a portable CLI and local-model options, but its desktop is Electron. OpenHands Agent Canvas is self-hostable but browser-based; its legacy CLI is no longer actively maintained. Codex, Claude Code, and Cursor are not the baseline because they make a vendor part of the default workflow.",
-          sources: [
-            { label: "Oh My Pi releases", url: "https://github.com/can1357/oh-my-pi/releases" },
-            { label: "Goose desktop", url: "https://github.com/aaif-goose/goose/tree/main/ui/desktop" },
-            { label: "Agent Canvas", url: "https://github.com/OpenHands/OpenHands" },
-            { label: "OpenHands CLI status", url: "https://github.com/OpenHands/OpenHands-CLI" },
-          ],
-        },
-        {
-          title: "Delta by Zed",
-          label: "Optional",
-          text: "A Dell runner moves execution, not thread storage. Delta documents cloud storage for synced threads and attached work, and remote dispatch needs it. The public roadmap does not promise a fully local or self-hosted backend. Revisit when there is a shipped option; keep decisions and work in Git.",
-          sources: [
-            { label: "Delta providers", url: "https://delta.dev/docs/agents/models-and-providers" },
-            { label: "Personal Runners", url: "https://delta.dev/docs/agents/cloud-runners" },
-            { label: "What Delta stores", url: "https://delta.dev/docs/privacy-and-security/data-storage" },
-            { label: "Public roadmap", url: "https://delta.dev/roadmap" },
-          ],
-        },
-        {
-          title: "Popular directory: coding workspaces",
-          label: "29 screened",
-          text: "Herdr advances. Orca and T3 Code have useful remote worktrees and phone apps, but their desktops are Electron. Paseo is the mobile-only fallback if direct private access and rich Pi chat matter: Android can connect to its self-hosted daemon without the Electron desktop, and its GPUI port is experimental. AionUi and Antumi add coworking and automation rather than improving this one-person workflow. OpenHands is covered under Other harnesses.",
-          sources: [
-            { label: "Popular directory", url: "https://agent-orchestrators.com/categories/popular/" },
-            { label: "Orca Electron build", url: "https://github.com/stablyai/orca/blob/main/electron.vite.config.ts" },
-            { label: "T3 Code client architecture", url: "https://github.com/pingdotgg/t3code/blob/main/AGENTS.md" },
-            { label: "Paseo clients and daemon", url: "https://github.com/getpaseo/paseo/blob/main/docs/architecture.md" },
-            { label: "Paseo experimental GPUI app", url: "https://github.com/getpaseo/paseo/blob/main/packages/app/gpui/README.md" },
-          ],
-        },
-        {
-          title: "Popular directory: add-ons and team platforms",
-          label: "Defer",
-          text: "Plannotator is a browser-based review add-on, OpenDesign is for prototyping, Yoji is a personal organizer, and Prismor is a tool-policy layer. Paperclip, Multica, qm, and buzz are built around teams or shared queues; Ruflo and CrewAI coordinate multiple agents; oh-my-codex requires Codex. None is needed for one developer handing off one session.",
-          sources: [
-            { label: "Plannotator", url: "https://github.com/backnotprop/plannotator" },
-            { label: "Paperclip", url: "https://github.com/paperclipai/paperclip" },
-          ],
-        },
-        {
-          title: "Popular directory: assistants",
-          label: "Not coding",
-          text: "Hermes stays with EVE. OpenClaw, OpenWorker, OpenMausBot, Rakazo, Octop, Nanobot, OpenHuman, QwenPaw, ZeroClaw, and NanoClaw are assistants, coworkers, or assistant runtimes. They are not candidates for this coding setup.",
-        },
+      sources: [
+        { label: "OpenCode", url: "https://opencode.ai/docs/providers/" },
+        { label: "Rune", url: "https://github.com/anomalyco/opencode-rune/blob/dev/docs/releasing.md" },
+        { label: "OpenCode Mobile", url: "https://opencode.ai/mobile" },
+        { label: "Pi", url: "https://docs.pi.dev/latest/sessions" },
+        { label: "OMP", url: "https://github.com/can1357/oh-my-pi" },
+        { label: "Pax", url: "https://pydantic.dev/docs/ai/pax/" },
+        { label: "Herdr Desktop", url: "https://github.com/herdrdev/herdr-app" },
+        { label: "Herdr Android", url: "https://play.google.com/store/apps/details?id=dev.herdr.app" },
+        { label: "Rex platforms", url: "https://www.superlogical.com/rex/download" },
+        { label: "T3 Code remote access", url: "https://github.com/pingdotgg/t3code/blob/main/docs/user/background-service.md" },
+        { label: "Zed ACP", url: "https://zed.dev/docs/ai/external-agents" },
+        { label: "Delta storage", url: "https://delta.dev/docs/privacy-and-security/data-storage" },
+        { label: "Oh My OpenAgent", url: "https://omo.dev/" },
+        { label: "Pi Extensions", url: "https://pi.dev/packages/pi-extensions" },
+        { label: "Superpowers", url: "https://github.com/obra/superpowers" },
+        { label: "Agent Skills", url: "https://agentskills.io/" },
+        { label: "AGENTS.md", url: "https://agents.md/" },
+        { label: "ACP", url: "https://agentclientprotocol.com/" },
+        { label: "MCP", url: "https://modelcontextprotocol.io/" },
       ],
     },
     {
@@ -105,11 +60,11 @@ window.HOMELAB_REVIEW = {
       title: "EVE",
       verdict: "Use Hermes",
       summary: "Run one personal assistant on the Dell. Extend Hermes with small skills rather than maintaining a second agent stack.",
-      comparison: [
+      comparison: [{ rows: [
         ["Hermes", "Existing memory, skill system, local models, and desktop client.", "Verify packaging, desktop control, and audio on NixOS."],
         ["OpenClaw", "Fallback if Hermes misses a required workflow.", "A second runtime now would split effort and memory."],
         ["Custom assistant", "Control over every component.", "Build only an integration that Hermes cannot supply."],
-      ],
+      ] }],
       findings: [
         {
           title: "One backend, multiple clients",
@@ -155,10 +110,10 @@ window.HOMELAB_REVIEW = {
       title: "Dell",
       verdict: "Recommend direct NixOS",
       summary: "Replace Fedora with direct NixOS if EVE only needs control of its own desktop. Keep assistant, coding, and household services under separate accounts or service boundaries.",
-      comparison: [
+      comparison: [{ rows: [
         ["Direct NixOS", "One OS to manage and a direct path to desktop input, audio, and the monitor.", "A separate account is not a boundary against host administrator access."],
         ["NixOS guest for EVE", "Prefer if EVE needs administrator access to its own OS but not the host.", "More RAM and another OS to maintain. Verify that EVE can control the intended desktop and audio."],
-      ],
+      ] }],
       findings: [
         {
           title: "Decide the boundary before planning the reinstall",
@@ -172,11 +127,11 @@ window.HOMELAB_REVIEW = {
       title: "Memory & study",
       verdict: "Keep memory; compare search",
       summary: "Keep Hermes memory. Evaluate Hindsight Knowledge Banks separately for course materials.",
-      comparison: [
+      comparison: [{ rows: [
         ["Local files + plain search", "Baseline for text PDFs and known terms; nothing proprietary to restore.", "Weak on diagrams, scanned pages, and spoken lectures without preprocessing."],
         ["Hindsight Knowledge Banks", "Try for page and timestamp retrieval across media.", "More compute and storage; adopt only if it finds materially more correct sources."],
         ["Hindsight memory provider", "Adds conversation recall, not better document ingestion.", "Defer until Hermes misses an important recall case."],
-      ],
+      ] }],
       findings: [
         {
           title: "Keep built-in Hermes memory",

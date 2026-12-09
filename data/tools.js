@@ -61,7 +61,6 @@ window.HOMELAB_TOOLS = [
     ["Rig + rmcp", "Rust-native agent and MCP candidate.", "https://rig.rs/"],
     ["Mastra", "Framework for a defined custom app.", "https://github.com/mastra-ai/mastra"],
     ["OpenAI Agents SDK", "Check custom app needs and provider boundaries.", "https://github.com/openai/openai-agents-python"],
-    ["MCP", "Agent tool integration; separate from authorization.", "https://modelcontextprotocol.io"],
     ["A2A", "Cross-product bot request candidate; try the simpler same-runtime path first.", "https://a2a-protocol.org"],
     ["n8n", "Which repeatable workflow needs a platform?", "https://github.com/n8n-io/n8n"],
     ["Windmill", "Compare with n8n on a real script/workflow.", "https://github.com/windmill-labs/windmill"],

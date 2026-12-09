@@ -1,6 +1,16 @@
 // Public catalog snapshot, not an account export. Model recommendations are unbenchmarked.
 window.HOMELAB_SUBSCRIPTIONS = {
   checked: "2026-12-08",
+  currentTotal: "$30/month",
+  candidate: {
+    title: "Grok Premium",
+    price: "$30/month",
+    text: "The X Subscription’s Premium tier. Grok apps, Build, and Bot share a weekly allowance. Third-party models cost extra.",
+    sources: [
+      { label: "Pricing", url: "https://grok.com/pricing" },
+      { label: "Shared usage", url: "https://grok.com/help/models-and-usage/usage-limits" },
+    ],
+  },
   plans: [
     {
       id: "plus",

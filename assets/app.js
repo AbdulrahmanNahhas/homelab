@@ -141,22 +141,25 @@
         <p class="eyebrow">${esc(topic.title)}</p>
         <h2>${esc(topic.verdict)}</h2><p>${esc(topic.summary)}</p>
       </header>
-      <div class="stack-comparison">${modelTable(["Option", "Why use it", "Tradeoff"], [{ rows: topic.comparison }])}</div>
-      ${topic.findings.map((item) => `<article class="review-row">
+      <div class="stack-comparison">${modelTable(topic.columns ?? ["Option", "Why use it", "Tradeoff"], topic.comparison)}</div>
+      ${(topic.findings ?? []).map((item) => `<article class="review-row">
         <header><h3>${esc(item.title)}</h3>${item.label ? `<span class="stage">${esc(item.label)}</span>` : ""}</header>
         <p>${esc(item.text)}</p>
         ${sourceLinks(item.sources)}
       </article>`).join("")}
+      ${topic.sources ? `<details class="disclosure"><summary>Sources</summary>${sourceLinks(topic.sources)}</details>` : ""}
       <p class="eyebrow">Sources checked <time datetime="${esc(review.checked)}">${esc(review.checked)}</time></p>
     </div>`;
   }
 
   function subscriptionPage(id) {
     const plan = subscriptions.plans.find((item) => item.id === id) ?? subscriptions.plans[0];
+    const candidate = subscriptions.candidate;
     const activeGroups = plan.groups.filter(({ muted }) => !muted);
     const skippedGroups = plan.groups.filter(({ muted }) => muted);
     const amountColumn = plan.id === "go";
-    return `${choiceLinks("subscriptions", "Subscription plans", subscriptions.plans, plan, ({ price }) => price)}
+    return `<p class="eyebrow">Current subscriptions · ${esc(subscriptions.currentTotal)}</p>
+      ${choiceLinks("subscriptions", "Subscription plans", subscriptions.plans, plan, ({ price }) => price)}
       <section class="panel plan-summary">
         <h2>What to use</h2><p>${esc(plan.recommendation)}</p>
         <details class="disclosure">
@@ -178,6 +181,12 @@
           <summary>${esc(group.title)} <span class="count">${group.rows.length}</span></summary>
           ${modelTable(plan.columns, [{ rows: group.rows }], { amountColumn, muted: true })}
         </details>`).join("")}
+      </section>
+      <section class="page-section panel">
+        <h2>Considering</h2>
+        <h3>${esc(candidate.title)} · ${esc(candidate.price)}</h3>
+        <p>${esc(candidate.text)}</p>
+        ${sourceLinks(candidate.sources)}
       </section>`;
   }
 
