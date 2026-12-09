@@ -35,8 +35,8 @@
     id, title, tasks: project.next.filter((task) => task.status === id),
   })).filter((group) => group.tasks.length);
   const stackTabs = [...review.topics, { id: "catalog", title: "Catalog" }];
-  const shortlist = window.HOMELAB_TOOL_SHORTLIST;
   const statuses = window.HOMELAB_TOOL_STATUSES;
+  const statusLabels = [...new Set(Object.values(statuses).map(([label]) => label))];
   const toolByName = new Map(tools.flatMap(({ items }) => items.map((item) => [item[0], item])));
 
   function statusBadge(status) {
@@ -159,11 +159,7 @@
   }
 
   function codingShortlist(topic) {
-    return `<header class="panel coding-intro">
-        <div><h2>${esc(topic.verdict)}</h2><p>${esc(topic.summary)}</p></div>
-        <a class="btn" href="#review/catalog">Browse catalog</a>
-      </header>
-      ${topic.shortlist.map((group) => `<section class="page-section">
+    return `<div class="coding-shortlist">${topic.shortlist.map((group) => `<section class="page-section">
         <h2 class="row-heading">${icon(group.icon)}${esc(group.title)}</h2>
         <div class="coding-grid">${group.items.map((key) => {
           const [name, reason, url, status, technology] = toolByName.get(key);
@@ -174,7 +170,7 @@
           </article>`;
         }).join("")}</div>
       </section>`).join("")}
-      <p class="eyebrow coding-date">Sources checked <time datetime="${esc(review.checked)}">${esc(review.checked)}</time></p>`;
+      <p class="eyebrow coding-date">Sources checked <time datetime="${esc(review.checked)}">${esc(review.checked)}</time></p></div>`;
   }
 
   function subscriptionPage(id) {
@@ -226,22 +222,23 @@
   }
 
   function catalog() {
-    return `<div class="panel">
-      <header class="detail-heading"><h2>Tool catalog</h2><p>Search decisions, undecided options, and references. Declined entries show a reason when one was recorded.</p></header>
-      <div class="toolbar">
+    return `<div class="catalog">
+      <header class="panel catalog-header">
+        <div class="catalog-heading"><h2>Tool catalog</h2><span class="count" id="tool-count" role="status"></span></div>
         <label class="search">${icon("search")}<input type="search" id="tool-query" aria-label="Search tools" placeholder="Search tools…"></label>
-        <label class="catalog-filter">Status <select id="tool-status">
-          <option value="">All statuses</option>
-          <option value="shortlist">Shortlist &amp; watchlist</option>
-          ${Object.entries(statuses).map(([status, [label]]) => `<option value="${esc(status)}">${esc(label)}</option>`).join("")}
-        </select></label>
-        <label class="catalog-filter">Category <select id="tool-category">
-          <option value="">All categories</option>
-          ${tools.map((group, index) => `<option value="${index}">${esc(group.title)}</option>`).join("")}
-        </select></label>
-        <button type="button" class="btn" id="clear-tools">Clear filters</button>
-      </div>
-      <p class="eyebrow" id="tool-count" role="status"></p><div id="tool-results"></div>
+        <div class="catalog-filters">
+          <label class="catalog-filter">Category <select id="tool-category">
+            <option value="">All categories</option>
+            ${tools.map((group, index) => `<option value="${index}">${esc(group.title)}</option>`).join("")}
+          </select></label>
+          <label class="catalog-filter">Status <select id="tool-status">
+            <option value="">All statuses</option>
+            ${statusLabels.map((label) => `<option>${esc(label)}</option>`).join("")}
+          </select></label>
+          <button type="button" class="btn" id="clear-tools" hidden>Reset</button>
+        </div>
+      </header>
+      <div id="tool-results"></div>
     </div>`;
   }
 
@@ -249,11 +246,12 @@
     const words = $("#tool-query").value.toLowerCase().split(/\s+/).filter(Boolean);
     const status = $("#tool-status").value;
     const group = $("#tool-category").value;
+    $("#clear-tools").hidden = !words.length && !status && group === "";
     const groups = group === "" ? tools : [tools[Number(group)]];
     let count = 0;
     const results = groups.map((category) => {
       const items = category.items.filter(([name, description, , itemStatus = "Open", technology = ""]) => {
-        const matchesStatus = !status || (status === "shortlist" ? shortlist.includes(itemStatus) : itemStatus === status);
+        const matchesStatus = !status || statuses[itemStatus][0] === status;
         const text = `${name} ${description} ${technology} ${category.title}`.toLowerCase();
         return matchesStatus && words.every((word) => text.includes(word));
       });

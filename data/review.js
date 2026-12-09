@@ -5,8 +5,6 @@ window.HOMELAB_REVIEW = {
     {
       id: "coding",
       title: "Coding",
-      verdict: "Coding shortlist",
-      summary: "Choose one harness. Compare its desktop and Android options separately.",
       shortlist: [
         { title: "Harnesses", icon: "code", items: ["OpenCode 2", "Pi", "Oh My Pi (OMP)", "Delta", "Pax"] },
         { title: "Desktop & mobile apps", icon: "monitor", items: [

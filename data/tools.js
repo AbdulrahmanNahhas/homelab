@@ -1,16 +1,14 @@
 // [name, decision reason or role, source URL?, status?, technology?]
 // Open is undecided. An empty reason on a Declined entry means none was recorded.
-window.HOMELAB_TOOL_SHORTLIST = ["Selected", "Baseline", "Trial", "Blocked", "Watch"];
 window.HOMELAB_TOOL_STATUSES = {
   Selected: ["Selected", "green"],
-  Baseline: ["Baseline", "green"],
-  Trial: ["Active candidate", "blue"],
-  Blocked: ["Candidate · blocked", "amber"],
-  Watch: ["Watchlist", "amber"],
+  Trial: ["Candidate", "blue"],
+  Blocked: ["Blocked", "amber"],
   Open: ["Undecided", "neutral"],
+  Idea: ["Undecided", "neutral"],
+  Watch: ["Later", "violet"],
+  Deferred: ["Later", "violet"],
   Reference: ["Reference", "violet"],
-  Idea: ["Idea", "neutral"],
-  Deferred: ["Deferred", "neutral"],
   Declined: ["Declined", "red"],
 };
 

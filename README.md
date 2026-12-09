@@ -14,8 +14,8 @@ action agenda. Only the theme is saved in the browser.
 - [`data/review.js`](data/review.js) — dated evidence, comparisons, and Coding shortlist order.
 - [`data/subscriptions.js`](data/subscriptions.js) — public model and usage snapshots.
 - [`data/tools.js`](data/tools.js) — catalog and decision status, including tools shown
-  on the Coding shortlist. `Open` displays as **Undecided**, `Trial` as **Active candidate**.
-  For `Declined`, leave the reason empty if none was recorded.
+  on the Coding shortlist. `Trial` displays as **Candidate**; `Watch` and `Deferred`
+  display as **Later**. For `Declined`, leave the reason empty if none was recorded.
 - [Reference notes](docs/README.md) — prior rationale and sources, not a second plan.
 
 Run `node scripts/check.cjs` to check the data and page assets, then open

@@ -70,11 +70,10 @@ for (const [name, description, url, status = "Open"] of tools) {
   if (url) source(url);
   assert.ok(Object.hasOwn(statuses, status), `Unknown status for ${name}: ${status}`);
 }
-for (const status of context.window.HOMELAB_TOOL_SHORTLIST) assert.ok(Object.hasOwn(statuses, status));
 const toolByName = new Map(tools.map((tool) => [tool[0], tool]));
 
 for (const topic of review.topics) {
-  assert.ok(topic.title && topic.verdict && topic.summary);
+  assert.ok(topic.title);
   if (topic.shortlist) {
     unique(topic.shortlist.map(({ title }) => title), `${topic.title} shortlist groups`);
     for (const { title, items } of topic.shortlist) {
@@ -89,7 +88,7 @@ for (const topic of review.topics) {
     }
     continue;
   }
-  assert.ok(topic.findings.length);
+  assert.ok(topic.verdict && topic.summary && topic.findings.length);
   assert.ok(topic.comparison.length && topic.comparison.every(({ rows }) => rows.length &&
     rows.every((row) => row.length === 3 && row.every(Boolean))));
   for (const finding of topic.findings) {
