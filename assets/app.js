@@ -52,10 +52,19 @@
     ...lab.topics,
     ...infrastructure.map((group) => ({ id: group.id, title: group.tab, group })),
   ];
+  const toolDirectory = new Map();
+  for (const [route, groups] of [["review", tools], ["lab", infrastructure]]) {
+    for (const group of groups) {
+      for (const { id, name } of group.items) {
+        toolDirectory.set(id, { name, href: `#${route}/${group.id}/${id}` });
+      }
+    }
+  }
   const catalog = window.createHomeLabCatalog({
     esc,
     icon,
-    statuses: window.HOMELAB_TOOL_STATUSES,
+    schema: window.HOMELAB_CATALOG,
+    directory: toolDirectory,
   });
 
   function sourceLink(url, label) {
@@ -347,7 +356,7 @@
   }
 
   function render(focus = false) {
-    let [page, detail] = location.hash.slice(1).split("/");
+    let [page, detail, toolId] = location.hash.slice(1).split("/");
     if (page === "review" && detail === "plans") [page, detail] = ["subscriptions", "plus"];
     if (page === "review" && labTabs.some(({ id }) => id === detail)) page = "lab";
     if (page === "tools") [page, detail] = ["review", "catalog"];
@@ -375,11 +384,16 @@
     if (catalogRoot) {
       const groups = section.id === "lab" ? infrastructure : tools;
       const group = groups.find(({ id }) => id === catalogRoot.dataset.catalogScope);
-      catalog.mount(catalogRoot, group);
+      catalog.mount(catalogRoot, group, detail === group.id ? toolId : undefined);
     }
     if (focus) {
       $("#main").focus({ preventScroll: true });
       workspaceScroll.scrollTop = 0;
+    }
+    const selectedTool = catalogRoot?.querySelector(".tool-selected");
+    if (selectedTool) {
+      if (focus) selectedTool.focus({ preventScroll: true });
+      selectedTool.scrollIntoView({ block: "nearest" });
     }
     updateScrollEdges();
   }

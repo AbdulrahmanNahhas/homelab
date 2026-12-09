@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "checkJs": true,
+    "strict": true,
+    "noEmit": true,
+    "target": "ES2022"
+  },
+  "include": ["catalog-schema.js", "tools.js", "infrastructure.js"]
+}

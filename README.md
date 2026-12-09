@@ -21,28 +21,41 @@ action agenda. The theme and desktop sidebar preference are saved in the browser
 
 ### Tool records
 
-Stack and Lab use the same named fields. Put a short role, tradeoff, or decision
-reason in `description`. Stack entries need `website` or `github`; for a declined
-entry without a recorded reason, omit `description`. Omit optional fields rather
-than leaving empty placeholders.
+Stack and Lab share the [schema and allowed values](data/catalog-schema.js).
+Give each record a unique `id` and keep it stable: tool names link to that
+record, and `compatibleHarnesses` references IDs of tools with the `runtime` role.
+`description` says what it is; `decisionReason` says why it is selected,
+blocked, or declined. Do not invent a reason. Stack entries need `website` or
+`github`. Use `status: "Open"` for undecided entries.
 
 ```js
 {
+  id: "example-tool",
   name: "Example tool",
-  description: "Candidate for a local coding workflow.",
+  description: "Local coding workspace.",
   website: "https://example.org/",
   status: "Trial",
-  technology: "Rust",
-  notes: "Compare local session export and offline use before adopting.",
-  checked: "2026-12-08",
-  sources: [{ label: "Export documentation", url: "https://example.org/export" }],
+  decisionReason: "Compare session export before adopting.",
+  roles: ["interface"],
+  technology: ["Rust", "GPUI"],
+  platforms: { linux: { status: "beta", client: "native" } },
+  compatibleHarnesses: ["oh-my-pi"],
+  providers: { chatgpt: "via-harness" },
+  lastVerified: "2026-12-09",
+  sources: ["https://example.org/export"],
 },
 ```
 
-`notes`, `checked`, and `sources` appear under **Research details** when present.
-Notes are searchable. Use `checked` only for an actual check, and add dated
-primary sources for product claims that can change. Omit `status` for undecided
-entries. `Trial` displays as **Candidate**, and `Watch` and `Deferred` as **Later**.
+Omit unknown fields rather than assuming `false`. A platform filter includes
+available and beta clients, not alpha or planned ones. Subscription filters include
+account sign-in (`direct`), a key covered by the plan (`subscription-key`), and
+access through a compatible runtime (`via-harness`), but not separately billed
+`api-only` access. These are catalog records, not account entitlements or proof
+that a combination ran locally. Use `lastVerified` for an actual check of
+linked public sources; use `notes` to explain the scope and anything still
+untested. `Trial` displays as **Candidate** and `Watch` as **Later**.
 
 Run `node scripts/check.cjs` to check the data and page assets, then open
-`index.html` directly in a browser to exercise the changed view.
+`index.html` directly in a browser to exercise the changed view. The catalog
+also has editor type checking; if TypeScript is already available, run
+`tsc -p data/jsconfig.json`. Neither the browser nor the Node check needs it.

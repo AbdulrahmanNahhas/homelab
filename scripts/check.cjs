@@ -85,73 +85,99 @@ for (const plan of subscriptions.plans) {
   }
 }
 
-const statuses = context.window.HOMELAB_TOOL_STATUSES;
+const schema = context.window.HOMELAB_CATALOG;
 const toolFields = new Set([
+  "id",
   "name",
   "description",
   "website",
   "github",
   "status",
+  "decisionReason",
+  "roles",
   "technology",
+  "protocols",
+  "license",
+  "hosting",
+  "platforms",
+  "compatibleHarnesses",
+  "providers",
+  "localModels",
+  "connectivity",
   "notes",
-  "checked",
   "sources",
+  "lastVerified",
 ]);
 const text = (value) => typeof value === "string" && value.trim().length > 0;
+const boolean = (value) => typeof value === "boolean";
+const oneOf = (choices) => (value) => choices.includes(value);
+
+function checkList(value, valid, field) {
+  if (value === undefined) return;
+  assert.ok(Array.isArray(value) && value.every(valid), `Invalid ${field}`);
+  unique(value, field);
+}
+
+function checkFields(value, fields, valid, field) {
+  if (value === undefined) return;
+  assert.ok(value && typeof value === "object" && !Array.isArray(value), `Invalid ${field}`);
+  for (const [key, entry] of Object.entries(value)) {
+    assert.ok(fields.includes(key) && valid(entry, key), `Invalid ${field}.${key}`);
+  }
+}
 
 function checkCatalog(categories, scope, requireSource) {
   unique(
     categories.map(({ title }) => title),
     `${scope} categories`,
   );
-  for (const { title, items, shortlist } of categories) {
+  for (const { title, icon, items, shortlist } of categories) {
+    assert.ok(text(title) && text(icon), `Incomplete ${scope} category: ${title}`);
     assert.ok(
       shortlist === undefined || typeof shortlist === "boolean",
       `Invalid shortlist: ${title}`,
     );
     for (const item of items) {
-      const {
-        name,
-        description,
-        website,
-        github,
-        status = "Open",
-        technology,
-        notes,
-        checked,
-        sources,
-      } = item;
+      const { name, website, github, status, lastVerified, sources } = item;
       assert.ok(text(name), `Missing tool name: ${scope} / ${title}`);
       for (const key of Object.keys(item))
         assert.ok(toolFields.has(key), `Unknown field ${key}: ${name}`);
-      assert.ok(Object.hasOwn(statuses, status), `Unknown status for ${name}: ${status}`);
-      assert.ok(
-        text(description) || (description === undefined && status === "Declined"),
-        `Missing description: ${name}`,
-      );
+      assert.ok(Object.hasOwn(schema.statuses, status), `Unknown status for ${name}: ${status}`);
       assert.ok(!requireSource || website || github, `Missing public source: ${name}`);
       if (website !== undefined) source(website);
       if (github !== undefined) {
         source(github);
         assert.equal(new URL(github).hostname, "github.com", `Expected GitHub repo: ${name}`);
       }
-      for (const [field, value] of Object.entries({ technology, notes })) {
-        assert.ok(value === undefined || text(value), `Invalid ${field}: ${name}`);
+      for (const field of ["description", "decisionReason", "license", "notes"]) {
+        assert.ok(item[field] === undefined || text(item[field]), `Invalid ${field}: ${name}`);
       }
-      if (checked !== undefined) {
-        assert.match(checked, /^\d{4}-\d{2}-\d{2}$/, `Invalid checked date: ${name}`);
-        const date = new Date(`${checked}T00:00:00Z`);
+      checkList(item.roles, oneOf(schema.roles), `${name}.roles`);
+      for (const field of ["technology", "protocols", "compatibleHarnesses", "sources"]) {
+        checkList(item[field], text, `${name}.${field}`);
+      }
+      for (const field of ["hosting", "connectivity"]) {
+        checkFields(item[field], Object.keys(schema[field]), boolean, `${name}.${field}`);
+      }
+      checkFields(item.providers, Object.keys(schema.providers), oneOf(Object.keys(schema.auth)), `${name}.providers`);
+      checkFields(item.platforms, Object.keys(schema.platforms), (support, platform) => {
+        const valid = {
+          status: oneOf(schema.availability),
+          client: oneOf(schema.clients),
+        };
+        checkFields(support, Object.keys(valid), (value, key) => valid[key](value), `${name}.platforms.${platform}`);
+        return support !== undefined && schema.availability.includes(support.status);
+      }, `${name}.platforms`);
+      assert.ok(item.localModels === undefined || boolean(item.localModels), `Invalid localModels: ${name}`);
+      for (const url of sources ?? []) source(url);
+      if (lastVerified !== undefined) {
+        assert.ok(sources?.length, `Missing sources for verification date: ${name}`);
+        assert.match(lastVerified, /^\d{4}-\d{2}-\d{2}$/, `Invalid verification date: ${name}`);
+        const date = new Date(`${lastVerified}T00:00:00Z`);
         assert.ok(
-          Number.isFinite(+date) && date.toISOString().startsWith(checked),
-          `Invalid checked date: ${name}`,
+          Number.isFinite(+date) && date.toISOString().slice(0, 10) === lastVerified,
+          `Invalid verification date: ${name}`,
         );
-      }
-      if (sources !== undefined) {
-        assert.ok(Array.isArray(sources) && sources.length, `Invalid sources: ${name}`);
-        for (const { label, url } of sources) {
-          assert.ok(text(label), `Missing source label: ${name}`);
-          source(url);
-        }
       }
     }
     unique(
@@ -163,6 +189,14 @@ function checkCatalog(categories, scope, requireSource) {
 }
 const tools = checkCatalog(groups, "Stack", true);
 const infrastructureTools = checkCatalog(infrastructure, "Lab", false);
+const catalogTools = [...tools, ...infrastructureTools];
+ids(catalogTools, "catalog tool IDs");
+const harnesses = new Set(catalogTools.filter((tool) => tool.roles?.includes("runtime")).map(({ id }) => id));
+for (const tool of catalogTools) {
+  for (const id of tool.compatibleHarnesses ?? []) {
+    assert.ok(id !== tool.id && harnesses.has(id), `Invalid compatible harness ${id}: ${tool.id}`);
+  }
+}
 for (const group of infrastructure)
   assert.ok(group.tab && group.icon, `Incomplete Lab tab: ${group.id}`);
 for (const [, , links = []] of project.notes) {

@@ -435,6 +435,33 @@ main {
   align-items: center;
   gap: 8px;
 }
+.catalog-query {
+  display: flex;
+  gap: 8px;
+}
+.catalog-query .search {
+  flex: 1;
+}
+.catalog-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 8px;
+}
+.catalog-filters label {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.catalog-filters select {
+  min-width: 0;
+  width: 100%;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
 .search {
   display: flex;
   align-items: center;
@@ -540,6 +567,51 @@ main {
 }
 .tool-details p {
   white-space: pre-line;
+  margin-block: 8px;
+}
+.tool-details[open] {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+.tool-facts {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0;
+}
+.tool-facts dt {
+  color: var(--muted);
+}
+.tool-facts dd {
+  margin: 0;
+}
+.tool-platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tool-platforms li {
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.tool-decision {
+  color: var(--muted);
+}
+[data-tool-name] {
+  color: inherit;
+}
+.tool-selected {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+  scroll-margin: 12px;
 }
 .catalog-row-title,
 .catalog-row-meta {
@@ -550,6 +622,7 @@ main {
 }
 .catalog-row-meta {
   justify-content: flex-end;
+  align-self: flex-start;
 }
 .tool-links {
   display: flex;
@@ -1067,7 +1140,7 @@ main {
   .sidebar,
   .btn,
   .btn.mobile-menu,
-  .catalog-header :is(.search, .catalog-status-row) {
+  .catalog-header :is(.catalog-query, .catalog-filters, .catalog-status-row) {
     display: none;
   }
   .shell {

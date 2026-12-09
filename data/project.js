@@ -147,8 +147,14 @@ window.HOMELAB = {
   next: [
     {
       id: "pick-coding-workflow",
+      status: "done",
+      title: "Choose Oh My Pi as the initial coding harness.",
+    },
+    {
+      id: "benchmark-coding-harnesses",
       status: "next",
-      title: "Choose which coding harness to trial first.",
+      title:
+        "Compare Oh My Pi, Pi, and OpenCode on the same coding tasks: context use, plan consumption, and session handoff.",
     },
     {
       id: "compare-coding-clients",

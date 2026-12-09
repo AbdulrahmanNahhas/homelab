@@ -8,6 +8,7 @@
     <title>HomeLab</title>
     <link rel="icon" href="assets/eve.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/style.css" />
+    <script defer src="data/catalog-schema.js"></script>
     <script defer src="data/project.js"></script>
     <script defer src="data/lab.js"></script>
     <script defer src="data/infrastructure.js"></script>
@@ -76,7 +77,7 @@
     <template id="coding-card-template">
       <article class="card coding-card">
         <header>
-          <h3 data-tool-name></h3>
+          <h3><a data-tool-name></a></h3>
           <span data-tool-status class="status-badge"></span>
         </header>
         <p data-tool-description></p>
@@ -96,7 +97,7 @@
       <article class="data-row">
         <div class="row-body">
           <div class="catalog-row-title">
-            <strong data-tool-name></strong><span class="technology" data-tool-technology></span>
+            <strong><a data-tool-name></a></strong><span class="technology" data-tool-technology></span>
           </div>
           <p data-tool-description></p>
         </div>
